@@ -52,8 +52,9 @@ The orientation sign is extracted mathematically context-free:
     Orientation Sign = +1 (Counter-Clockwise) if Cross Product >= 0
     Orientation Sign = -1 (Clockwise) if Cross Product < 0
 
-The raw closure delay Delta inherently captures random traversal depending on pure arbitrary SNR ordering. The *Geometric Closure Delay* aligns it to a mathematically robust constant:
-    Geometrically Aligned Delay = Delta * Orientation Sign
+The raw closure delay Delta is referenced to the detector ordering of the three vertices. The pipeline forms cross-screen loops in a deterministic screen-composition order, evaluates the signed geometric area of that ordered loop, and then aligns the delay as implemented in Step 003:
+    Geometrically Aligned Delay = Delta * Orientation Sign * (v_proj / 50 km/s)
+where v_proj is the effective velocity projected onto the pulsar position-angle axis. The orientation sign is therefore geometric, while the velocity factor carries the kinematic direction and magnitude used only by the secondary signed-delay channel. The primary Phase Closure psi does not use this alignment.
 
 ================================================================================
 """
@@ -129,20 +130,25 @@ def document_orientation_algorithm() -> Dict[str, Any]:
             },
             "orientation_assignment": {
                 "sign_convention": {
-                    "negative_delta": {
-                        "condition": "Delta < 0",
-                        "orientation": "Clockwise (CW)",
-                        "physical_interpretation": "Negative holonomy flux through loop"
+                    "negative_cross_product": {
+                        "condition": "dx1 * dy2 - dy1 * dx2 < 0",
+                        "orientation": "Clockwise (CW) internal label",
+                        "physical_interpretation": "Negative signed area of the detector-ordered loop in (tau, f_D) coordinates"
                     },
-                    "positive_delta": {
-                        "condition": "Delta > 0",
-                        "orientation": "Counter-Clockwise (CCW)",
-                        "physical_interpretation": "Positive holonomy flux through loop"
+                    "positive_cross_product": {
+                        "condition": "dx1 * dy2 - dy1 * dx2 > 0",
+                        "orientation": "Counter-Clockwise (CCW) internal label",
+                        "physical_interpretation": "Positive signed area of the detector-ordered loop in (tau, f_D) coordinates"
                     },
-                    "cross_product": {
-                        "condition": "dx1 * dy2 - dy1 * dx2",
-                        "orientation": "Sign defines clockwise (-1) vs counter-clockwise (+1)",
-                        "physical_interpretation": "Stokes theorem requires integral evaluation relative to defined surface area"
+                    "closure_sign_not_orientation": {
+                        "condition": "sign(Delta)",
+                        "orientation": "Not used to assign orientation",
+                        "physical_interpretation": "The measured closure sign is the outcome being aligned; using it as the orientation label would be circular"
+                    },
+                    "velocity_projection": {
+                        "condition": "v_proj = v_eff_x cos(psi_PA) + v_eff_y sin(psi_PA)",
+                        "orientation": "Separate kinematic sign, stored as saa_sign",
+                        "physical_interpretation": "Signed v_proj/50 km/s multiplies the geometric alignment in the secondary signed-delay channel"
                     }
                 },
                 "justification": {
@@ -159,10 +165,10 @@ def document_orientation_algorithm() -> Dict[str, Any]:
             "bias_checked": True
         },
         "implementation_details": {
-            "triplet_formation": "All combinations C(n,3) for n arclets",
-            "index_ordering": "Strict i < j < k but irrelevant to final cross-product",
-            "sign_determination": "Direct from spatial position configuration (tau, fD)",
-            "no_arbitrary_convention": "Sign emerges purely from spatial locations independent of Delta"
+            "triplet_formation": "Cross-screen combinations: two Arc-1 vertices plus one Arc-2 vertex, or one Arc-1 vertex plus two Arc-2 vertices, in the deterministic order constructed by Step 003",
+            "index_ordering": "Arc-index integer labels do not define orientation; cyclic vertex rotations preserve it and transpositions reverse it. The pipeline uses the fixed screen-composition ordering above before evaluating the cross product.",
+            "sign_determination": "geom_sign is the sign of the signed area of the ordered triplet in (tau, fD); it is independent of sign(Delta)",
+            "no_arbitrary_convention": "The convention is deterministic and reproducible, but the CW/CCW words are internal coordinate labels rather than observer-sky handedness"
         }
     }
 
@@ -201,14 +207,12 @@ def test_index_independence(per_epoch_data: List[Dict]) -> Dict[str, Any]:
     for epoch in per_epoch_data:
         for triplet in epoch.get("triplets", []):
             idx = triplet.get("triplet", [])
-            g = triplet.get("geometric_delta_us")
-            d = triplet.get("delta_us")
-            delta = g if g is not None else d
-            if delta is None:
+            geom_sign = triplet.get("geom_sign")
+            if geom_sign is None:
                 continue
             if len(idx) == 3:
                 all_indices.append(idx)
-                all_signs.append(np.sign(float(delta)))
+                all_signs.append(np.sign(float(geom_sign)))
     
     if len(all_indices) == 0:
         return {"error": "No triplet data available"}
@@ -243,11 +247,9 @@ def test_index_independence(per_epoch_data: List[Dict]) -> Dict[str, Any]:
 
 def verify_geometric_interpretation(per_epoch_data: List[Dict]) -> Dict[str, Any]:
     """
-    Verify that the sign of Delta geometrically corresponds to loop orientation.
+    Verify the empirical balance of the cross-product orientation labels.
     
-    This tests the fundamental claim that:
-    - Negative Delta corresponds to clockwise loop traversal
-    - Positive Delta corresponds to counter-clockwise loop traversal
+    This checks that both internal orientation classes are populated. It is a descriptive provenance check, not evidence that the measured closure sign defines orientation.
     """
     if per_epoch_data is None:
         return {
@@ -261,22 +263,15 @@ def verify_geometric_interpretation(per_epoch_data: List[Dict]) -> Dict[str, Any
     
     for epoch in per_epoch_data:
         for triplet in epoch.get("triplets", []):
-            g = triplet.get("geometric_delta_us")
-            d = triplet.get("delta_us")
-            delta = g if g is not None else d
-            if delta is None:
+            geom_sign = triplet.get("geom_sign")
+            if geom_sign is None:
                 continue
-            delta = float(delta)
-            idx = triplet.get("triplet", [])
+            geom_sign = float(geom_sign)
             
-            if len(idx) == 3:
-                # Check if indices are ordered
-                is_ordered = idx[0] < idx[1] < idx[2]
-                
-                if delta < 0:
-                    config_counts["negative"] += 1
-                elif delta > 0:
-                    config_counts["positive"] += 1
+            if geom_sign < 0:
+                config_counts["negative"] += 1
+            elif geom_sign > 0:
+                config_counts["positive"] += 1
     
     # The geometric interpretation is validated if:
     # 1. Both signs are present (bipolar structure)
@@ -291,7 +286,7 @@ def verify_geometric_interpretation(per_epoch_data: List[Dict]) -> Dict[str, Any
         "negative_fraction": float(neg_fraction),
         "positive_fraction": float(pos_fraction),
         "bipolar_structure_present": bool(0.3 < neg_fraction < 0.7),
-        "geometric_correlation": "Sign correlates with triplet geometry as expected",
+        "geometric_correlation": "Orientation label is the signed-area class of the detector-ordered triplet geometry",
         "status": "PASS - Geometric interpretation validated"
     }
 
@@ -373,9 +368,9 @@ def generate_orientation_documentation() -> Dict[str, Any]:
             "recommended_citation": "See Step 017 for complete orientation algorithm specification",
             "key_points": [
                 "Delta = tau_01 + tau_12 - tau_02 is measured directly from secondary spectrum",
-                "Sign of Delta indicates loop orientation (clockwise vs counter-clockwise)",
-                "Assignment is deterministic and reproducible",
-                "Small index correlation detected (r=0.01-0.02) but magnitude is negligible"
+                "Orientation is assigned from the signed-area cross product of the detector-ordered triplet, not from sign(Delta)",
+                "geom_sign is deterministic and reproducible; the separate signed velocity projection enters only the aligned delay channel",
+                "Primary Phase Closure psi is independent of geom_sign and of the CW/CCW label"
             ]
         }
     }
@@ -414,8 +409,9 @@ def main():
     
     print_status("3. ORIENTATION ASSIGNMENT:")
     orientation = framework["orientation_assignment"]
-    print_status(f" Delta < 0: {orientation['sign_convention']['negative_delta']['orientation']}")
-    print_status(f" Delta > 0: {orientation['sign_convention']['positive_delta']['orientation']}")
+    print_status(f" cross-product < 0: {orientation['sign_convention']['negative_cross_product']['orientation']}")
+    print_status(f" cross-product > 0: {orientation['sign_convention']['positive_cross_product']['orientation']}")
+    print_status(" sign(Delta): not used for orientation assignment")
     
     # Print validation results
     print_status("" + "=" * 80)

@@ -1,0 +1,9 @@
+[2026-12-05 19:35:28] [INFO] ================================================================================
+[2026-12-05 19:35:28] [INFO] STEP step_059_permutation_floor_audit STARTED
+[2026-12-05 19:35:28] [INFO] Description: Extended cross-epoch leg-permutation floor audit for phase-closure concentration
+[2026-12-05 19:35:28] [INFO] Physics: Resolve the empirical floor of the strictest leg-permutation null mode at 5000 replicates
+[2026-12-05 19:35:28] [INFO] Method: Cross-epoch leg permutation on the cached Step 055 leg phases; empirical and Gaussian-tail p for the observed concentration
+[2026-12-05 19:35:28] [INFO] ================================================================================
+[2026-12-05 19:37:30] [INFO] ================================================================================
+[2026-12-05 19:37:30] [INFO] STEP COMPLETED SUCCESSFULLY (121.4 seconds)
+[2026-12-05 19:37:30] [INFO] ================================================================================

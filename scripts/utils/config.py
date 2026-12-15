@@ -83,6 +83,7 @@ J0613_PB_DAYS = 1.198512595  # Orbital period [days] (Desvignes et al. 2016)
 J0613_T0_MJD = 52617.112  # Epoch of periastron [MJD]
 J0613_A1_LC = 1.525  # Projected semi-major axis [light-seconds]
 J0613_S_SCREEN = 0.5  # Assumed relative screen distance
+J0613_PSI_DEG = 72.0  # Principal scattering axis (degrees); PM-direction proxy atan2(-9,3), no published scintillation axis
 J0613_ENV_DENSITY = 1e-23  # ISM density [g/cm^3] (estimated ~10x J0437)
 J0613_SCREEN_DIST_PC = 300.0  # Estimated screen distance [pc]
 

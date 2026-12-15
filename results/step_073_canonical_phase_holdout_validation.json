@@ -1,0 +1,123 @@
+{
+  "step": 73,
+  "title": "Canonical phase-weighted temporal holdout validation",
+  "rng_seed": 302437,
+  "primary_weighting": "triplet_snr_squared_within_epoch_uniform_across_epochs",
+  "weighting_correction": {
+    "step_003_canonical_rule": "SNR^2 within epoch; uniform across independent epochs",
+    "step_070_artifact_excluded_rule": "delay-dispersion inverse-variance across epochs (secondary diagnostic, not the canonical phase weighting)",
+    "why_it_matters": "delay-domain geometric scatter is not the phase-angle measurement error model and must not define the primary circular phase evidence"
+  },
+  "artifact_control": {
+    "primary_mask": "exclude any triplet with two legs snapped to the same tau/fD pixel",
+    "n_triplets_total": 19143,
+    "n_shared_pixel_excluded": 2567,
+    "frozen_high_snr_threshold": 78707.69962565103
+  },
+  "temporal_split": {
+    "method": "Chronological 50/50 split at median MJD of qualifying epochs; no phase outcomes used",
+    "median_mjd": 55388.1861110811,
+    "calibration_n_epochs": 539,
+    "holdout_n_epochs": 538,
+    "calibration_mjd_range": [
+      52643.3949768885,
+      55388.1861110811
+    ],
+    "holdout_mjd_range": [
+      55406.0372685063,
+      58691.8038887607
+    ],
+    "holdout_minus_calibration_mean_rad": 0.6884330186518928,
+    "abs_direction_difference_rad": 0.6884330186518928
+  },
+  "results": {
+    "full_artifact_excluded_canonical": {
+      "status": "completed",
+      "real": {
+        "psi_mean_rad": -2.756849346381416,
+        "rbar": 0.19150380325904376,
+        "n_epochs": 1077,
+        "n_triplets": 16576
+      },
+      "permutation": {
+        "n_perm": 2000,
+        "null_rbar_mean": 0.030237125530165623,
+        "null_rbar_std": 0.015497966015117146,
+        "null_rbar_max": 0.1046088471374618,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.0004997501249375312,
+        "z_parametric": 10.405667270890525,
+        "runtime_seconds": 3.5122476250398904
+      }
+    },
+    "temporal_calibration_first_half": {
+      "status": "completed",
+      "real": {
+        "psi_mean_rad": -3.009838024676026,
+        "rbar": 0.254054399977042,
+        "n_epochs": 539,
+        "n_triplets": 7986
+      },
+      "permutation": {
+        "n_perm": 1000,
+        "null_rbar_mean": 0.04214437583452899,
+        "null_rbar_std": 0.021436179288058896,
+        "null_rbar_max": 0.13667448160623297,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.000999000999000999,
+        "z_parametric": 9.885624732601405,
+        "runtime_seconds": 1.8780347499996424
+      }
+    },
+    "temporal_holdout_second_half": {
+      "status": "completed",
+      "real": {
+        "psi_mean_rad": -2.321405006024133,
+        "rbar": 0.15103283443063634,
+        "n_epochs": 538,
+        "n_triplets": 7966
+      },
+      "permutation": {
+        "n_perm": 1000,
+        "null_rbar_mean": 0.04025708052248304,
+        "null_rbar_std": 0.021381110087101484,
+        "null_rbar_max": 0.12955933228088118,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.000999000999000999,
+        "z_parametric": 5.181010408574654,
+        "runtime_seconds": 1.6519344169646502
+      }
+    },
+    "high_snr_frozen_threshold_sensitivity": {
+      "status": "completed",
+      "real": {
+        "psi_mean_rad": -2.535040786110335,
+        "rbar": 0.24673221195913878,
+        "n_epochs": 268,
+        "n_triplets": 3870
+      },
+      "permutation": {
+        "n_perm": 500,
+        "null_rbar_mean": 0.06029232845513367,
+        "null_rbar_std": 0.030442764259720513,
+        "null_rbar_max": 0.15974094691607701,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.001996007984031936,
+        "z_parametric": 6.1242757692240115,
+        "runtime_seconds": 1.524293583119288
+      }
+    }
+  },
+  "validation_gates": {
+    "full_canonical_permutation_strong": true,
+    "calibration_temporal_permutation_present": true,
+    "holdout_temporal_permutation_strong": true,
+    "direction_consistent_within_90deg": true,
+    "high_snr_sensitivity_strong": true
+  },
+  "n_validation_gates_passed": 5,
+  "n_validation_gates_total": 5,
+  "temporal_holdout_supported": true,
+  "runtime_seconds": 8.598244207911193,
+  "interpretation": "A mechanically frozen internal temporal holdout using the canonical phase statistic. It strengthens validation against weighting artifacts and outcome-specific subset selection, but it is retrospective and single-sightline; it is not literal preregistration or independent-archive replication."
+}

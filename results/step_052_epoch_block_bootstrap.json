@@ -4,54 +4,54 @@
     "n_epochs": 1093,
     "n_bootstrap": 10000,
     "observed": {
-      "H_trim": 21.990938799984757,
-      "mc_noise_floor": 13.53910503313057,
-      "excess": 8.451833766854188,
+      "H_trim": 22.157016301897855,
+      "mc_noise_floor": 13.50011672661018,
+      "excess": 8.656899575287675,
       "n_epochs": 1093
     },
     "bootstrap": {
-      "excess_mean_ns": 8.46607632242713,
-      "excess_std_ns": 0.4419834446973972,
-      "ci_95_low_ns": 7.616848495066675,
-      "ci_95_high_ns": 9.361600973388954,
+      "excess_mean_ns": 8.670350144251705,
+      "excess_std_ns": 0.45614682031660836,
+      "ci_95_low_ns": 7.79761156543576,
+      "ci_95_high_ns": 9.594481368994293,
       "p_value": 9.999000099990002e-05,
       "p_value_str": "< 1.0e-04",
-      "empirical_sigma": 19.12251209463448,
-      "h_trim_mean_ns": 21.990202168532917,
-      "h_trim_std_ns": 0.7502271583682687,
-      "floor_mean_ns": 13.524125846105784,
-      "floor_std_ns": 0.5034351647890729
+      "empirical_sigma": 18.97831836091498,
+      "h_trim_mean_ns": 22.16331821192703,
+      "h_trim_std_ns": 0.7604647322252088,
+      "floor_mean_ns": 13.492968067675328,
+      "floor_std_ns": 0.4979593478642778
     },
     "block_scan_mjd_order": {
       "15": {
-        "h_trim_std_ns": 1.9578618424535215,
-        "floor_std_ns": 1.1765122084382402,
-        "excess_std_ns": 0.9369977955856396,
-        "excess_empirical_sigma": 9.020121292357627
+        "h_trim_std_ns": 1.9864439883004994,
+        "floor_std_ns": 1.1642170810462193,
+        "excess_std_ns": 0.9634712873933197,
+        "excess_empirical_sigma": 8.985114230761349
       },
       "30": {
-        "h_trim_std_ns": 2.5728584933614136,
-        "floor_std_ns": 1.4955959067000388,
-        "excess_std_ns": 1.2018428371179293,
-        "excess_empirical_sigma": 7.0323951733340175
+        "h_trim_std_ns": 2.5895687074100864,
+        "floor_std_ns": 1.4732771186285583,
+        "excess_std_ns": 1.2294326379096263,
+        "excess_empirical_sigma": 7.041377712248461
       },
       "60": {
-        "h_trim_std_ns": 3.1859490443786345,
-        "floor_std_ns": 1.7543251841756258,
-        "excess_std_ns": 1.5107270715918732,
-        "excess_empirical_sigma": 5.594547106346865
+        "h_trim_std_ns": 3.2010403991616174,
+        "floor_std_ns": 1.7381678414519928,
+        "excess_std_ns": 1.5367036242569938,
+        "excess_empirical_sigma": 5.633421720778033
       },
       "120": {
-        "h_trim_std_ns": 3.931347670795232,
-        "floor_std_ns": 2.1591030415209476,
-        "excess_std_ns": 1.8287573769898307,
-        "excess_empirical_sigma": 4.6216266155361
+        "h_trim_std_ns": 3.9494175013804975,
+        "floor_std_ns": 2.1440896339771953,
+        "excess_std_ns": 1.8625114615210145,
+        "excess_empirical_sigma": 4.6479711691105745
       },
       "240": {
-        "h_trim_std_ns": 4.8725588638052075,
-        "floor_std_ns": 2.6923943589287846,
-        "excess_std_ns": 2.239777352411823,
-        "excess_empirical_sigma": 3.7735151477235616
+        "h_trim_std_ns": 4.9362757765758625,
+        "floor_std_ns": 2.690079500489272,
+        "excess_std_ns": 2.3031606825022393,
+        "excess_empirical_sigma": 3.7587041325672934
       }
     }
   },
@@ -60,48 +60,48 @@
     "n_epochs": 215,
     "n_bootstrap": 10000,
     "observed": {
-      "H_trim": 12.070043440443978,
-      "mc_noise_floor": 7.932498289770084,
-      "excess": 4.137545150673894,
+      "H_trim": 12.070043439505863,
+      "mc_noise_floor": 7.932498283366421,
+      "excess": 4.137545156139442,
       "n_epochs": 215
     },
     "bootstrap": {
-      "excess_mean_ns": 4.189307586042232,
-      "excess_std_ns": 0.7308550546560019,
-      "ci_95_low_ns": 2.842996687862134,
-      "ci_95_high_ns": 5.720139125359473,
+      "excess_mean_ns": 4.20299794784651,
+      "excess_std_ns": 0.7264796250061003,
+      "ci_95_low_ns": 2.8696601815261698,
+      "ci_95_high_ns": 5.708266300219214,
       "p_value": 9.999000099990002e-05,
       "p_value_str": "< 1.0e-04",
-      "empirical_sigma": 5.661239016293525,
-      "h_trim_mean_ns": 12.10887753568671,
-      "h_trim_std_ns": 1.2880118692052418,
-      "floor_mean_ns": 7.919569949644478,
-      "floor_std_ns": 0.7261645878853923
+      "empirical_sigma": 5.695335441933005,
+      "h_trim_mean_ns": 12.137655096820113,
+      "h_trim_std_ns": 1.2838573117235188,
+      "floor_mean_ns": 7.934657148973603,
+      "floor_std_ns": 0.7275318635917555
     },
     "block_scan_mjd_order": {
       "5": {
-        "h_trim_std_ns": 2.3346247579817967,
-        "floor_std_ns": 1.2641685064480244,
-        "excess_std_ns": 1.1927001440944731,
-        "excess_empirical_sigma": 3.469057307622964
+        "h_trim_std_ns": 2.3363749197597135,
+        "floor_std_ns": 1.2659479377713057,
+        "excess_std_ns": 1.192739007312155,
+        "excess_empirical_sigma": 3.4689442793217826
       },
       "10": {
-        "h_trim_std_ns": 2.894379412473916,
-        "floor_std_ns": 1.5818217691750662,
-        "excess_std_ns": 1.4276766173172764,
-        "excess_empirical_sigma": 2.8980968802645846
+        "h_trim_std_ns": 2.8948295371048998,
+        "floor_std_ns": 1.5820880398028252,
+        "excess_std_ns": 1.4275733590565178,
+        "excess_empirical_sigma": 2.8983065072564416
       },
       "15": {
-        "h_trim_std_ns": 3.3219000135231687,
-        "floor_std_ns": 1.8617465225141836,
-        "excess_std_ns": 1.5568926712911217,
-        "excess_empirical_sigma": 2.6575660782336734
+        "h_trim_std_ns": 3.321658515572274,
+        "floor_std_ns": 1.861528742638547,
+        "excess_std_ns": 1.5568444482803845,
+        "excess_empirical_sigma": 2.657648399433595
       },
       "30": {
-        "h_trim_std_ns": 3.059567797628072,
-        "floor_std_ns": 1.8224162200951939,
-        "excess_std_ns": 1.3373904721603258,
-        "excess_empirical_sigma": 3.093745048138706
+        "h_trim_std_ns": 3.0593277570120945,
+        "floor_std_ns": 1.8217302040780727,
+        "excess_std_ns": 1.337753396829243,
+        "excess_empirical_sigma": 3.0929057372953004
       }
     }
   }

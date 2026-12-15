@@ -1,0 +1,86 @@
+{
+  "output": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-J0437/results/step_075_production_reference_injection.json",
+  "n_paired_geometry_trials": 2,
+  "aggregates": {
+    "delay_distributed_minus5ns_offaxis_control": {
+      "n": 2,
+      "mean_error_ns": 33.104664631917665,
+      "median_error_ns": 33.104664631917665,
+      "std_error_ns": 44.80735058127421,
+      "frac_abs_err_lt_1ns": 0.0,
+      "frac_abs_err_lt_2ns": 0.5,
+      "mean_recovered_ns": 28.104664631917665,
+      "attempted": 2,
+      "valid_measurements": 2,
+      "acceptance_rate": 1.0,
+      "leg_failure_counts": {
+        "leg01": 0,
+        "leg12": 0,
+        "leg02": 0
+      },
+      "measured_global_snr_median": 50.60485328659064
+    },
+    "delay_distributed_minus5ns_reference_fD0": {
+      "n": 2,
+      "mean_error_ns": -0.5140565155647612,
+      "median_error_ns": -0.5140565155647612,
+      "std_error_ns": 5.591985037311447,
+      "frac_abs_err_lt_1ns": 0.0,
+      "frac_abs_err_lt_2ns": 0.0,
+      "mean_recovered_ns": -5.514056515564761,
+      "attempted": 2,
+      "valid_measurements": 2,
+      "acceptance_rate": 1.0,
+      "leg_failure_counts": {
+        "leg01": 0,
+        "leg12": 0,
+        "leg02": 0
+      },
+      "measured_global_snr_median": 49.79968840168158
+    },
+    "phase_psi_2p094_offaxis_control": {
+      "n": 2,
+      "mean_error_rad": -0.5347139821646132,
+      "Rbar_error": 0.854766011876489,
+      "rms_error_rad": 0.7640050384526962,
+      "frac_abs_err_lt_0p2": 0.5,
+      "frac_abs_err_lt_0p5": 0.5,
+      "attempted": 2,
+      "valid_measurements": 2,
+      "acceptance_rate": 1.0,
+      "leg_failure_counts": {
+        "leg01": 0,
+        "leg12": 0,
+        "leg02": 0
+      },
+      "measured_global_snr_median": 51.49142151846242
+    },
+    "phase_psi_2p094_reference_fD0": {
+      "n": 2,
+      "mean_error_rad": -0.19579477616727073,
+      "Rbar_error": 0.9866414548936661,
+      "rms_error_rad": 0.25517127772167314,
+      "frac_abs_err_lt_0p2": 0.5,
+      "frac_abs_err_lt_0p5": 1.0,
+      "attempted": 2,
+      "valid_measurements": 2,
+      "acceptance_rate": 1.0,
+      "leg_failure_counts": {
+        "leg01": 0,
+        "leg12": 0,
+        "leg02": 0
+      },
+      "measured_global_snr_median": 50.6041045453757
+    }
+  },
+  "validation_gates": {
+    "paired_injection_sample_completed": false,
+    "offaxis_control_delay_usable": false,
+    "offaxis_control_phase_usable": false,
+    "reference_delay_transfer_calibrated": false,
+    "reference_phase_transfer_calibrated": false,
+    "reference_delay_high_snr_usable": false,
+    "reference_phase_high_snr_usable": true
+  },
+  "production_reference_transfer_supported": false
+}

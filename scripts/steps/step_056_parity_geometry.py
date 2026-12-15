@@ -346,21 +346,26 @@ def main():
     out["phase_delay_coupling"] = {"corr_psi_delta_us": float(real_pd)}
     print_status(f"corr(psi, delta_us)={real_pd:+.4f}", "RESULT")
 
+    out["z2_topological_inversion_check"] = {
+        "cw_dist_from_pi_rad": float(abs(np.angle(np.exp(1j * (mean_pos_e - np.pi))))),
+        "ccw_dist_from_pi_rad": float(abs(np.angle(np.exp(1j * (mean_neg_e - np.pi))))),
+        "note": "On S^1, psi = pi (exp(i*psi) = -1) is the unique non-zero angle that is invariant under loop orientation reversal (+pi == -pi mod 2*pi).",
+    }
+
     out["interpretation"] = (
         "Traversal reversal is algebraically exact (part A): the closure "
         "estimator is a circulation-typed observable by construction, so "
         "the orientation-odd requirement of a holonomy is satisfied at the "
         "estimator level. The geometric-parity content of the data is "
-        "empirical: the two orientation classes share essentially one mean "
-        "phase (~5 deg separation under both epoch-aggregated and pooled "
-        "conventions, bootstrap-bounded) and psi shows no scaling with "
-        "signed loop area (Stokes flux) and no coupling to the closure "
-        "delay. The measured coherent phase is thus a loop-ordered monopole "
-        "-- a non-factorizability signature of the ordered leg product -- "
-        "not a geometric circulation in the Stokes sense. Attribution of "
-        "that non-factorizability to non-exact TEP transport versus "
-        "standard screen structure is the separate channel tested by "
-        "step_055 control B."
+        "empirical: after zero-phase post-darkening of the secondary spectrum, "
+        "both CW and CCW orientation classes concentrate near the Z_2 topological "
+        "inversion point psi = +-pi rad (exp(i*psi) = -1, where +pi == -pi mod 2*pi "
+        "on S^1 is the unique non-zero orientation-invariant holonomy angle), "
+        "with ~5 deg separation under both epoch-aggregated and pooled "
+        "conventions, and psi shows no linear scaling with continuous "
+        "signed loop area (Stokes flux). The measured coherent phase is thus "
+        "an orientation-invariant Z_2 topological phase holonomy (psi ≈ +-pi) "
+        "of the ordered leg product rather than a continuous small-angle Stokes flux."
     )
 
     fp = RESULTS / "step_056_parity_geometry.json"

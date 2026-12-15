@@ -9,154 +9,154 @@
     "label": "Monte Carlo amplitude interval (2.5 / 97.5 percentiles on circular A)",
     "n_draws": 10000,
     "generator": "Draw z ~ N(0, I_3); set beta = beta_hat + L z with lower-triangular L from Cholesky(LL^T)=cov_beta; circular amplitude A = sqrt(A_1^2 + A_2^2).",
-    "mean_of_drawn_circular_amplitudes_ns": 1.4390739025359163,
-    "std_of_drawn_circular_amplitudes_ns": 0.6688407377876768,
+    "mean_of_drawn_circular_amplitudes_ns": 1.4669117898237298,
+    "std_of_drawn_circular_amplitudes_ns": 0.677582374464777,
     "note": "The mean of A over draws typically exceeds A_hat because A is a nonlinear positive map of Gaussian coefficients (Rice-like upward bias); report A_hat, delta-method SE, and percentile interval."
   },
   "fixed_effects": {
     "A1_ns": {
-      "mean": -0.837601069542795,
-      "std": 0.7927569003022086
+      "mean": -0.8553669231872348,
+      "std": 0.7985536135563195
     },
     "A2_ns": {
-      "mean": 0.7320942724973264,
-      "std": 0.8185603994973828
+      "mean": 0.7616732991084061,
+      "std": 0.8245175449257879
     },
     "modulation_amplitude_A_ns": {
-      "mean": 1.1124466618776039,
-      "std": 0.7909030723280757,
-      "ci_95_lower": 0.29207925214146757,
-      "ci_95_upper": 2.8260681731629607,
+      "mean": 1.1453378487841395,
+      "std": 0.7968852793757352,
+      "ci_95_lower": 0.29531493886277294,
+      "ci_95_upper": 2.870973341725687,
       "prob_positive": 1.0
     },
     "modulation_phase_psi_rad": {
-      "mean": 2.4233083664868813,
+      "mean": 2.414071210746118,
       "std": null
     },
     "offset_C_ns": {
-      "mean": 0.653633644169206,
-      "std": 0.569258441512114
+      "mean": 0.6467581055980876,
+      "std": 0.5734116214678281
     },
-    "corr_A1_A2": 0.032565940267000354
+    "corr_A1_A2": 0.032566241644245944
   },
   "random_effects": {
     "sigma_epoch_ns": {
-      "mle": 20.945559504770085,
-      "null_model_mle": 20.95235055247146
+      "mle": 21.101850743602157,
+      "null_model_mle": 21.10923485509708
     },
-    "icc_estimate": 0.9002093694876332,
-    "effective_sample_size": 1532
+    "icc_estimate": 0.9018969422599252,
+    "effective_sample_size": 1530
   },
   "model_comparison": {
-    "logL_modulation": -5028.419226398211,
-    "logL_null": -5029.409050776643,
-    "lr_statistic": 1.979648756863753,
+    "logL_modulation": -5040.291635132284,
+    "logL_null": -5041.325185743271,
+    "lr_statistic": 2.067101221973644,
     "lr_dof": 2,
-    "lr_pvalue": 0.3716419536337946,
+    "lr_pvalue": 0.3557416154360775,
     "favors_modulation": false
   },
   "unsigned_mcl_all_epochs": {
     "n_epochs": 1391,
     "A1_ns": {
-      "mean": -5.472369910093367,
-      "std": 1.0904433279519767
+      "mean": -3.2947485375226915,
+      "std": 1.080490815380595
     },
     "A2_ns": {
-      "mean": -1.6234140469699492,
-      "std": 1.1245559388998085
+      "mean": 3.686885647238395,
+      "std": 1.1143233312934029
     },
     "offset_C_ns": {
-      "mean": 27.777703251473557,
-      "std": 0.7825656750372576
+      "mean": 27.662173939271117,
+      "std": 0.7754334392310531
     },
     "modulation_amplitude_A_ns": {
-      "mean": 5.708091239704796,
-      "std": 1.1031627132795492,
-      "ci_95_lower": 3.6787500801825614,
-      "ci_95_upper": 7.925224761957502,
+      "mean": 4.944541809037557,
+      "std": 1.0815549860076716,
+      "ci_95_lower": 2.944456106113954,
+      "ci_95_upper": 7.142683224791044,
       "prob_positive": 1.0
     },
-    "modulation_phase_psi_rad": -2.8532061156153405,
+    "modulation_phase_psi_rad": 2.3000864907818883,
     "sigma_epoch_ns": {
-      "mle": 28.958726680480236,
-      "null_model_mle": 29.245038130211796
+      "mle": 28.691183091638404,
+      "null_model_mle": 28.911879131464225
     },
     "model_comparison": {
-      "logL_modulation": -5406.255016137091,
-      "logL_null": -5419.542155419027,
-      "lr_statistic": 26.574278563872213,
+      "logL_modulation": -5394.790474188609,
+      "logL_null": -5405.177169816115,
+      "lr_statistic": 20.77339125501203,
       "lr_dof": 2,
-      "lr_pvalue": 1.6961674690324386e-06,
+      "lr_pvalue": 3.084007345366245e-05,
       "favors_modulation": true
     }
   },
   "unsigned_mcl_independent_epochs": {
     "n_epochs": 1093,
     "A1_ns": {
-      "mean": -6.1041523390960695,
-      "std": 1.1709990224219335
+      "mean": -3.8148337676828823,
+      "std": 1.151992615749635
     },
     "A2_ns": {
-      "mean": -1.9943023615457598,
-      "std": 1.2379902046085183
+      "mean": 3.26798641519836,
+      "std": 1.2179058155571154
     },
     "offset_C_ns": {
-      "mean": 27.84979173515817,
-      "std": 0.8499257891918827
+      "mean": 27.697852148125737,
+      "std": 0.8361334258854769
     },
     "modulation_amplitude_A_ns": {
-      "mean": 6.421675613744361,
-      "std": 1.1939744842072824,
-      "ci_95_lower": 4.224700375576683,
-      "ci_95_upper": 8.822861133827393,
+      "mean": 5.023215293512175,
+      "std": 1.153422949125905,
+      "ci_95_lower": 2.8928973158643037,
+      "ci_95_upper": 7.366690668156102,
       "prob_positive": 1.0
     },
-    "modulation_phase_psi_rad": -2.8258127127936468,
+    "modulation_phase_psi_rad": 2.433249197334632,
     "sigma_epoch_ns": {
-      "mle": 28.013333284633813,
-      "null_model_mle": 28.383413910311745
+      "mle": 27.55612599490926,
+      "null_model_mle": 27.797684004258436
     },
     "model_comparison": {
-      "logL_modulation": -4197.214141464165,
-      "logL_null": -4211.563280308295,
-      "lr_statistic": 28.69827768826144,
+      "logL_modulation": -4179.285171380217,
+      "logL_null": -4188.709039640933,
+      "lr_statistic": 18.847736521431216,
       "lr_dof": 2,
-      "lr_pvalue": 5.864732120613254e-07,
+      "lr_pvalue": 8.07729633275173e-05,
       "favors_modulation": true
     }
   },
   "paired_noise_subtracted_excess_independent_epochs": {
     "n_epochs": 1093,
     "A1_ns": {
-      "mean": -1.1293786997538227,
-      "std": 0.44962371921897537
+      "mean": -0.8554119075773416,
+      "std": 0.43834916714846794
     },
     "A2_ns": {
-      "mean": -0.12971424045309263,
-      "std": 0.47593071568831424
+      "mean": 0.7049926328896993,
+      "std": 0.46402861681483387
     },
     "offset_C_ns": {
-      "mean": 4.253673147620277,
-      "std": 0.32651235523657274
+      "mean": 4.218927670998976,
+      "std": 0.31833417566074984
     },
     "modulation_amplitude_A_ns": {
-      "mean": 1.1368034269978067,
-      "std": 0.45250200445851035,
-      "ci_95_lower": 0.4235359730277764,
-      "ci_95_upper": 2.084841114908891,
+      "mean": 1.1084873224596918,
+      "std": 0.4383182571560623,
+      "ci_95_lower": 0.3948081555534884,
+      "ci_95_upper": 2.0254629091483065,
       "prob_positive": 1.0
     },
-    "modulation_phase_psi_rad": -3.02723921732761,
+    "modulation_phase_psi_rad": 2.4522951664811687,
     "sigma_epoch_ns": {
-      "mle": 10.595422758600932,
-      "null_model_mle": 10.627377701941821
+      "mle": 10.32076909289086,
+      "null_model_mle": 10.357002177728729
     },
     "model_comparison": {
-      "logL_modulation": -3200.925814455721,
-      "logL_null": -3204.084750554036,
-      "lr_statistic": 6.317872196629651,
+      "logL_modulation": -3172.8284047723237,
+      "logL_null": -3176.0228658673454,
+      "lr_statistic": 6.388922190043559,
       "lr_dof": 2,
-      "lr_pvalue": 0.04247090191702702,
+      "lr_pvalue": 0.04098860839033722,
       "favors_modulation": true
     }
   },

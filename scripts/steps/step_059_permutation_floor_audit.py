@@ -78,25 +78,44 @@ def main():
     #       and 3rd leg (phi_02), on the full sample, on-axis (fD==0 leg), and
     #       off-axis (no fD==0 leg) subsets, plus distinct-pixel triplets.
     #   (2) MJD-ordered contiguous block-bootstrap SE and z-score for both
-    #       unweighted (psi_uw = 1.1204 rad) and weighted (psi_w = 0.9840 rad)
-    #       epoch circular means across block = i.i.d., 15, 30, 60, 120, 240.
+    #       unweighted and weighted epoch circular means (current corrected-chain
+    #       values computed dynamically below) across block = i.i.d., 15, 30, 60, 120, 240.
     # ------------------------------------------------------------------
     ep_raw = json.loads(
         (RESULTS / "step_003_closure_final_per_epoch_j0437.json").read_text()
     )
-    fD_legs = []
-    shared_mask = []
-    for e in ep_raw:
-        for t in e["triplets"]:
-            fD_legs.append((t["fD_01"], t["fD_12"], t["fD_02"]))
-            sh = (
-                (abs(t["tau_01"] - t["tau_02"]) < 1e-9 and abs(t["fD_01"] - t["fD_02"]) < 1e-9)
-                or (abs(t["tau_01"] - t["tau_12"]) < 1e-9 and abs(t["fD_01"] - t["fD_12"]) < 1e-9)
-                or (abs(t["tau_12"] - t["tau_02"]) < 1e-9 and abs(t["fD_12"] - t["fD_02"]) < 1e-9)
+    # Triplet coordinate masks (fD==0 leg, shared-pixel) must be aligned with the
+    # cached leg array. Prefer the coords stored in the cache itself; the ledger
+    # triplet count can differ from the cache (epoch viability drift), in which
+    # case a ledger-derived mask would be misaligned.
+    if "coords" in z.files:
+        coords_all = z["coords"]
+        fD_legs = coords_all[:, [1, 3, 5]].astype(float)
+        tau_legs = coords_all[:, [0, 2, 4]].astype(float)
+        shared_mask = (
+            ((np.abs(tau_legs[:, 0] - tau_legs[:, 2]) < 1e-9) & (np.abs(fD_legs[:, 0] - fD_legs[:, 2]) < 1e-9))
+            | ((np.abs(tau_legs[:, 0] - tau_legs[:, 1]) < 1e-9) & (np.abs(fD_legs[:, 0] - fD_legs[:, 1]) < 1e-9))
+            | ((np.abs(tau_legs[:, 1] - tau_legs[:, 2]) < 1e-9) & (np.abs(fD_legs[:, 1] - fD_legs[:, 2]) < 1e-9))
+        )
+    else:
+        fD_legs = []
+        shared_mask = []
+        for e in ep_raw:
+            for t in e["triplets"]:
+                fD_legs.append((t["fD_01"], t["fD_12"], t["fD_02"]))
+                sh = (
+                    (abs(t["tau_01"] - t["tau_02"]) < 1e-9 and abs(t["fD_01"] - t["fD_02"]) < 1e-9)
+                    or (abs(t["tau_01"] - t["tau_12"]) < 1e-9 and abs(t["fD_01"] - t["fD_12"]) < 1e-9)
+                    or (abs(t["tau_12"] - t["tau_02"]) < 1e-9 and abs(t["fD_12"] - t["fD_02"]) < 1e-9)
+                )
+                shared_mask.append(sh)
+        fD_legs = np.asarray(fD_legs, dtype=float)
+        shared_mask = np.asarray(shared_mask, dtype=bool)
+        if len(fD_legs) != len(legs_all):
+            raise RuntimeError(
+                f"Ledger triplet count ({len(fD_legs)}) does not match cached legs "
+                f"({len(legs_all)}); rerun step_055 to regenerate the cache with coords."
             )
-            shared_mask.append(sh)
-    fD_legs = np.asarray(fD_legs, dtype=float)
-    shared_mask = np.asarray(shared_mask, dtype=bool)
     has_fD0 = np.any(np.abs(fD_legs) < 1e-6, axis=1)
 
     def _loop_amp_block(L):
@@ -210,8 +229,9 @@ def main():
             f"p < {p_emp:.1e}; the observed Rbar sits {z_par:.1f} null-std "
             "above the xepoch null mean (Gaussian-tail p ~ "
             f"{p_par:.1e}). Also records 3-leg loop-closure amplification "
-            "(231x over the independent product R(phi01+phi12)*R(phi02), "
-            "324x on-axis, 49.5x off-axis), distinct-pixel and off-axis "
+            f"({loop_amplification['all_triplets']['loop_amplification_ratio']:.1f}x over the independent product R(phi01+phi12)*R(phi02), "
+            f"{loop_amplification['with_fD0_leg']['loop_amplification_ratio']:.1f}x on-axis, "
+            f"{loop_amplification['no_fD0_leg_off_axis']['loop_amplification_ratio']:.1f}x off-axis), distinct-pixel and off-axis "
             "subsample Rayleigh tests, and MJD block-bootstrap SEs for psi."
         ),
     }

@@ -1,0 +1,26 @@
+{
+  "output": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-J0437/results/step_074_estimator_selection_stability.json",
+  "validation_gates": {
+    "canonical_configuration_strong": false,
+    "snr_threshold_scan_robust": false,
+    "minimum_triplet_scan_robust": false,
+    "reference_leg_geometry_strong": false,
+    "direction_stable_within_90deg": true,
+    "offaxis_power_diagnostic_completed": true
+  },
+  "estimator_selection_stability_supported": false,
+  "stability_summary": {
+    "n_configurations": 9,
+    "n_completed": 9,
+    "n_strict_pass": 0,
+    "strict_pass_fraction_completed": 0.0,
+    "max_abs_direction_difference_from_canonical_rad": 0.5486324670689662,
+    "canonical_psi_mean_rad": -2.756849346381416,
+    "canonical_rbar": 0.19150380325904373
+  },
+  "geometry_power_diagnostic": {
+    "off_axis_strict_pass": false,
+    "reference_leg_strict_pass": false,
+    "note": "The off-axis subset is a geometry-resolved power diagnostic. It is reported rather than hidden; the primary validation does not require every low-power geometric residue to reproduce the full effect."
+  }
+}

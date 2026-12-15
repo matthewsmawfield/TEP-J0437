@@ -1,6 +1,6 @@
 {
   "validation_type": "Multi-Pulsar Data Ingestion",
-  "validation_date": "2026-05-17T16:12:22.934770",
+  "validation_date": "2026-12-02T15:36:42.145077",
   "status": "COMPLETE",
   "note": "All values read from actual pipeline outputs; no hardcoded statistics",
   "data_sources": {
@@ -13,8 +13,8 @@
       "name": "J0437-4715",
       "source": "PPTA DR2 Parkes/CASPSR",
       "distance_pc": 156.3,
-      "H_magnitude_ns": 8.1,
-      "detection_sigma": 7.4,
+      "H_magnitude_ns": 7.908,
+      "detection_sigma": 7.38,
       "role": "Primary reference pulsar"
     },
     {
@@ -22,7 +22,7 @@
       "source": "PPTA DR2 Parkes/CASPSR",
       "distance_pc": 250.0,
       "H_magnitude_ns": 2.557,
-      "detection_sigma": -0.25,
+      "detection_sigma": -0.53,
       "role": "Secondary Parkes/PPTA pulsar"
     },
     {
@@ -170,7 +170,7 @@
     }
   ],
   "ensemble_scaling": {
-    "status": "not_run",
+    "status": "insufficient_data",
     "n_pulsars_with_data": 0,
     "message": "Ensemble scaling requires >= 3 pulsars with kinematics. Currently 0 pulsars available."
   }

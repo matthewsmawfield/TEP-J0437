@@ -1,25 +1,25 @@
 {
   "temporal_holdout": {
-    "train_mean_ns": 26.76991759434391,
-    "train_t": 82.3543815354377,
-    "holdout_mean_ns": 28.279786447599715,
-    "holdout_t": 40.58600738912283,
+    "train_mean_ns": 26.367368804840645,
+    "train_t": 81.31451497462342,
+    "holdout_mean_ns": 29.931913403861934,
+    "holdout_t": 43.823483845273344,
     "both_significant": true,
     "same_sign": true,
     "test_passed": true
   },
   "power_analysis": {
     "n_triplets": 19167,
-    "mean_ns": 27.07107211127389,
-    "t_stat": 91.75579014652597,
-    "cohen_d": 0.6627601812339468,
-    "mde_ns": 0.9852898267702066,
+    "mean_ns": 27.096382986932962,
+    "t_stat": 92.3163696511548,
+    "cohen_d": 0.6668092965376301,
+    "mde_ns": 0.980222409611398,
     "test_passed": true
   },
   "bootstrap_ci": {
-    "observed_mean_ns": 27.07107211127389,
-    "ci_95_lower": 26.486715482763437,
-    "ci_95_upper": 27.655496454617392,
+    "observed_mean_ns": 27.096382986932962,
+    "ci_95_lower": 26.530434393431882,
+    "ci_95_upper": 27.672586018240025,
     "zero_excluded": true,
     "test_passed": true
   },
@@ -28,9 +28,9 @@
     "n_negative": 9671,
     "frac_positive": 0.49543486200239994,
     "frac_negative": 0.5045651379976,
-    "mean_positive_ns": 27.622856636310026,
-    "mean_negative_ns": 26.529272312934186,
-    "magnitude_ratio": 1.0412217987163812,
+    "mean_positive_ns": 27.636058687602723,
+    "mean_negative_ns": 26.566472899707225,
+    "magnitude_ratio": 1.0402607373561918,
     "both_present": true,
     "magnitudes_equal": true,
     "test_passed": true

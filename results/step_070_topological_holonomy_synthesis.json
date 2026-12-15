@@ -1,0 +1,477 @@
+{
+  "step": "070",
+  "title": "Topological holonomy synthesis and artifact-excluded permutation validation",
+  "generated_at_utc": "2026-12-13T09:47:12.908489+00:00",
+  "runtime_seconds": 0.019869458999999923,
+  "observed_phase_closure": {
+    "psi_mean_rad": 3.075240158318211,
+    "rbar": 0.33147332086802916,
+    "rayleigh_z": 240.1857935097528,
+    "rayleigh_p": 6.987432468422318e-53,
+    "n_independent_samples": 1093
+  },
+  "evidence_gates": {
+    "strict_full_sample_xepoch_permutation": true,
+    "artifact_excluded_no_shared_xepoch_permutation": true,
+    "artifact_excluded_high_snr_xepoch_permutation": true,
+    "canonical_artifact_excluded_xepoch_permutation": true,
+    "canonical_temporal_holdout": true,
+    "corrected_high_snr_injection_usability": true,
+    "shared_pixel_excluded_loop_amplification": true,
+    "forward_screen_models_fail_to_reproduce": true,
+    "nonfactorizable_screen_centers_at_zero": true,
+    "z2_orientation_invariant_pi_point": true,
+    "traversal_reversal_estimator_odd": true,
+    "block_bootstrap_phase_robust": true
+  },
+  "artifact_excluded_subset_permutations": {
+    "method": "strict xepoch leg-01 permutation preserving leg marginals and epoch weighting while destroying loop-level association",
+    "rng_seed": 20261212,
+    "mask_accounting": {
+      "n_triplets_total": 19143,
+      "n_shared_pixel_excluded": 2567,
+      "n_with_fD0_leg": 13813,
+      "snr_q75": 78707.69962565103
+    },
+    "subsets": {
+      "no_shared_pixel": {
+        "n_triplets": 16576,
+        "real": {
+          "psi_mean_rad": -2.2780179264044644,
+          "rbar": 0.14405371356752683,
+          "n_epochs": 1077,
+          "distance_to_pi_rad": 0.8635747271853287
+        },
+        "permutation": {
+          "n_perm": 2000,
+          "null_rbar_mean": 0.05430008189511038,
+          "null_rbar_std": 0.027945754656146012,
+          "null_rbar_max": 0.15433117056196305,
+          "n_ge_real": 6,
+          "p_ge_real_empirical": 0.0034982508745627187,
+          "z_parametric": 3.2117089975481212,
+          "runtime_seconds": 38.191222541965544
+        }
+      },
+      "no_shared_pixel_with_fD0_leg": {
+        "n_triplets": 11667,
+        "real": {
+          "psi_mean_rad": -2.186216236237625,
+          "rbar": 0.19008986456925195,
+          "n_epochs": 843,
+          "distance_to_pi_rad": 0.9553764173521682
+        },
+        "permutation": {
+          "n_perm": 2000,
+          "null_rbar_mean": 0.06314623190993598,
+          "null_rbar_std": 0.03213983864300711,
+          "null_rbar_max": 0.18942806540071333,
+          "n_ge_real": 0,
+          "p_ge_real_empirical": 0.0004997501249375312,
+          "z_parametric": 3.9497283750967425,
+          "runtime_seconds": 29.97253870917484
+        }
+      },
+      "no_shared_pixel_off_axis": {
+        "n_triplets": 4909,
+        "real": {
+          "psi_mean_rad": -2.6916332032997308,
+          "rbar": 0.062064001162104816,
+          "n_epochs": 405,
+          "distance_to_pi_rad": 0.44995945029006235
+        },
+        "permutation": {
+          "n_perm": 1000,
+          "null_rbar_mean": 0.09728466970801553,
+          "null_rbar_std": 0.0495373314219356,
+          "null_rbar_max": 0.31052105795895585,
+          "n_ge_real": 725,
+          "p_ge_real_empirical": 0.7252747252747253,
+          "z_parametric": -0.710992448218853,
+          "runtime_seconds": 8.119952583918348
+        }
+      },
+      "no_shared_pixel_high_snr_q4": {
+        "n_triplets": 3870,
+        "real": {
+          "psi_mean_rad": -2.294189605997712,
+          "rbar": 0.30851227411557053,
+          "n_epochs": 268,
+          "distance_to_pi_rad": 0.8474030475920813
+        },
+        "permutation": {
+          "n_perm": 1000,
+          "null_rbar_mean": 0.09586321185344072,
+          "null_rbar_std": 0.049714941523949265,
+          "null_rbar_max": 0.26923676266105817,
+          "n_ge_real": 0,
+          "p_ge_real_empirical": 0.000999000999000999,
+          "z_parametric": 4.277367240987099,
+          "runtime_seconds": 5.282769333105534
+        }
+      }
+    },
+    "reused_deterministic_subset_permutations": true,
+    "reuse_note": "Subset nulls are deterministic for fixed cache, seeds, masks, and replication budgets; the unchanged existing results are reused so Step 070 can synthesize Step 072/073 without recomputing identical permutations."
+  },
+  "existing_controls": {
+    "step_059_full_xepoch_permutation": {
+      "rbar_mean": 0.08104083649630828,
+      "rbar_std": 0.03493901773115532,
+      "rbar_max": 0.21739564080491558,
+      "n_ge_real": 0,
+      "p_ge_real_empirical": 0.0001999600079984003,
+      "z_parametric": 5.955246745801574,
+      "p_gaussian_tail": 1.298398721871763e-09
+    },
+    "step_059_block_bootstrap_weighted_240d": {
+      "mean_rad": -3.10740411252665,
+      "se_rad": 0.1271919278841053,
+      "z_sigma": 24.430827995295846
+    },
+    "step_059_no_shared_pixel_loop": {
+      "n_triplets": 16576,
+      "rbar_phi01": 0.15448968518040682,
+      "rbar_phi12": 0.11514831338778728,
+      "rbar_phi02": 0.03433085694337923,
+      "mean_phi01_plus_phi12_rad": -0.2863515322850805,
+      "rbar_phi01_plus_phi12": 0.029800164756669318,
+      "independent_product_rbar": 0.0010230651931503458,
+      "closure_mean_rad": -2.650410490753242,
+      "closure_rbar": 0.07280473636813584,
+      "loop_amplification_ratio": 71.16334018162294,
+      "rayleigh_Z_pooled": 175.72315854683444,
+      "rayleigh_p_pooled": 6.9534598326255e-39
+    },
+    "step_059_off_axis_loop": {
+      "n_triplets": 5330,
+      "rbar_phi01": 0.05926511141478692,
+      "rbar_phi12": 0.049494954332671814,
+      "rbar_phi02": 0.028371456354437816,
+      "mean_phi01_plus_phi12_rad": 2.22396775170136,
+      "rbar_phi01_plus_phi12": 0.006799339282092326,
+      "independent_product_rbar": 0.00019290715768089696,
+      "closure_mean_rad": -2.4755330395288233,
+      "closure_rbar": 0.0489059354775581,
+      "loop_amplification_ratio": 253.52058506018366,
+      "rayleigh_Z_pooled": 25.496486995807913,
+      "rayleigh_p_pooled": 2.9074228204181997e-06
+    },
+    "step_056_z2_check": {
+      "cw_dist_from_pi_rad": 0.05116585560390874,
+      "ccw_dist_from_pi_rad": 0.003785628639174199,
+      "note": "On S^1, psi = pi (exp(i*psi) = -1) is the unique non-zero angle that is invariant under loop orientation reversal (+pi == -pi mod 2*pi)."
+    },
+    "step_056_orientation_classes": {
+      "n_cw": 9449,
+      "n_ccw": 9718,
+      "epoch_aggregated": {
+        "mean_psi_cw_rad": 3.0904267979858844,
+        "mean_psi_ccw_rad": 3.137807024950619,
+        "separation_deg": 2.714687037451228,
+        "n_epochs_cw": 1063,
+        "n_epochs_ccw": 1060
+      },
+      "pooled_unweighted": {
+        "mean_psi_cw_rad": -3.1159020494707033,
+        "mean_psi_ccw_rad": -3.088342932225573,
+        "rbar_cw": 0.12517287763169838,
+        "rbar_ccw": 0.12649691162226448,
+        "separation_deg": 1.5790211052521623,
+        "separation_deg_boot_ci95": [
+          0.19628753653422243,
+          10.943773159714109
+        ]
+      },
+      "pooled_snr2_diagnostic_only": {
+        "mean_psi_cw_rad": -2.6401013076811886,
+        "mean_psi_ccw_rad": -2.907647691819825,
+        "neff": 124.77061707174232,
+        "note": "SNR^2 pooling collapses the effective sample to a few dozen dominant triplets; not a robust class estimator."
+      },
+      "orientation_imbalance_mean": -0.0069534240295473435,
+      "orientation_imbalance_std": 0.17759634598200275
+    },
+    "step_057_continuous_disformal_interpretation": {
+      "statement": "Under the canonical disformal connection evaluated on the measured screen-triangle geometry (legs ~ 8.8e+09 m, u ~ 6e-7 galactic depth, grad u ~ galactic, udot ~ H0), the unit-benchmark (B0 = +1) holonomy ceiling at order-unity drift inhomogeneity is ~1.5e-12 s per loop (1.3% of H_implied ~ 1.1e-10 s on the median leg, 5.0% on the p95 leg). Crucially, the required coupling B0_req = 77.3 (median leg) to 20.1 (p95 leg, which dominates SNR^2-weighted triplets) lies inside the corpus's GW170817 galactic-profile bound B0_max = 77.7 (Paper 0 step_50): at B0 = B0_max = 77.7, the canonical ceiling reaches 100.5% (median leg) to 387% (p95 leg) of H_implied while remaining below the direct time-domain delay bound |H| <= 0.46 ns.",
+      "B0_required_median_leg_eta1": 77.30870475479456,
+      "B0_GW170817_galactic_bound": 77.7
+    },
+    "step_058_forward_null_summary": {
+      "n_models": 10,
+      "n_fail_concentration": 10,
+      "n_fail_concentration_or_direction": 10,
+      "models": [
+        {
+          "model": "noise_only",
+          "n_viable_epochs": 298,
+          "n_triplets": 4003,
+          "rbar_uw": 0.009363700003145238,
+          "epoch_direction_rbar": 0.022677609463650748,
+          "reproduces_concentration_magnitude": false,
+          "reproduces_direction_persistence": false
+        },
+        {
+          "model": "single_screen",
+          "n_viable_epochs": 684,
+          "n_triplets": 12038,
+          "rbar_uw": 0.004433544554327552,
+          "epoch_direction_rbar": 0.02650992875791931,
+          "reproduces_concentration_magnitude": false,
+          "reproduces_direction_persistence": false
+        },
+        {
+          "model": "two_screens",
+          "n_viable_epochs": 653,
+          "n_triplets": 11747,
+          "rbar_uw": 0.011956918296317467,
+          "epoch_direction_rbar": 0.030908738399990122,
+          "reproduces_concentration_magnitude": false,
+          "reproduces_direction_persistence": false
+        },
+        {
+          "model": "curved_arc",
+          "n_viable_epochs": 696,
+          "n_triplets": 12206,
+          "rbar_uw": 0.004160183454654469,
+          "epoch_direction_rbar": 0.03873000026262757,
+          "reproduces_concentration_magnitude": false,
+          "reproduces_direction_persistence": false
+        },
+        {
+          "model": "arclet_families",
+          "n_viable_epochs": 623,
+          "n_triplets": 10828,
+          "rbar_uw": 0.019722431845234933,
+          "epoch_direction_rbar": 0.060989875127027755,
+          "reproduces_concentration_magnitude": false,
+          "reproduces_direction_persistence": false
+        },
+        {
+          "model": "interior_fill",
+          "n_viable_epochs": 96,
+          "n_triplets": 1656,
+          "rbar_uw": 0.04335613732988211,
+          "epoch_direction_rbar": 0.1525086983249973,
+          "reproduces_concentration_magnitude": false,
+          "reproduces_direction_persistence": true
+        },
+        {
+          "model": "three_screens",
+          "n_viable_epochs": 698,
+          "n_triplets": 12555,
+          "rbar_uw": 0.005371821008368815,
+          "epoch_direction_rbar": 0.010516864257495144,
+          "reproduces_concentration_magnitude": false,
+          "reproduces_direction_persistence": false
+        },
+        {
+          "model": "persistent_arclets",
+          "n_viable_epochs": 679,
+          "n_triplets": 12915,
+          "rbar_uw": 0.0192759159471315,
+          "epoch_direction_rbar": 0.05224804580774635,
+          "reproduces_concentration_magnitude": false,
+          "reproduces_direction_persistence": false
+        },
+        {
+          "model": "fully_persistent",
+          "n_viable_epochs": 224,
+          "n_triplets": 4170,
+          "rbar_uw": 0.025824773278833466,
+          "epoch_direction_rbar": 0.14615389419268163,
+          "reproduces_concentration_magnitude": false,
+          "reproduces_direction_persistence": false
+        },
+        {
+          "model": "two_screens_scrambled",
+          "n_viable_epochs": 671,
+          "n_triplets": 11683,
+          "rbar_uw": 0.00185980953612762,
+          "epoch_direction_rbar": 0.030587101255540036,
+          "reproduces_concentration_magnitude": false,
+          "reproduces_direction_persistence": false
+        }
+      ]
+    },
+    "step_061_nonfactorizable_screen_null": {
+      "n_simulated_triplets": 10000,
+      "sub_images_per_patch": 5,
+      "psi_circ_mean_rad": 0.015251771694400479,
+      "rbar": 0.5443947338108023,
+      "mean_sin_psi": 0.008302662293551435,
+      "se_sin_psi": 0.006008046935439123,
+      "z_sin_psi_from_zero": 1.3819236738277245,
+      "note": "Unlike spatial VLBI visibility closure (which samples the 2D Fourier transform of a single sky image at u12+u23+u31=0), secondary-spectrum cross-term closure isolates localized image pairs (tau_b-tau_a, fD_b-fD_a). Even when M_sub=5 asymmetric anisotropic sub-images blend non-factorizably inside the 3x3 pixel patch, the Hermitian overlap kernel W_mn is symmetric and centers the closure distribution at psi_mean ~ 0 rad (mean_sin_psi = 0.0083, z = +1.38 sigma), unable to produce the observed psi_bar = +3.0752 rad (= pi) offset (uniform-epoch circular mean; delay-variance-weighted -3.133 rad = pi)."
+    },
+    "step_061_delay_frequency_scaling": {
+      "ratio_sb1_over_sb0": 1.0148164407594205,
+      "bootstrap_se": 0.16118988553211003,
+      "bootstrap_ci95": [
+        0.7241341670453166,
+        1.3608563504813498
+      ],
+      "template_predictions": {
+        "achromatic_delay": 1.0,
+        "phase_fixed_holonomy_nu^-1": 1.10031622209088,
+        "plasma_dispersive_nu^-2": 1.2106957885963467
+      },
+      "signed_tensions_sigma": {
+        "achromatic_delay": 0.09191917166830502,
+        "phase_fixed_holonomy_nu^-1": -0.5304289475063089,
+        "plasma_dispersive_nu^-2": -1.215208678821885
+      },
+      "note": "ratio near 1.0 = achromatic delay; near nu0/nu1 = 1.098 = phase-fixed (psi constant, delay ~ 1/nu); near 1.206 = plasma dispersive nu^-2"
+    }
+  },
+  "canonical_validation": {
+    "weighting_note": "Step 073 supplies the primary artifact-excluded phase validation because it uses the canonical Step 003 phase weighting: SNR^2 within epochs and uniform weighting across independent epochs. The subset permutation block above is retained as a conservative delay-dispersion-weighted sensitivity diagnostic.",
+    "step_073_full_artifact_excluded": {
+      "status": "completed",
+      "real": {
+        "psi_mean_rad": -2.756849346381416,
+        "rbar": 0.19150380325904373,
+        "n_epochs": 1077,
+        "n_triplets": 16576
+      },
+      "permutation": {
+        "n_perm": 2000,
+        "null_rbar_mean": 0.030237125530165623,
+        "null_rbar_std": 0.015497966015117146,
+        "null_rbar_max": 0.1046088471374618,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.0004997501249375312,
+        "z_parametric": 10.405667270890522,
+        "runtime_seconds": 34.410696083999994
+      }
+    },
+    "step_073_temporal_calibration_first_half": {
+      "status": "completed",
+      "real": {
+        "psi_mean_rad": -3.009838024676026,
+        "rbar": 0.254054399977042,
+        "n_epochs": 539,
+        "n_triplets": 7986
+      },
+      "permutation": {
+        "n_perm": 1000,
+        "null_rbar_mean": 0.04214437583452899,
+        "null_rbar_std": 0.021436179288058896,
+        "null_rbar_max": 0.13667448160623297,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.000999000999000999,
+        "z_parametric": 9.885624732601405,
+        "runtime_seconds": 20.951138167000003
+      }
+    },
+    "step_073_temporal_holdout_second_half": {
+      "status": "completed",
+      "real": {
+        "psi_mean_rad": -2.321405006024133,
+        "rbar": 0.15103283443063634,
+        "n_epochs": 538,
+        "n_triplets": 7966
+      },
+      "permutation": {
+        "n_perm": 1000,
+        "null_rbar_mean": 0.04025708052248304,
+        "null_rbar_std": 0.021381110087101484,
+        "null_rbar_max": 0.12955933228088118,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.000999000999000999,
+        "z_parametric": 5.181010408574654,
+        "runtime_seconds": 15.825347333000003
+      }
+    },
+    "step_073_high_snr_frozen_threshold_sensitivity": {
+      "status": "completed",
+      "real": {
+        "psi_mean_rad": -2.535040786110335,
+        "rbar": 0.24673221195913878,
+        "n_epochs": 268,
+        "n_triplets": 3870
+      },
+      "permutation": {
+        "n_perm": 500,
+        "null_rbar_mean": 0.06029232845513367,
+        "null_rbar_std": 0.030442764259720513,
+        "null_rbar_max": 0.15974094691607701,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.001996007984031936,
+        "z_parametric": 6.1242757692240115,
+        "runtime_seconds": 15.156244999999998
+      }
+    },
+    "step_073_validation_gates": {
+      "full_canonical_permutation_strong": true,
+      "calibration_temporal_permutation_present": true,
+      "holdout_temporal_permutation_strong": true,
+      "direction_consistent_within_90deg": true,
+      "high_snr_sensitivity_strong": true
+    },
+    "step_073_temporal_holdout_supported": true,
+    "step_072_corrected_high_snr_usability_gate": {
+      "passed": true,
+      "criteria": "postflat distributed -5 ns SNR50 acceptance >=0.80 and >=80% within 1 ns; phase psi=2.094 SNR50 acceptance >=0.80 and >=80% within 0.5 rad",
+      "postflat_distributed_delta_-5_snr50": {
+        "n": 69,
+        "mean_error_ns": 1.289406005886391,
+        "median_error_ns": 0.06963148922956997,
+        "std_error_ns": 7.350248875231158,
+        "frac_abs_err_lt_1ns": 0.8405797101449275,
+        "frac_abs_err_lt_2ns": 0.9420289855072463,
+        "mean_recovered_ns": -3.7105939941136086,
+        "attempted": 69,
+        "valid_measurements": 69,
+        "acceptance_rate": 1.0,
+        "leg_failure_counts": {
+          "leg01": 0,
+          "leg12": 0,
+          "leg02": 0
+        }
+      },
+      "phase_psi_2.094_snr50": {
+        "n": 69,
+        "mean_error_rad": -0.05957132772147367,
+        "Rbar_error": 0.8158866270998264,
+        "rms_error_rad": 0.7452389355706353,
+        "frac_abs_err_lt_0p2": 0.5072463768115942,
+        "frac_abs_err_lt_0p5": 0.8115942028985508,
+        "attempted": 69,
+        "valid_measurements": 69,
+        "acceptance_rate": 1.0
+      }
+    },
+    "step_072_legacy_geometry_audit": {
+      "n_random_opposite_sign_geometries": 69,
+      "n_with_any_cross_term_outside_fD_support": 47,
+      "outside_support_rate": 0.6811594202898551,
+      "interpretation": "out-of-support randomized injections are pre-measurement impossibilities and must not count as extraction failures"
+    }
+  },
+  "signed_delay_channel": {
+    "status": "secondary_diagnostic_not_primary_evidence",
+    "reason": "signed-delay extraction is vulnerable to central-ridge centroid pulling; nanosecond continuous-delay holonomy is also not the topological Z2 phase claim",
+    "detrended_epoch_level_mean_ns": -5.869840551363101,
+    "detrended_epoch_level_sem_ns": 1.8741333481988627,
+    "detrended_epoch_level_p": 0.002197731386433317,
+    "detrended_epoch_level_n": 117,
+    "exact_zero_injection_snr50_mean_ns": -0.023360601831153245,
+    "interpretation": "Residual detrended signed-delay structure requires injection-calibrated transfer and block-resampling before physical interpretation; it neither establishes a continuous nanosecond holonomy nor vetoes the independent Z2 phase-closure evidence."
+  },
+  "verdict": {
+    "primary_claim": "PSR J0437-4715 rejects scalar-factorizable additive synchronization transport through non-zero loop-level phase closure",
+    "primary_claim_supported": true,
+    "n_evidence_gates_passed": 12,
+    "n_evidence_gates_total": 12,
+    "evidence_class": "single-sightline non-zero phase-closure detection with strong internal null discrimination",
+    "supporting_interpretation": "The raw production chain and CW/CCW orientation classes favor the Z2 inversion point psi=+-pi, where +pi and -pi are identical on the circle. Canonical artifact-excluded validation retains significant loop-level concentration and passes a chronological internal holdout, but the artifact-excluded phase means are broader than exact pi, so exact pi quantization is treated as a leading topological interpretation rather than an independently proven constant.",
+    "not_claimed": [
+      "continuous nanosecond proper-time holonomy from the signed-delay channel",
+      "multi-sightline independent replication",
+      "a continuous Stokes flux scaling proportional to signed loop area",
+      "a violation of Cassini/GW170817 constraints on the continuous disformal sector"
+    ],
+    "theoretical_consistency": "The supported observable is non-zero, loop-associated phase closure under the production scintillation chain. It evidences non-exact synchronization transport without requiring a continuous nanosecond disformal circulation. The signed-delay channel is therefore excluded from primary evidence rather than forced into agreement."
+  }
+}

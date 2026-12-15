@@ -1,9 +1,9 @@
-[2026-05-17 16:12:37] [INFO] ================================================================================
-[2026-05-17 16:12:37] [INFO] STEP step_031_tep_theoretical_predictions STARTED
-[2026-05-17 16:12:37] [INFO] Description: TEP theoretical predictions
-[2026-05-17 16:12:37] [INFO] Physics: Generate theoretical TEP predictions for comparison
-[2026-05-17 16:12:37] [INFO] Method: Compute |H| scaling from TEP framework parameters
-[2026-05-17 16:12:37] [INFO] ================================================================================
-[2026-05-17 16:12:38] [INFO] ================================================================================
-[2026-05-17 16:12:38] [INFO] STEP COMPLETED SUCCESSFULLY (0.6 seconds)
-[2026-05-17 16:12:38] [INFO] ================================================================================
+[2026-12-02 15:52:33] [INFO] ================================================================================
+[2026-12-02 15:52:33] [INFO] STEP step_031_tep_theoretical_predictions STARTED
+[2026-12-02 15:52:33] [INFO] Description: TEP theoretical predictions
+[2026-12-02 15:52:33] [INFO] Physics: Generate theoretical TEP predictions for comparison
+[2026-12-02 15:52:33] [INFO] Method: Compute |H| scaling from TEP framework parameters
+[2026-12-02 15:52:33] [INFO] ================================================================================
+[2026-12-02 15:52:35] [INFO] ================================================================================
+[2026-12-02 15:52:35] [INFO] STEP COMPLETED SUCCESSFULLY (2.4 seconds)
+[2026-12-02 15:52:35] [INFO] ================================================================================

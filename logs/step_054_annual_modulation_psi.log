@@ -1,0 +1,9 @@
+[2026-12-05 17:33:53] [INFO] ================================================================================
+[2026-12-05 17:33:53] [INFO] STEP step_054_annual_modulation_psi STARTED
+[2026-12-05 17:33:53] [INFO] Description: Sinusoidal annual-modulation fit on per-epoch psi and signed delays
+[2026-12-05 17:33:53] [INFO] Physics: Bound the kinematic orbital-projection channel on Earth's ~30 km/s annual velocity
+[2026-12-05 17:33:53] [INFO] Method: Regress epoch series on {1, sin 2*pi*t, cos 2*pi*t}; nested F-test against the constant model for both pulsars
+[2026-12-05 17:33:53] [INFO] ================================================================================
+[2026-12-05 17:33:54] [INFO] ================================================================================
+[2026-12-05 17:33:54] [INFO] STEP COMPLETED SUCCESSFULLY (0.1 seconds)
+[2026-12-05 17:33:54] [INFO] ================================================================================

@@ -72,3 +72,9 @@ manuscripts/
 
 # Editor workspace state
 *.code-workspace
+
+# Cleanup / hygiene rules
+.venv*/
+data/raw/**/*.rf
+data/raw/**/*.dat
+data/secondary/

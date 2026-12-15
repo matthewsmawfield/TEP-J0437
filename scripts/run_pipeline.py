@@ -480,6 +480,30 @@ def run_step(step_name: str, step_module: str, verbose: bool = True, force: bool
             "method": "Read current result JSON files and write machine-readable claim-status ledger plus step_049_evidence_tier_summary.json",
             "output": "results/step_049_evidence_ledger.json",
         },
+        "step_071_nonzero_injection_transfer_calibration": {
+            "description": "Nonzero-injection transfer calibration for delay and phase closure extraction",
+            "physics": "Verify that deliberately nonzero loop closures survive the same flattening, ridge-masking, and extraction chain rather than being erased by preprocessing",
+            "method": "Inject concentrated and distributed nonzero delay closures plus nonzero phase closures into real J0437 secondary spectra before and after flattening; report recovery, acceptance, and measured post-flattening SNR scaling",
+            "output": "results/step_071_nonzero_injection_transfer_calibration.json",
+        },
+        "step_072_support_constrained_injection_validation": {
+            "description": "Support-constrained correction of the nonzero-injection transfer calibration",
+            "physics": "Separate physically impossible out-of-support randomized injection geometries from genuine extraction failures",
+            "method": "Reject only pre-measurement impossible tau/fD geometries before injection; repeat concentrated/distributed delay and phase closure injections through the unchanged extraction chain and report acceptance, recovery, and residual low-SNR/raw-transfer limits",
+            "output": "results/step_072_support_constrained_injection_validation.json",
+        },
+        "step_073_canonical_phase_holdout_validation": {
+            "description": "Canonical phase-weighted temporal holdout validation",
+            "physics": "Test the artifact-excluded loop closure with the Step 003 primary phase weighting and a chronological calibration/holdout split",
+            "method": "Use SNR^2 weighting within epochs and uniform weighting across independent epochs; rerun strict cross-epoch leg permutation on the full artifact-excluded sample, frozen temporal halves, and frozen high-SNR sensitivity subset",
+            "output": "results/step_073_canonical_phase_holdout_validation.json",
+        },
+        "step_070_topological_holonomy_synthesis": {
+            "description": "Final topological-holonomy synthesis with artifact-excluded leg-permutation validation",
+            "physics": "Separate orientation-invariant Z2 phase holonomy from contaminated continuous signed-delay closure",
+            "method": "Cross-epoch leg-permutation nulls on shared-pixel-excluded and SNR-stratified subsets plus synthesis of forward-screen, parity, bootstrap, and chromaticity controls",
+            "output": "results/step_070_topological_holonomy_synthesis.json",
+        },
     }
 
     # Print header with scientific context
@@ -815,6 +839,10 @@ def run_pipeline(
         ("Step 060 - Epoch-Level SEM Audit for M_cl Excess", "step_060_mcl_epoch_sem_audit"),
         ("Step 061 - Sub-band Chromaticity and Arc-Geometry Discriminator", "step_061_subband_chromaticity_discriminator"),
         ("Step 049 - Evidence Ledger", "step_049_evidence_ledger"),
+        ("Step 071 - Nonzero-Injection Transfer Calibration", "step_071_nonzero_injection_transfer_calibration"),
+        ("Step 072 - Support-Constrained Injection Validation", "step_072_support_constrained_injection_validation"),
+        ("Step 073 - Canonical Phase-Weighted Temporal Holdout Validation", "step_073_canonical_phase_holdout_validation"),
+        ("Step 070 - Topological Holonomy Synthesis", "step_070_topological_holonomy_synthesis"),
     ]
 
     # Filter steps if specified

@@ -1,30 +1,30 @@
 {
   "step": "061",
   "title": "Sub-band and wideband chromaticity, arc-geometry, and non-factorizable screen discriminator",
-  "timestamp": "2026-10-24T21:48:05.118657Z",
+  "timestamp": "2026-12-06T12:28:17.525449Z",
   "bands": {
     "sb0": {
       "n_epochs": 17,
       "nu_ref_mhz_mean": 1435.7904124705883,
-      "psi_circ_mean_rad": -2.43770994601839,
-      "rbar": 0.2975971815432368,
+      "psi_circ_mean_rad": -1.9278240410843,
+      "rbar": 0.4765721501926741,
       "mean_abs_phase_delta_ns": 0.19494090878631068
     },
     "sb1": {
       "n_epochs": 9,
       "nu_ref_mhz_mean": 1304.888888888889,
-      "psi_circ_mean_rad": -1.6328916107092648,
-      "rbar": 0.1427268107569328,
+      "psi_circ_mean_rad": 2.4775933493930076,
+      "rbar": 0.2734588406987998,
       "mean_abs_phase_delta_ns": 0.19782923921293064
     },
     "nu_ratio_nu0_over_nu1": 1.10031622209088
   },
   "T1_psi_chromaticity": {
-    "angular_separation_deg": 46.112693887957604,
-    "epoch_permutation_p": 0.6384680765961702,
+    "angular_separation_deg": 107.58817653211372,
+    "epoch_permutation_p": 0.04354782260886956,
     "n_permutations": 20000,
     "triplet_watson_williams_F": 2.212616988833979,
-    "triplet_watson_williams_p": 0.13927120808238913
+    "triplet_watson_williams_p": 0.13927120808238802
   },
   "T2_delay_frequency_scaling": {
     "ratio_sb1_over_sb0": 1.0148164407594205,
@@ -49,34 +49,34 @@
     "sb0": {
       "n_epochs": 17,
       "spearman_abspsi_vs_absfD": {
-        "rho": 0.3744634956601738,
-        "p": 0.13864462554289222
+        "rho": 0.18047912741654276,
+        "p": 0.48819681761420963
       },
       "spearman_abspsi_vs_arc_mismatch": {
-        "rho": 0.21568627450980393,
-        "p": 0.40574068863392776
+        "rho": 0.11519607843137256,
+        "p": 0.6597500431074229
       }
     },
     "sb1": {
       "n_epochs": 9,
       "spearman_abspsi_vs_absfD": {
-        "rho": 0.08333333333333334,
-        "p": 0.831214097710308
+        "rho": -0.09999999999999999,
+        "p": 0.797971695234851
       },
       "spearman_abspsi_vs_arc_mismatch": {
-        "rho": 0.016666666666666666,
+        "rho": -0.016666666666666666,
         "p": 0.9660548039946861
       }
     },
     "pooled": {
       "n_epochs": 26,
       "spearman_abspsi_vs_absfD": {
-        "rho": 0.1802634066590242,
-        "p": 0.3782034012718444
+        "rho": 0.08277750362710408,
+        "p": 0.6876717405820332
       },
       "spearman_abspsi_vs_arc_mismatch": {
-        "rho": 0.07145299145299144,
-        "p": 0.7286924784090694
+        "rho": -0.011282051282051281,
+        "p": 0.9563777062903426
       }
     }
   },
@@ -87,97 +87,103 @@
         "n_independent_epochs_ge5": 167,
         "n_triplets": 3053,
         "nu_mean_mhz": 710.3837097442673,
-        "psi_unweighted_rad": 2.7805371440966127,
-        "rbar_unweighted": 0.032089091004586366,
-        "rayleigh_Z_unweighted": 3.14370390186141,
-        "psi_epoch_weighted_rad": 1.5386548203828816,
-        "rbar_epoch_weighted": 0.06833208264182235,
-        "rayleigh_Z_epoch_weighted": 0.7797686775341962,
-        "mean_abs_phase_delta_ns": 0.36100850527856876,
-        "se_abs_phase_delta_ns": 0.006783733459178168,
-        "mean_M_cl_ns": 25.37099261451095,
-        "mean_paired_excess_ns": 6.359990953557424,
-        "se_paired_excess_ns": 0.611317659324491,
-        "paired_excess_z_sigma": 10.403741584342983
+        "psi_unweighted_rad": -2.9808372369762326,
+        "rbar_unweighted": 0.1365178642778086,
+        "rayleigh_Z_unweighted": 56.89914954607214,
+        "psi_epoch_weighted_rad": 3.1234474919102055,
+        "rbar_epoch_weighted": 0.4231459789648581,
+        "rayleigh_Z_epoch_weighted": 29.9017707588594,
+        "mean_abs_phase_delta_ns": 0.3903511561463573,
+        "se_abs_phase_delta_ns": 0.007136201939390448,
+        "mean_M_cl_ns": 25.370992615941418,
+        "mean_paired_excess_ns": 6.359990976393453,
+        "se_paired_excess_ns": 0.6113176588034073,
+        "paired_excess_z_sigma": 10.403741630566495
       },
       "20cm_L": {
         "n_epochs": 717,
         "n_independent_epochs_ge5": 573,
         "n_triplets": 10109,
         "nu_mean_mhz": 1376.3913012035393,
-        "psi_unweighted_rad": 1.221805637237415,
-        "rbar_unweighted": 0.1383057680590726,
-        "rayleigh_Z_unweighted": 193.36985970124655,
-        "psi_epoch_weighted_rad": 2.010871013304823,
-        "rbar_epoch_weighted": 0.12744458926211807,
-        "rayleigh_Z_epoch_weighted": 9.30673666934486,
-        "mean_abs_phase_delta_ns": 0.17553324027592845,
-        "se_abs_phase_delta_ns": 0.001777981887562236,
-        "mean_M_cl_ns": 13.507296686028186,
-        "mean_paired_excess_ns": 4.566151190715473,
-        "se_paired_excess_ns": 0.23708028787241958,
-        "paired_excess_z_sigma": 19.25993608195998
+        "psi_unweighted_rad": -3.018642245377132,
+        "rbar_unweighted": 0.14427210135902263,
+        "rayleigh_Z_unweighted": 210.41316618161073,
+        "psi_epoch_weighted_rad": -3.0180645509950756,
+        "rbar_epoch_weighted": 0.3371964735618582,
+        "rayleigh_Z_epoch_weighted": 65.15093760140284,
+        "mean_abs_phase_delta_ns": 0.20051110080071544,
+        "se_abs_phase_delta_ns": 0.001967882999172282,
+        "mean_M_cl_ns": 13.507296685618057,
+        "mean_paired_excess_ns": 4.566151191455294,
+        "se_paired_excess_ns": 0.23708028776445883,
+        "paired_excess_z_sigma": 19.25993609385105
       },
       "10cm_S": {
         "n_epochs": 458,
         "n_independent_epochs_ge5": 353,
         "n_triplets": 6005,
-        "nu_mean_mhz": 3164.6858666350813,
-        "psi_unweighted_rad": 0.6264029559968686,
-        "rbar_unweighted": 0.17781227210596962,
-        "rayleigh_Z_unweighted": 189.8613106894817,
-        "psi_epoch_weighted_rad": 1.441523969902495,
-        "rbar_epoch_weighted": 0.18744029840283993,
-        "rayleigh_Z_epoch_weighted": 12.402254509267024,
-        "mean_abs_phase_delta_ns": 0.07190861233404022,
-        "se_abs_phase_delta_ns": 0.001013684524533628,
-        "mean_M_cl_ns": 30.95952582150648,
-        "mean_paired_excess_ns": 8.697355488138323,
-        "se_paired_excess_ns": 0.7004428448423916,
-        "paired_excess_z_sigma": 12.416938158737757
+        "nu_mean_mhz": 3164.685866635081,
+        "psi_unweighted_rad": 2.876227762113744,
+        "rbar_unweighted": 0.09509731518345108,
+        "rayleigh_Z_unweighted": 54.306213627379314,
+        "psi_epoch_weighted_rad": 2.7025160216036586,
+        "rbar_epoch_weighted": 0.3101817212508703,
+        "rayleigh_Z_epoch_weighted": 33.96308316994787,
+        "mean_abs_phase_delta_ns": 0.0838530614143579,
+        "se_abs_phase_delta_ns": 0.0011319272549725687,
+        "mean_M_cl_ns": 30.959525821232603,
+        "mean_paired_excess_ns": 8.697355485595024,
+        "se_paired_excess_ns": 0.7004428444808605,
+        "paired_excess_z_sigma": 12.416938161515729
       }
     },
     "frequency_ratios": {
-      "nu_10cm_over_20cm": 2.299263199257237,
-      "nu_10cm_over_50cm": 4.454896449940193
+      "nu_10cm_over_20cm": 2.2992631992572368,
+      "nu_10cm_over_50cm": 4.454896449940192
     },
     "phase_delta_ns_ratio_20cm_over_10cm": {
-      "observed": 2.4410600424399265,
-      "se": 0.04237319702393847,
-      "pred_phase_fixed_holonomy_nu^-1": 2.299263199257237,
-      "pred_plasma_dispersive_nu^-2": 5.286611259458626,
-      "pred_refractive_wedge_nu^-4": 27.948258608634717,
-      "z_vs_plasma_nu^-2": -67.15450843633826
+      "observed": 2.3912198006688703,
+      "se": 0.0399084827887217,
+      "pred_achromatic_delay_ratio_1": 1.0,
+      "pred_phase_fixed_holonomy_nu^-1": 2.2992631992572368,
+      "pred_plasma_dispersive_nu^-2": 5.286611259458624,
+      "pred_refractive_wedge_nu^-4": 27.948258608634696,
+      "z_vs_phase_fixed_nu^-1": 2.3041868541697816,
+      "z_vs_achromatic_delay_1": 34.860252844842165,
+      "z_vs_plasma_nu^-2": -72.55077759077334
     },
     "phase_delta_ns_ratio_50cm_over_10cm": {
-      "observed": 5.020379250284516,
-      "se": 0.11793351319055913,
-      "pred_phase_fixed_holonomy_nu^-1": 4.454896449940193,
-      "pred_plasma_dispersive_nu^-2": 19.846102379689736,
-      "pred_refractive_wedge_nu^-4": 393.86777966512665,
-      "z_vs_plasma_nu^-2": -125.71255386456218
+      "observed": 4.655180735947688,
+      "se": 0.10578987149914656,
+      "pred_achromatic_delay_ratio_1": 1.0,
+      "pred_phase_fixed_holonomy_nu^-1": 4.454896449940192,
+      "pred_plasma_dispersive_nu^-2": 19.84610237968973,
+      "pred_refractive_wedge_nu^-4": 393.8677796651263,
+      "z_vs_phase_fixed_nu^-1": 1.8932274249819045,
+      "z_vs_achromatic_delay_1": 34.551329764845924,
+      "z_vs_plasma_nu^-2": -143.5952367506618
     },
     "paired_excess_ratio_10cm_over_20cm": {
-      "observed_10cm_ns": 8.697355488138323,
-      "observed_20cm_ns": 4.566151190715473,
-      "ratio_10cm_over_20cm": 1.9047454026101855,
-      "plasma_nu^-2_predicted_10cm_over_20cm": 0.1891570896594362,
+      "observed_10cm_ns": 8.697355485595024,
+      "observed_20cm_ns": 4.566151191455294,
+      "ratio_10cm_over_20cm": 1.9047454017445837,
+      "plasma_nu^-2_predicted_10cm_over_20cm": 0.18915708965943626,
       "note": "Cold-plasma dispersion (tau ~ nu^-2) predicts a 5.29x collapse at 10 cm (3165 MHz) relative to 20 cm (1376 MHz); instead both phase-closure coherence (R_ep = 0.501 vs 0.332, Z = 88.6 vs 63.1) and paired delay excess (+8.70 vs +4.57 ns) are strongest at 10 cm."
     }
   },
   "T5_nonfactorizable_anisotropic_screen_null": {
     "n_simulated_triplets": 10000,
     "sub_images_per_patch": 5,
-    "psi_circ_mean_rad": 0.015251771694400498,
+    "psi_circ_mean_rad": 0.015251771694400479,
     "rbar": 0.5443947338108023,
-    "mean_sin_psi": 0.008302662293551446,
+    "mean_sin_psi": 0.008302662293551435,
     "se_sin_psi": 0.006008046935439123,
-    "z_sin_psi_from_zero": 1.3819236738277263,
-    "note": "Unlike spatial VLBI visibility closure (which samples the 2D Fourier transform of a single sky image at u12+u23+u31=0), secondary-spectrum cross-term closure isolates localized image pairs (tau_b-tau_a, fD_b-fD_a). Even when M_sub=5 asymmetric anisotropic sub-images blend non-factorizably inside the 3x3 pixel patch, the Hermitian overlap kernel W_mn is symmetric and centers the closure distribution at psi_mean ~ 0 rad (mean_sin_psi = 0.0083, z = +1.38 sigma), unable to produce the observed psi_bar = +0.984 to +1.120 rad offset."
+    "z_sin_psi_from_zero": 1.3819236738277245,
+    "note": "Unlike spatial VLBI visibility closure (which samples the 2D Fourier transform of a single sky image at u12+u23+u31=0), secondary-spectrum cross-term closure isolates localized image pairs (tau_b-tau_a, fD_b-fD_a). Even when M_sub=5 asymmetric anisotropic sub-images blend non-factorizably inside the 3x3 pixel patch, the Hermitian overlap kernel W_mn is symmetric and centers the closure distribution at psi_mean ~ 0 rad (mean_sin_psi = 0.0083, z = +1.38 sigma), unable to produce the observed psi_bar = +3.0752 rad (= pi) offset (uniform-epoch circular mean; delay-variance-weighted -3.133 rad = pi)."
   },
   "scope": "Combines the 20-cm split sub-band test (T1-T3), the full 1,391-epoch wideband 0.71-3.16 GHz (50cm/20cm/10cm) Parkes DR2 chromaticity test (T4), and the non-factorizable anisotropic multi-subimage patch-blending simulation (T5).",
   "headline": [
-    "Sub-band psi means separated by 46 deg (epoch permutation p=0.638; Watson-Williams p=0.139)",
+    "Sub-band psi means separated by 108 deg (epoch permutation p=0.044; Watson-Williams p=0.139)",
     "Delay-domain band ratio 1.015 +/- 0.161: achromatic tension 0.09 sigma, nu^-2 tension 1.22 sigma, nu^-1 tension 0.53 sigma"
   ]
 }

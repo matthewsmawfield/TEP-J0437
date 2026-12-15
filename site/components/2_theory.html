@@ -211,22 +211,24 @@
 </p>
 
 <p>
-    The Phase Closure \(\psi\) is therefore the appropriate zero-centered test
-    statistic: it cancels to zero for rank-one scalar-factorizable delays,
-    while any physical mechanism producing non-factorizable delay-Doppler
-    cross-term phase structure yields \(\langle \psi \rangle \neq 0\).
-    Because the Rayleigh statistic \(Z=2n_{\rm eff}\bar{R}^2\) measures circular
-    concentration (rejecting circular uniformity) and is invariant under rotating
-    all angles by a constant offset, rejection of \(\langle\psi\rangle = 0\) is
-    established by the circular mean and its bootstrap confidence interval
-    (\(\bar{\psi}=0.984\pm0.046\) rad, 95% CI \([0.737,1.235]\) rad; unweighted
-    \(\psi=1.120\) rad, 95% CI \([0.990,1.253]\) rad, both excluding zero), while
-    Rayleigh \(Z=59.21\) (\(p=1.39\times10^{-13}\) weighted; \(p=1.34\times10^{-44}\)
-    unweighted) establishes that the phase distribution is sharply concentrated
-    rather than uniform circular noise. The interpretation of this non-zero
-    mean offset as a synchronization-holonomy candidate follows from the TEP
-    measurement model (Appendix A.4–A.5), while the statistical exclusion of
-    \(\langle\psi\rangle=0\) under the tested estimator is model-independent.
+    The Phase Closure \(\psi\) and the raw signed closure delay
+    \(\delta = \tau_{01} + \tau_{12} - \tau_{02}\) are therefore the appropriate
+    zero-centered test statistics: both cancel identically to zero for rank-one
+    scalar-factorizable delays, while any physical mechanism producing
+    non-factorizable delay-Doppler cross-term phase structure yields a non-zero
+    mean once secondary-spectrum extraction systematics are removed. Because the
+    Rayleigh statistic \(Z = 2n_{\rm eff}\bar{R}^2\) measures circular
+    concentration (rejecting circular uniformity) and is invariant under
+    rotating all angles by a constant offset, a valid test requires verifying
+    both circular concentration and freedom from central-ridge background pulling
+    and duplicate-leg pixel snapping via real-spectrum null-position injection
+    controls (Section 4). Under the unified kinetically dressed chronometric disformal
+    closure (Paper 0, §2.2), fluctuation-stiffness dressing $Z(\xi_{\rm grav}) = 1 + k\sqrt{\xi_{\rm grav}} + 2\xi_{\rm grav}$
+    at $\Lambda_T = 1.91$ meV renders natural $B_0 = +1$ admissible under Cassini and GW170817
+    while placing physical closed-loop synchronization holonomy at $|H_{\rm resid}| \simeq 1.27 \times 10^{-20}$ s
+    ($|H_{\rm resid}| \le 8.01 \times 10^{-18}$ s even on the undressed Cassini ceiling), so nanosecond pulsar
+    scintillation serves as a clean astrophysical upper-bound channel rather
+    than a discovery channel for continuous disformal holonomy.
 </p>
 
 <h3>2.2 TEP Predictions for Closure Delays</h3>
@@ -341,17 +343,17 @@
 </p>
 
 <ul>
-    <li><strong>Pulsar proper motion:</strong> J0437−4715 has a large transverse
+    <li><em>Pulsar proper motion:</em> J0437−4715 has a large transverse
     proper motion ($\mu_\alpha \simeq 121$ mas/yr, $\mu_\delta \simeq -71$ mas/yr;
     Deller et al. 2008), corresponding to a tangential velocity
     $v_\perp \simeq 104$ km/s at $d \simeq 156$ pc. The pulsar's worldline
     sweeps through the interstellar scalar field gradient, producing a
     time-varying $u \cdot \nabla\phi$ along the line of sight.</li>
-    <li><strong>Earth's orbital motion:</strong> The Earth's orbital velocity
+    <li><em>Earth's orbital motion:</em> The Earth's orbital velocity
     ($v_{\rm orb} \simeq 30$ km/s) modulates the observer's four-velocity
     projection onto $\nabla\phi$ over annual timescales, producing a
     periodically varying contribution to $u \cdot \nabla\phi$.</li>
-    <li><strong>Screen motion:</strong> The scattering screens at
+    <li><em>Screen motion:</em> The scattering screens at
     $\sim 89.8$ pc and $\sim 124$ pc have their own peculiar velocities relative
     to the local standard of rest, contributing additional temporal structure to
     the effective loop geometry.</li>
@@ -397,7 +399,7 @@
 </p>
 
 <p>
-    Key distinction: TEP predicts a <em>bipolar</em> signal where the holonomy sign flips with velocity projection. The primary detection statistic is the Phase Closure $\psi$, which measures the loop closure phase (interpreted as the holonomy phase within the TEP measurement model) and is immune to folded-magnitude noise-floor bias (Appendix B), corroborated in the delay domain by the paired noise-subtracted closure excess ($1.290 \pm 0.11$ ns, $t \approx 12.2\sigma$; $\approx 7.6$–$10.8\sigma$ under 15–240-epoch contiguous blocks). The signed mean serves as a parity metric expected near zero due to bipolar cancellation across orientations.
+    Key distinction: TEP predicts a <em>bipolar</em> signal where the holonomy sign flips with velocity projection. The primary detection statistic is the Phase Closure $\psi$, which measures the loop closure phase (interpreted as the holonomy phase within the TEP measurement model) and is immune to folded-magnitude noise-floor bias (Appendix B), corroborated in the delay domain by the paired noise-subtracted closure excess ($1.251 \pm 0.11$ ns, $t \approx 12.2\sigma$; $\approx 7.6$–$10.8\sigma$ under 15–240-epoch contiguous blocks). The signed mean serves as a parity metric expected near zero due to bipolar cancellation across orientations.
 </p>
 
 <h3>2.3 The ISM as an Unscreened Laboratory</h3>

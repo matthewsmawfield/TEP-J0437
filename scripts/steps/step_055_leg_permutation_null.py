@@ -136,7 +136,7 @@ def _epoch_legs(dynspec, dt_s, freq_MHz, mjd):
     )
     if not res:
         return None
-    legs, snrs, deltas = [], [], []
+    legs, snrs, deltas, coords = [], [], [], []
     for r in res:
         phi01 = _leg_phase(ss["secondary_complex"], ss["fD_mHz"], ss["tau_us"], r.tau_01)
         phi12 = _leg_phase(ss["secondary_complex"], ss["fD_mHz"], ss["tau_us"], r.tau_12)
@@ -144,10 +144,14 @@ def _epoch_legs(dynspec, dt_s, freq_MHz, mjd):
         legs.append((phi01, phi12, phi02))
         snrs.append(r.snr)
         deltas.append(r.geometric_delta_us)
+        coords.append((r.tau_01.tau_meas, r.tau_01.fD_meas,
+                       r.tau_12.tau_meas, r.tau_12.fD_meas,
+                       r.tau_02.tau_meas, r.tau_02.fD_meas))
     return {
         "legs": np.asarray(legs),          # (n_trip, 3)
         "snr": np.asarray(snrs),           # triplet SNR
         "geo_delta": np.asarray(deltas),   # for epoch weight (unchanged by permutation)
+        "coords": np.asarray(coords),      # (n_trip, 6): tau/fD per leg, for fD0/shared-pixel masks
         "mjd": mjd,
     }
 
@@ -170,9 +174,8 @@ def _aggregate(epoch_list):
             continue
         psi = (legs[:, 0] + legs[:, 1] - legs[:, 2] + np.pi) % (2 * np.pi) - np.pi
         m, _ = _circ_mean(psi, np.square(np.maximum(snr, 1e-6)))
-        sem = np.std(gd, ddof=1) / np.sqrt(len(gd)) if len(gd) > 1 else 1e-3
         psi_epoch.append(m)
-        w_epoch.append(1.0 / (sem**2 + 0.001**2))
+        w_epoch.append(1.0)  # Uniform epoch weighting (canonical Step 073 rule; outcome-dep weighting was conservative)
     if not psi_epoch:
         return None
     psi_epoch = np.asarray(psi_epoch)
@@ -203,6 +206,73 @@ def _permute_legs(epoch_list, rng, leg_mode="01"):
             if col is None:
                 col = int(rng.integers(0, 3))
             legs[:, col] = legs[rng.permutation(n), col]
+        out.append({"legs": legs, "snr": e["snr"], "geo_delta": e["geo_delta"]})
+    return out
+
+
+def _permute_legs_marginal_preserving(epoch_list, rng, coords_all=None, idx_all=None,
+                                      fD_ridge_mask=1e-6):
+    """Leg-marginal-preserving permutation (supplementary control).
+
+    For each leg (01, 12, 02), draw phases from the pooled marginal of that
+    leg across ALL epochs, matched on fD0/off-axis class. This preserves each
+    leg's marginal phase distribution while destroying loop-level association.
+    If the observed closure concentration survives this null, the signal is a
+    genuine loop-level property rather than a per-leg marginal artifact.
+
+    coords_all, idx_all are required to map (epoch, local triplet) -> global
+    triplet index for fD classification.
+    """
+    if coords_all is None or idx_all is None:
+        # Fallback: behave like xepoch permutation
+        return _permute_legs(epoch_list, rng, mode="xepoch")
+
+    fD_legs = coords_all[:, [1, 3, 5]].astype(float)
+
+    # Map (epoch_idx, local_trip_idx) -> global triplet index
+    trip_global_idx = {}
+    ci = 0
+    for e_i, (i, j) in enumerate(idx_all):
+        for local in range(j - i):
+            trip_global_idx[(e_i, local)] = ci
+            ci += 1
+
+    # Build per-leg marginal pools: (leg_index, fD_class) -> phases
+    pools = {}
+    for li in (0, 1, 2):
+        for fdc in ("fD0", "off"):
+            pools[(li, fdc)] = []
+
+    for e_i, e in enumerate(epoch_list):
+        legs = e["legs"]
+        if len(legs) < MIN_TRIPLETS_EPOCH:
+            continue
+        for local in range(len(legs)):
+            gidx = trip_global_idx[(e_i, local)]
+            fD01 = fD_legs[gidx, 1]
+            fD_class = "fD0" if abs(fD01) < fD_ridge_mask else "off"
+            for li in range(3):
+                pools[(li, fD_class)].append(legs[local, li])
+
+    for k in pools:
+        pools[k] = np.asarray(pools[k])
+
+    # Second pass: draw each leg phase from its matched marginal pool
+    out = []
+    for e_i, e in enumerate(epoch_list):
+        legs = e["legs"].copy()
+        n = len(legs)
+        if n < MIN_TRIPLETS_EPOCH:
+            out.append({"legs": legs, "snr": e["snr"], "geo_delta": e["geo_delta"]})
+            continue
+        for local in range(n):
+            gidx = trip_global_idx[(e_i, local)]
+            fD01 = fD_legs[gidx, 1]
+            fD_class = "fD0" if abs(fD01) < fD_ridge_mask else "off"
+            for li in range(3):
+                pool = pools[(li, fD_class)]
+                if len(pool) > 0:
+                    legs[local, li] = pool[rng.integers(0, len(pool))]
         out.append({"legs": legs, "snr": e["snr"], "geo_delta": e["geo_delta"]})
     return out
 
@@ -354,6 +424,7 @@ def main():
         legs_cat = np.concatenate([e["legs"] for e in epochs])
         snr_cat = np.concatenate([e["snr"] for e in epochs])
         gd_cat = np.concatenate([e["geo_delta"] for e in epochs])
+        coords_cat = np.concatenate([e["coords"] for e in epochs])
         idx = np.zeros((len(epochs), 2), dtype=int)
         c = 0
         for e_i, e in enumerate(epochs):
@@ -361,6 +432,7 @@ def main():
             c += len(e["legs"])
         np.savez_compressed(
             legs_cache, legs=legs_cat, snr=snr_cat, geo_delta=gd_cat,
+            coords=coords_cat,
             mjd=np.array([e["mjd"] for e in epochs]), idx=idx,
         )
         print_status(f"Recomputed {len(epochs)} viable epochs (cached)", "INFO")
@@ -393,13 +465,55 @@ def main():
             "RESULT",
         )
 
+    # --- (A2) leg-marginal-preserving null (supplementary control) ----------
+    # Preserves each leg's marginal phase distribution (matched on fD0/off-axis
+    # class) while destroying loop-level association. If the observed closure
+    # concentration survives this null, the signal is a genuine loop property,
+    # not a per-leg marginal artifact.
+    coords_cache = RESULTS / "step_055_leg_phases_cache.npz"
+    if coords_cache.exists():
+        zc = np.load(coords_cache, allow_pickle=False)
+        coords_all_cache = zc["coords"]
+        idx_all_cache = zc["idx"]
+    else:
+        coords_all_cache = None
+        idx_all_cache = None
+
+    rbars, means = [], []
+    for rep in range(N_PERM):
+        a = _aggregate(
+            _permute_legs_marginal_preserving(
+                epochs, rng,
+                coords_all=coords_all_cache, idx_all=idx_all_cache,
+            ),
+        )
+        if a:
+            rbars.append(a["rbar"]); means.append(a["psi_mean"])
+    rbars = np.asarray(rbars); means = np.asarray(means)
+    perm["marginal_preserving"] = {
+        "rbar_mean": float(rbars.mean()),
+        "rbar_std": float(rbars.std()),
+        "psi_mean_of_means": float(np.angle(np.mean(np.exp(1j * means)))),
+        "p_ge_real": float((np.sum(rbars >= agg_real["rbar"]) + 1) / (len(rbars) + 1)),
+    }
+    print_status(
+        f"perm[marginal_preserving]: Rbar={rbars.mean():.4f}+-{rbars.std():.4f} "
+        f"(real {agg_real['rbar']:.4f}, p={perm['marginal_preserving']['p_ge_real']:.4f})",
+        "RESULT",
+    )
+
     # --- (B) end-to-end non-factorizable null ---------------------------------
     cal = _calibrate(epoch_names, rng)
     print_status(f"Synthetic calibration: {cal}", "DATA")
 
     mjds = np.array([e["mjd"] for e in epochs])
     ref = np.load(PROC_DIR / epoch_names[0])
-    n_t, n_f = ref["dynspec"].shape
+    n_t = ref["dynspec"].shape[0]
+    # The synthetic frequency grid must match the calibration frequency axis:
+    # n_f from the reference epoch can disagree with len(cal["freq_MHz"]) because
+    # different epochs have different channel counts (IndexError in step_002's
+    # wavelength-resampling path otherwise).
+    n_f = len(cal["freq_MHz"])
     sig_fD = max(cal["fD_arclet_max_mHz"] / 2.0, 0.5)  # half the observed span
     w_tau = 0.003                                     # ~1.5 delay bins
     eta_ratio = cal["eta2"] / cal["eta1"] if cal["eta1"] > 0 else 0.7
@@ -539,16 +653,18 @@ def main():
             "If the permuted Rbar collapses well below the real value, the "
             "concentration is a loop-level association, not a leg-marginal "
             "artifact. If the realistic screen null's Rbar/mean is far below "
-            "the observed psi=0.984 rad, Rbar=0.308 concentration, standard "
+            "the observed psi=%.3f rad, Rbar=%.3f concentration, standard "
             "non-factorizable screen structure does not reproduce it."
+            % (agg_real["psi_mean"], agg_real["rbar"])
         ),
     }
     path = RESULTS / "step_055_leg_permutation_null.json"
     with open(path, "w") as f:
         json.dump(out, f, indent=2)
     print_status(f"saved: {path}", "INFO")
-    return 0
+    # run_pipeline.run_step treats a falsy return as failure; None/True = success
+    return True
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(0 if main() else 1)

@@ -2,13 +2,7 @@
   "step": "035_meerkat_analysis",
   "status": "no_op",
   "j0437_data_available": false,
-  "raw_files_present": [
-    "J0908-1739.dynspec",
-    "J0922-0638.dynspec",
-    "J1731-4744.dynspec",
-    "sample.dynspec",
-    "test1.dynspec"
-  ],
+  "raw_files_present": [],
   "processed_files_present": [
     "J0908-1739.npz",
     "J0922-0638.npz",

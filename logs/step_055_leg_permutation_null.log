@@ -1,0 +1,6 @@
+[2026-12-05 19:33:16] [INFO] ================================================================================
+[2026-12-05 19:33:16] [INFO] STEP step_055_leg_permutation_null STARTED
+[2026-12-05 19:33:16] [INFO] Description: Leg-permutation closure null and realistic non-factorizable screen simulation
+[2026-12-05 19:33:16] [INFO] Physics: Destroy loop-level phase association while preserving leg marginals; test chi^2-field scintillation cross-terms on the measured J0437 arc geometry
+[2026-12-05 19:33:16] [INFO] Method: Recompute per-triplet leg phases through the unchanged step_002/step_003 chain; permute one leg per epoch; synthesize squared-Gaussian dynamic spectra on measured two-arc conjugate spectra and push through the identical chain
+[2026-12-05 19:33:16] [INFO] ================================================================================

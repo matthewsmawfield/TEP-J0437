@@ -24,8 +24,8 @@
 
 <p>
     In the weak-field, static limit the gravitational metric is \(g_{00}=-(1+2\Phi)\),
-    \(g_{ij}=(1-2\Phi)\delta_{ij}\) with \(|\Phi|\ll 1\). Assuming the scalar field
-    is time-independent (\(\nabla_0\phi=0\)) at fixed cosmic epoch (\(A_{\rm sp}(t_0)=1\)), the canonical matter-metric components are \(\tilde g_{00}=-A_{\rm loc}^2(u_{\rm grav})(1+2\Phi)\) and \(\tilde g_{ij}=(1-2\Phi)\delta_{ij}+B(\phi)\partial_i\phi\partial_j\phi\) (or in the isotropic-conformal shorthand,
+    \(g_{ij}=(1-2\Phi)\delta_{ij}\) with \(|\Phi|\ll 1\). Assuming the local gravitational scalar perturbation
+    is stationary (\(\partial_0 u_{\rm grav}=0\)) at fixed cosmic epoch (\(A_{\rm sp}(t_0)=1\)), the canonical \(\sigma=1\) Causal Area Reciprocity matter-metric components are \(\tilde g_{00}=-A_{\rm loc}^2(u_{\rm grav})(1+2\Phi)\) and \(\tilde g_{ij}=A_{\rm loc}^{-2}(u_{\rm grav})(1-2\Phi)\delta_{ij}+B_{\rm eff}(\phi,X)\partial_i\phi\partial_j\phi\) (or in the isotropic-conformal shorthand,
 </p>
 
 <div class="equation">
@@ -290,16 +290,17 @@
 </p>
 
 <p>
-    Amplitude closure of the measurement model is evaluated in Step 057 (Section
-    5.4.3): the canonical connection integrated over the measured
-    screen-triangle geometry on the admissible \(B \geq 0\) branch yields
-    \(\approx 1.47\times10^{-12}\) s at the \(B_0=+1\) unit benchmark (\(1.3\%\)
-    of \(H_{\rm implied}\approx 1.135\times10^{-10}\) s on the median leg,
-    \(5.0\%\) on the \(p_{95}\) leg) and reaches \(1.141\times10^{-10}\) s
-    (\(100.5\%\) on the median leg; \(B_0^{\rm req}=20.1\) on the \(p_{95}\)
-    leg) at the corpus's GW170817 galactic-profile bound \(B_0\lesssim 77.7\)
-    (Paper 0, Step 50), while remaining below the direct time-domain delay
-    bound \(|H|\le 0.459\) ns (Section 4.4).
+    Amplitude closure of the chronometric disformal sector is evaluated in Paper 0
+    (§2.2): anchoring \(B_{\rm eff}(u_{\rm grav},\xi_{\rm grav}) = [B_0/(\Lambda_T^4 Z(\xi_{\rm grav}))][u_{\rm grav}^2/(1+u_{\rm grav}^2)]e^{-u_{\rm grav}^4/2}\)
+    to the derived cosmic-drift scale \(\Lambda_T = \sqrt{M_{\rm Pl}H_{\rm drift}/c} = 1.91\) meV with canonical fluctuation stiffness
+    \(Z(\xi_{\rm grav}) = 1 + k\sqrt{\xi_{\rm grav}} + 2\xi_{\rm grav}\) renders natural order-unity coupling \(B_0 = +1\)
+    admissible under Cassini solar-conjunction Doppler (\(B_0 \le 498\)), Cassini Shapiro (\(B_0 \le 18.1\)),
+    and GW170817 (\(B_0 \le 2.76\) Solar-circle pointwise; \(B_0 \le 86.6\) path-integrated) bounds,
+    placing physical closed-loop synchronization holonomy at
+    \(|H_{\rm resid}| \simeq 1.27 \times 10^{-20}\) s on the two-branch field (\(|H_{\rm resid}| \le 8.01 \times 10^{-18}\) s even on the undressed \(Z \equiv 1\) Cassini ceiling). The clean full-archive detrended PSR
+    J0437-4715 phase-closure result is consistent with this admissible window because it is a topological/non-exact phase observable rather than a continuous nanosecond circulation, directing the search
+    for non-zero disformal holonomy to the \(10^{-18}\text{--}10^{-20}\) optical-clock frontier
+    of Paper 9.
 </p>
 
 <h3>A.5 Mapping to the measured closure observables</h3>
@@ -376,22 +377,22 @@
 
 <p>
     In the primary PSR J0437-4715 dataset (1,093 independent epochs), the inverse-variance-weighted
-    epoch-level unsigned closure magnitude is \(M_{\rm cl} = 8.100 \pm 0.26\) ns (epoch-level bootstrap
+    epoch-level unsigned closure magnitude is \(M_{\rm cl} = 7.908 \pm 0.26\) ns (epoch-level bootstrap
     SEM; the internal measurement-noise SEM is \(0.102\) ns). Estimating the per-epoch folded-normal
-    noise expectation from the within-epoch signed-delay dispersion yields \(E[M_{\rm cl}] = 6.810 \pm 0.24\) ns,
+    noise expectation from the within-epoch signed-delay dispersion yields \(E[M_{\rm cl}] = 6.657 \pm 0.24\) ns,
     demonstrating that the raw unsigned estimator is dominated by the Rice noise floor. Subtracting the
     per-epoch floor in paired epoch-level comparisons leaves a statistically positive residual delay
-    excess of \(M_{\rm cl,excess} = 1.290 \pm 0.11\) ns (\(t \approx 12.2\sigma\) under independent-epoch
+    excess of \(M_{\rm cl,excess} = 1.251 \pm 0.11\) ns (\(t \approx 12.2\sigma\) under independent-epoch
     resampling, and \(3.8\sigma\)–\(10.8\sigma\) across 15–240-epoch MJD-ordered contiguous block
     bootstraps; Steps 052 and 060).
 </p>
 
 <p>
     A secondary delay-domain diagnostic, the symmetric 10% trimmed amplitude
-    \(M_{\rm cl,sym10} = 21.991 \pm 0.75\) ns (epoch-level iid bootstrap SEM, rising to \(\pm 2.0\text{--}4.9\) ns
+    \(M_{\rm cl,sym10} = 22.157 \pm 0.75\) ns (epoch-level iid bootstrap SEM, rising to \(\pm 2.0\text{--}4.9\) ns
     under 15–240-epoch contiguous blocks; Step 052), removes the lowest and highest 10% of unweighted
     per-epoch folded magnitudes. Because \(M_{\rm cl,sym10}\) is an unweighted trimmed summary of
-    per-epoch folded magnitudes whereas \(M_{\rm cl} = 8.100\) ns is an inverse-variance-weighted global
+    per-epoch folded magnitudes whereas \(M_{\rm cl} = 7.908\) ns is an inverse-variance-weighted global
     mean, their numerical scales reflect their distinct weighting conventions rather than two estimates
     of the same parameter, and neither carries primary inferential weight.
 </p>
@@ -409,25 +410,25 @@
     <tbody>
         <tr>
             <td>Raw Delay Magnitude \(M_{\rm cl}\)</td>
-            <td>8.100 ± 0.26 ns</td>
+            <td>7.908 ± 0.26 ns</td>
             <td>31.2σ (epoch SEM)</td>
             <td>Dominated by folded-normal Rice noise floor; not a standalone signal detection</td>
         </tr>
         <tr>
             <td>Rice Noise Floor \(E[M_{\rm cl}]\)</td>
-            <td>6.810 ± 0.24 ns</td>
+            <td>6.657 ± 0.24 ns</td>
             <td>66.9σ (internal)</td>
             <td>Folded-normal expectation \(\sigma\sqrt{2/\pi}\) from per-epoch signed-delay dispersion</td>
         </tr>
         <tr>
             <td>Paired Noise-Subtracted Excess \(M_{\rm cl,excess}\)</td>
-            <td>1.290 ± 0.11 ns</td>
+            <td>1.251 ± 0.11 ns</td>
             <td>≈12.2σ iid (3.8–10.8σ blocked)</td>
             <td>Paired epoch-level excess above the Rice floor (Steps 052, 060)</td>
         </tr>
         <tr>
             <td>Symmetric 10% Trimmed Magnitude \(M_{\rm cl,sym10}\)</td>
-            <td>21.991 ± 0.75 ns (±2.0–4.9 ns blocked)</td>
+            <td>22.157 ± 0.75 ns (±2.0–4.9 ns blocked)</td>
             <td>≈29σ iid</td>
             <td>Unweighted trimmed epoch-magnitude diagnostic (Step 052)</td>
         </tr>

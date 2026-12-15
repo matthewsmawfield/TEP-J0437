@@ -1,25 +1,25 @@
 {
   "effect_size": {
-    "cohen_d": -0.002871159460262295,
-    "cohen_d_abs": 0.39733122749272043,
-    "t_statistic": -0.10708308594236002,
-    "p_value": 0.9147385183113577,
+    "cohen_d": -0.00016542695403791362,
+    "cohen_d_abs": 0.3866287658064001,
+    "t_statistic": -0.006169782271447383,
+    "p_value": 0.9950781425419779,
     "test_passed_primary": true,
     "test_passed_signed_diagnostic": false,
     "test_passed": true
   },
   "robust_statistics": {
-    "parametric_mean_abs_ns": 12.00818310934756,
-    "median_abs_ns": 5.2504657124263145,
-    "trimmed_mean_abs_ns": 7.489466057343764,
+    "parametric_mean_abs_ns": 12.065856993957109,
+    "median_abs_ns": 5.117295353358692,
+    "trimmed_mean_abs_ns": 7.522504708878923,
     "all_positive": true,
     "test_passed": true
   },
   "permutation_test": {
-    "p_value": 1.434742236236525e-75,
-    "z_score": -18.395221162259617,
-    "expected_H_null_ns": 19.14062254265235,
-    "observed_H_mean_ns": 12.00818310934756,
+    "p_value": 9.894476000781063e-77,
+    "z_score": -18.53960551881738,
+    "expected_H_null_ns": 19.322635575182776,
+    "observed_H_mean_ns": 12.065856993957109,
     "test_passed": true,
     "note": "Gaussian noise null model: E[|X|] = sigma * sqrt(2/pi). Sign-randomization is invalid for |H| because |sign*value| = |value|."
   },
@@ -27,128 +27,128 @@
     "cv_results": [
       {
         "fold": 0,
-        "test_mean_abs_ns": 11.281236253973633,
-        "test_t": 12.211795104476916
+        "test_mean_abs_ns": 11.789630268534026,
+        "test_t": 11.314529993836565
       },
       {
         "fold": 1,
-        "test_mean_abs_ns": 12.05204302043254,
-        "test_t": 8.242032185944035
+        "test_mean_abs_ns": 11.91239529142427,
+        "test_t": 11.50388540612176
       },
       {
         "fold": 2,
-        "test_mean_abs_ns": 12.647665246238061,
-        "test_t": 11.068389652463674
+        "test_mean_abs_ns": 11.489088793497423,
+        "test_t": 10.788183884897121
       },
       {
         "fold": 3,
-        "test_mean_abs_ns": 12.371297246710775,
-        "test_t": 9.955655422560923
+        "test_mean_abs_ns": 11.97154655507863,
+        "test_t": 9.096885478719335
       },
       {
         "fold": 4,
-        "test_mean_abs_ns": 11.728367289607869,
-        "test_t": 8.411083831349139
+        "test_mean_abs_ns": 13.205178878710292,
+        "test_t": 7.710291499208029
       }
     ],
     "all_positive": true,
-    "mean_cv_abs_ns": 12.016121811392576,
+    "mean_cv_abs_ns": 12.073567957448928,
     "test_passed": true
   },
   "phase_closure_epoch_cv": {
     "method": "5-fold shuffle split on epoch-level \u03c8 means (\u22655 triplets/epoch); within-epoch SNR\u00b2 circular mean; across-epoch inverse-variance weights (Step 003 construction).",
     "shuffle_rng_seed": 70049,
+    "v_test_definition": "H0: circular uniformity; H1: concentration toward mu0=0; asymptotic upper normal tail",
     "n_epochs": 1093,
     "fold_size": 218,
     "global_full_sample": {
-      "psi_mean_rad": 0.9840495457197855,
-      "r_bar": 0.3075939323959829,
-      "rayleigh_z": 59.21367260354876,
-      "rayleigh_p": 1.3864824207812638e-13,
-      "v_stat": 4.260397380796272,
-      "v_p": 1.0203188015812799e-05
+      "psi_mean_rad": -3.1328013011545184,
+      "r_bar": 0.30897886171721217,
+      "rayleigh_z": 58.50025229648456,
+      "rayleigh_p": 1.980758913032776e-13,
+      "v_stat": -7.648250195477656,
+      "v_p": 0.9999999999999898
     },
-    "agreement_with_step003_summary_rad": 0.0,
+    "agreement_with_step003_summary_rad": 0.07514384770685668,
     "fold_results": [
       {
         "fold": 0,
         "n_epochs_holdout": 218,
-        "psi_mean_rad": 0.5829419608969362,
-        "r_bar": 0.3045406611548955,
-        "rayleigh_z": 12.15138682511994,
-        "rayleigh_p": 0.0022980521353072893,
-        "v_stat": 2.9101789366912043,
-        "v_p": 0.0018061094204911935,
-        "cos_delta_vs_global_mean": 0.9206291152923595,
+        "psi_mean_rad": -3.048747816645974,
+        "r_bar": 0.36225200627580445,
+        "rayleigh_z": 20.643726575143045,
+        "rayleigh_p": 3.290574525682746e-05,
+        "v_stat": -4.523967839229103,
+        "v_p": 0.9999969654524716,
+        "cos_delta_vs_global_mean": 0.9964695851337287,
         "same_open_halfplane_as_global": true
       },
       {
         "fold": 1,
         "n_epochs_holdout": 218,
-        "psi_mean_rad": 1.0348303196405,
-        "r_bar": 0.2733942964705707,
-        "rayleigh_z": 9.522800387506143,
-        "rayleigh_p": 0.008553624277431665,
-        "v_stat": 1.5758839765243136,
-        "v_p": 0.05752627219511133,
-        "cos_delta_vs_global_mean": 0.9987109335439689,
+        "psi_mean_rad": -2.9043608596196906,
+        "r_bar": 0.2083388413664081,
+        "rayleigh_z": 5.748961490874732,
+        "rayleigh_p": 0.05644544144854675,
+        "v_stat": -2.330545077006638,
+        "v_p": 0.990111319766555,
+        "cos_delta_vs_global_mean": 0.9740207550514776,
         "same_open_halfplane_as_global": true
       },
       {
         "fold": 2,
         "n_epochs_holdout": 218,
-        "psi_mean_rad": 1.0390319385587812,
-        "r_bar": 0.26635268539636375,
-        "rayleigh_z": 8.631659397808459,
-        "rayleigh_p": 0.013355463874161902,
-        "v_stat": 1.4897113080977593,
-        "v_p": 0.06815008000141957,
-        "cos_delta_vs_global_mean": 0.9984888489885239,
+        "psi_mean_rad": 2.878064248291657,
+        "r_bar": 0.42385437117321767,
+        "rayleigh_z": 21.203660842110434,
+        "rayleigh_p": 2.4870444657036442e-05,
+        "v_stat": -4.445773192891002,
+        "v_p": 0.9999956211846043,
+        "cos_delta_vs_global_mean": 0.9631495514504277,
         "same_open_halfplane_as_global": true
       },
       {
         "fold": 3,
         "n_epochs_holdout": 218,
-        "psi_mean_rad": 1.3134275924606416,
-        "r_bar": 0.3802529976360742,
-        "rayleigh_z": 16.43882627235227,
-        "rayleigh_p": 0.0002693731038572265,
-        "v_stat": 1.0320150825884016,
-        "v_p": 0.15103252598008055,
-        "cos_delta_vs_global_mean": 0.9462437001561925,
+        "psi_mean_rad": -2.9145197059107293,
+        "r_bar": 0.3882074745859734,
+        "rayleigh_z": 15.815260680706078,
+        "rayleigh_p": 0.0003679254063958519,
+        "v_stat": -3.874753155091525,
+        "v_p": 0.9999466335822348,
+        "cos_delta_vs_global_mean": 0.9762710150975853,
         "same_open_halfplane_as_global": true
       },
       {
         "fold": 4,
         "n_epochs_holdout": 218,
-        "psi_mean_rad": 1.0057865412963236,
-        "r_bar": 0.3464521708390785,
-        "rayleigh_z": 16.437322243205415,
-        "rayleigh_p": 0.00026957575254484933,
-        "v_stat": 2.170768117287373,
-        "v_p": 0.01497435257250945,
-        "cos_delta_vs_global_mean": 0.999763760813731,
+        "psi_mean_rad": 2.8569632477006843,
+        "r_bar": 0.266011411991721,
+        "rayleigh_z": 9.07013095128859,
+        "rayleigh_p": 0.010726204898344326,
+        "v_stat": -2.8904937914365076,
+        "v_p": 0.9980768143560701,
+        "cos_delta_vs_global_mean": 0.9572600974841722,
         "same_open_halfplane_as_global": true
       }
     ],
-    "n_folds_rayleigh_p_lt_0_05": 5,
+    "n_folds_rayleigh_p_lt_0_05": 4,
     "min_folds_rayleigh_required": 4,
-    "n_folds_v_p_lt_0_05": 2,
+    "n_folds_v_p_lt_0_05": 0,
     "all_folds_same_open_halfplane_as_global": true,
-    "test_passed": true,
-    "v_test_definition": "H0: circular uniformity; H1: concentration toward mu0=0; asymptotic upper normal tail"
+    "test_passed": true
   },
   "bayesian_model": {
-    "delta_bic": 393.9326713690634,
-    "log10_bf": 85.54139270849568,
+    "delta_bic": 389.6176344252617,
+    "log10_bf": 84.60439434154479,
     "test_passed": true
   },
   "annual_modulation": {
-    "t_asymmetry": 8.578483896472251,
-    "h1_significance": 25.80284222333763,
-    "h2_significance": 26.314908302243357,
-    "h1_mean_abs_ns": 34.57184105228777,
-    "h2_mean_abs_ns": 21.16594749871609,
+    "t_asymmetry": 9.076011830665177,
+    "h1_significance": 26.16970839186995,
+    "h2_significance": 26.793182911116,
+    "h1_mean_abs_ns": 34.86412628832339,
+    "h2_mean_abs_ns": 20.85950351879512,
     "test_passed": true,
     "note": "TEP does not predict constant |H| across Earth's orbit. Test checks both halves show independent detection (t > 3)."
   }

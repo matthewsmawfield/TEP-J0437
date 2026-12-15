@@ -1,21 +1,21 @@
 {
   "bayesian_results": {
     "mu_H": {
-      "mean": 21.24649318353029,
-      "unclipped_excess": 21.24649318353029,
-      "raw_magnitude": 28.056827362701537,
-      "noise_floor": 6.810334179171245,
-      "std": 0.8117700689084804,
-      "ci_lower": 19.65545308474207,
-      "ci_upper": 22.83753328231851,
-      "t_equivalent": 26.173043325062086
+      "mean": 21.401139449473174,
+      "unclipped_excess": 21.401139449473174,
+      "raw_magnitude": 28.058141390982545,
+      "noise_floor": 6.657001941509371,
+      "std": 0.8043085078606075,
+      "ci_lower": 19.824723741607233,
+      "ci_upper": 22.977555157339115,
+      "t_equivalent": 26.608122679689654
     },
     "signed_diagnostic": {
-      "mean_ns": 0.6859936764646857,
-      "sem_ns": 0.6432094737855037,
-      "t_signed": 1.066516748311219,
-      "median_ns": -0.055639799052108196,
-      "mad_ns": 7.803377820983298,
+      "mean_ns": 0.688908036314279,
+      "sem_ns": 0.6493259157463188,
+      "t_signed": 1.0609587875796787,
+      "median_ns": -0.054782955112278944,
+      "mad_ns": 7.534980751859854,
       "note": "Unweighted signed mean across independent epochs; diagnostic only."
     },
     "p_pos": {
@@ -37,19 +37,19 @@
   },
   "comparison_with_frequentist": {
     "frequentist": {
-      "H_excess_ns": 1.289828040272936,
-      "SEM_ns": 0.8692781889106548,
+      "H_excess_ns": 1.2512651500373195,
+      "SEM_ns": 0.8511411026177219,
       "t_statistic": null
     },
     "bayesian": {
-      "H_ns": 21.24649318353029,
-      "CI_lower_ns": 19.65545308474207,
-      "CI_upper_ns": 22.83753328231851,
-      "t_equivalent": 26.173043325062086
+      "H_ns": 21.401139449473174,
+      "CI_lower_ns": 19.824723741607233,
+      "CI_upper_ns": 22.977555157339115,
+      "t_equivalent": 26.608122679689654
     },
     "agreement": {
-      "H_difference_ns": 19.956665143257354,
-      "agreement_fraction": 15.472345553159467,
+      "H_difference_ns": 20.149874299435854,
+      "agreement_fraction": 16.103600662765103,
       "both_detect_5sigma": false,
       "both_detect_3sigma": false
     }

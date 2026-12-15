@@ -52,6 +52,12 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from scripts.utils.binary_reflex_kinematics import reflex_binary_transverse_velocity_kms
 from scripts.utils.config import (
     C_LIGHT_KM_S,
+    J0613_A1_LC,
+    J0613_DIST_PC,
+    J0613_PM_DEC,
+    J0613_PM_RA,
+    J0613_PSI_DEG,
+    J0613_S_SCREEN,
     J0437_A1_LC,
     J0437_DEC_RAD,
     J0437_ECC,
@@ -118,6 +124,7 @@ PHASE_DELTA_NS_FORMULA = "tau_ns = psi * 1e3 / (2*pi*nu_ref_mhz)"
 
 SEC_DIR = PROJECT_ROOT / "data" / "secondary" / "j0437"
 SEC_DIR_J1603 = PROJECT_ROOT / "data" / "secondary" / "j1603"
+SEC_DIR_J0613 = PROJECT_ROOT / "data" / "secondary" / "j0613"
 SEC_DIR_JIAMUSI = PROJECT_ROOT / "data" / "secondary" / "jiamusi"
 SEC_DIR_MEERKAT = PROJECT_ROOT / "data" / "secondary" / "meerkat"
 RESULTS_DIR = PROJECT_ROOT / "results"
@@ -386,6 +393,19 @@ PULSAR_PARAMS = {
         "a1": 0.0,
         "s": J1603_S_SCREEN,
         "psi": 105.0,  # From Walker et al. 2022
+    },
+    "J0613-0200": {
+        "dist": J0613_DIST_PC,
+        "pm_ra": J0613_PM_RA,
+        "pm_dec": J0613_PM_DEC,
+        # Sky-plane binary reflex is only wired for J0437-4715; J0613's Pb=1.2 d
+        # orbit phase-averages over the multi-epoch baseline, so pb=0 applies
+        # the same control convention used for J1603 and the Jiamusi pulsars.
+        "pb": 0.0,
+        "t0": 0.0,
+        "a1": 0.0,
+        "s": J0613_S_SCREEN,
+        "psi": float(J0613_PSI_DEG),
     },
     "B0329+54": {
         "dist": 1000.0,
@@ -696,8 +716,8 @@ def circular_bootstrap_ci(
     # Center at observed mean to unwrap branch cut
     centered = (boot_means - psi_mean + np.pi) % (2.0 * np.pi) - np.pi
     se = float(np.std(centered, ddof=1))
-    ci_low = float((psi_mean + np.percentile(centered, 2.5) + np.pi) % (2.0 * np.pi) - np.pi)
-    ci_high = float((psi_mean + np.percentile(centered, 97.5) + np.pi) % (2.0 * np.pi) - np.pi)
+    ci_low = float(psi_mean + np.percentile(centered, 2.5))
+    ci_high = float(psi_mean + np.percentile(centered, 97.5))
     return se, (ci_low, ci_high)
 
 
@@ -980,8 +1000,17 @@ def process_epoch(
         # secondary_complex is only saved for files with >= 3 arclets
         # Load it conditionally - will be None if not present (checked later)
         S_complex = data.get("secondary_complex")
+        phase_pd = bool(data["phase_postdarkened"]) if "phase_postdarkened" in data else False
         if S_complex is not None:
             S_complex = S_complex.copy()
+            if not phase_pd:
+                npad_l = S_complex.shape[1]
+                f_lam = np.fft.fftshift(np.fft.fftfreq(npad_l))
+                H_pw = np.exp(1j * 2.0 * np.pi * f_lam) - 1.0
+                dc_mask = np.abs(f_lam) > 1e-12
+                U_pw = np.zeros_like(H_pw)
+                U_pw[dc_mask] = H_pw[dc_mask] / np.abs(H_pw[dc_mask])
+                S_complex = (S_complex.astype(np.complex128) * np.conj(U_pw)[np.newaxis, :])
         
         # Close the memory-mapped file to release file handle
         data.close()
@@ -1276,12 +1305,20 @@ def process_pulsar(
     sum_w = np.sum(epoch_weights)
     
     # 1. Phase Closure (Primary Metric)
-    # Vector weighted mean using circular statistics
-    psi_mean, psi_rbar = circular_mean_and_rbar(epoch_psi_means, epoch_weights)
+    # Within each epoch, triplet ψ is already SNR^2-weighted. Across independent epochs
+    # (>=5 triplets), use uniform epoch weights so delay-domain velocity projection factors
+    # (v_proj/50 inside geometric_delta_us) do not discard 72% of the phase sample (#87).
+    phase_epoch_weights = np.ones(n_independent, dtype=float)
+    psi_mean, psi_rbar = circular_mean_and_rbar(epoch_psi_means, phase_epoch_weights)
     # Numerical safety: floating error can push R_bar marginally outside [0, 1]
     psi_rbar = float(np.clip(psi_rbar, 0.0, 1.0))
 
-    # Circular standard deviation and analytical standard error
+    # Also compute delay-dispersion-weighted circular stats as a secondary diagnostic
+    psi_mean_delay_w, psi_rbar_delay_w = circular_mean_and_rbar(epoch_psi_means, epoch_weights)
+    rayleigh_z_delay_w, rayleigh_p_delay_w = rayleigh_test(epoch_psi_means, epoch_weights)
+    n_eff_delay_w = float(np.sum(epoch_weights)**2 / np.sum(epoch_weights**2)) if np.sum(epoch_weights**2) > 0 else float(n_independent)
+
+    # Circular standard deviation and analytical standard error (consistent with uniform n_independent)
     # sigma_0 = sqrt(-2 * ln(R_bar)) for concentrated wrapped-normal-like data
     if 1e-12 < psi_rbar < 1.0:
         psi_circ_std = float(np.sqrt(-2.0 * np.log(psi_rbar)))
@@ -1298,14 +1335,14 @@ def process_pulsar(
     psi_t = psi_mean / psi_std_err if psi_std_err > 0 else 0.0
 
     # Rayleigh test for uniformity (H0: no preferred direction)
-    rayleigh_z, rayleigh_p = rayleigh_test(epoch_psi_means, epoch_weights)
+    rayleigh_z, rayleigh_p = rayleigh_test(epoch_psi_means, phase_epoch_weights)
 
     # V-test against mu0 = 0 (GR prediction)
-    v_stat, v_p = v_test_circular(epoch_psi_means, mu0=0.0, weights=epoch_weights)
+    v_stat, v_p = v_test_circular(epoch_psi_means, mu0=0.0, weights=phase_epoch_weights)
 
     # Epoch-level bootstrap for circular mean
     psi_boot_se, psi_boot_ci = circular_bootstrap_ci(
-        epoch_psi_means, epoch_weights, n_boot=10000
+        epoch_psi_means, phase_epoch_weights, n_boot=10000
     )
     
     # --- Monopole / Bipole Vector Decomposition ---
@@ -1435,8 +1472,14 @@ def process_pulsar(
     # Detection status based on proper circular statistics
     # The legacy linear t-statistic (psi_t) is inappropriate for circular data
     # and yields false positives for highly dispersed distributions (e.g. J1603).
-    # We use Rayleigh/V-test significance with bootstrap CI confirmation.
-    ci_excludes_zero = bool(not (psi_boot_ci[0] <= 0 <= psi_boot_ci[1])) if np.isfinite(psi_boot_ci[0]) and np.isfinite(psi_boot_ci[1]) else False
+    # We use Rayleigh/V-test significance with branch-cut-safe bootstrap CI confirmation.
+    if np.isfinite(psi_boot_ci[0]) and np.isfinite(psi_boot_ci[1]):
+        zero_offset = float((0.0 - psi_mean + np.pi) % (2.0 * np.pi) - np.pi)
+        q025 = float(psi_boot_ci[0] - psi_mean)
+        q975 = float(psi_boot_ci[1] - psi_mean)
+        ci_excludes_zero = bool(not (q025 <= zero_offset <= q975))
+    else:
+        ci_excludes_zero = False
     detected_3sigma = bool((rayleigh_p < 0.003 or v_p < 0.003) and ci_excludes_zero)
     detected_5sigma = bool((rayleigh_p < 1e-6 or v_p < 1e-6) and ci_excludes_zero)
 
@@ -1471,7 +1514,7 @@ def process_pulsar(
         "H_trim_t_statistic": float(H_trim_t),
         "H_trim_fraction": float(trim_frac),
         "H_noise_floor_method": "mad_median_folded_normal_E_abs",
-        "phase_closure_epoch_mean_weighting": "triplet_snr_squared_circular_mean",
+        "phase_closure_epoch_mean_weighting": "triplet_snr_squared_within_epoch_uniform_across_epochs",
         "phase_closure_mean_rad": float(psi_mean),
         "phase_closure_t_statistic": float(psi_t),
         "phase_closure_rbar": float(psi_rbar),
@@ -1479,6 +1522,11 @@ def process_pulsar(
         "phase_closure_circ_se_rad": float(psi_circ_se),
         "phase_closure_rayleigh_z": float(rayleigh_z),
         "phase_closure_rayleigh_p": float(rayleigh_p),
+        "phase_closure_delay_weighted_mean_rad": float(psi_mean_delay_w),
+        "phase_closure_delay_weighted_rbar": float(psi_rbar_delay_w),
+        "phase_closure_delay_weighted_rayleigh_z": float(rayleigh_z_delay_w),
+        "phase_closure_delay_weighted_rayleigh_p": float(rayleigh_p_delay_w),
+        "phase_closure_delay_weighted_n_eff": float(n_eff_delay_w),
         "phase_closure_v_stat": float(v_stat),
         "phase_closure_v_p": float(v_p),
         "phase_closure_v_test_definition": "H0: circular uniformity; H1: concentration toward mu0=0; asymptotic upper normal tail",
@@ -1669,6 +1717,32 @@ def main(
             json.dump(j1603_summary, f, indent=2, cls=NpEncoder)
     else:
         print_status("J1603: No valid results extracted", "WARNING")
+
+    # Process J0613-0200 (control pulsar; real P456 DFB data via step_000b)
+    if SEC_DIR_J0613.exists() and any(SEC_DIR_J0613.glob("*_secondary.npz")):
+        print_status("\nProcessing J0613-0200...", "INFO")
+        j0613_results, j0613_summary = process_pulsar(
+            SEC_DIR_J0613,
+            "J0613-0200",
+            max_arclets,
+            use_snr_threshold,
+            min_snr,
+            workers=workers,
+        )
+        if j0613_results is not None:
+            print_status(f"J0613: Extracted {len(j0613_results)} epoch results", "SUCCESS")
+            print_status(
+                f"J0613 Summary: |H| = {j0613_summary['H_magnitude_ns']:.3f} +/- {j0613_summary['H_sem_ns']:.3f} ns, t = {j0613_summary['H_t_statistic']:.2f}sigma",
+                "INFO",
+            )
+            with open(
+                RESULTS_DIR / "step_003_closure_final_per_epoch_j0613.json", "w"
+            ) as f:
+                json.dump(j0613_results, f, indent=2, cls=NpEncoder)
+            with open(RESULTS_DIR / "step_003_closure_final_summary_j0613.json", "w") as f:
+                json.dump(j0613_summary, f, indent=2, cls=NpEncoder)
+        else:
+            print_status("J0613: No valid results extracted", "WARNING")
 
     # Process Jiamusi pulsars (B1933+16 has most epochs)
     if SEC_DIR_JIAMUSI.exists():

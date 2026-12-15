@@ -1,0 +1,238 @@
+{
+  "step": "067",
+  "title": "Signed delay-closure detection statistic (corrected magnitude channel)",
+  "statistic": "delta = tau_01 + tau_12 - tau_02 (raw signed closure, no weights, no floor)",
+  "results": {
+    "j0437": {
+      "pooled": {
+        "n_epochs": 1093,
+        "mean_ns": -14.847231388945477,
+        "median_ns": -9.296652023157511,
+        "frac_negative": 0.958828911253431,
+        "binomial_p": 3.5937149238570223e-249,
+        "t_unweighted": -30.618104129319757,
+        "between_epoch_sem_ns": 0.48491674488518827
+      },
+      "coherence": {
+        "mean_fracneg_within_epoch": 0.7760035483173721,
+        "frac_epochs_all_negative": 0.11070448307410796,
+        "frac_epochs_all_positive": 0.0
+      },
+      "randomization_null": {
+        "observed_mean_ns": -14.847231388945477,
+        "null_mean_ns": -0.003690241317679309,
+        "null_std_ns": 0.2920363413860395,
+        "z": -50.8277191707668,
+        "p": 0.0,
+        "null_ci95_ns": [
+          -0.5722193989543413,
+          0.5554104189709346
+        ]
+      },
+      "config_table": {
+        "(1, -1, 1)": {
+          "n": 3007,
+          "mean_ns": -17.143776960384315,
+          "frac_negative": 0.9597605586963751,
+          "comb": -1
+        },
+        "(-1, -1, 1)": {
+          "n": 740,
+          "mean_ns": -26.886783454256086,
+          "frac_negative": 1.0,
+          "comb": -3
+        },
+        "(-1, -1, -1)": {
+          "n": 484,
+          "mean_ns": -7.1184210057119035,
+          "frac_negative": 0.9979338842975206,
+          "comb": -1
+        },
+        "(-1, 1, -1)": {
+          "n": 392,
+          "mean_ns": 8.01593438856362,
+          "frac_negative": 0.007653061224489796,
+          "comb": 1
+        },
+        "(1, 1, 1)": {
+          "n": 8835,
+          "mean_ns": -14.26158108942789,
+          "frac_negative": 0.6979060554612337,
+          "comb": 1
+        },
+        "(-1, 1, 1)": {
+          "n": 4564,
+          "mean_ns": -17.037693707783646,
+          "frac_negative": 0.9244084136722174,
+          "comb": -1
+        },
+        "(1, -1, -1)": {
+          "n": 353,
+          "mean_ns": 7.6633922452066185,
+          "frac_negative": 0.0113314447592068,
+          "comb": 1
+        },
+        "(1, 1, -1)": {
+          "n": 163,
+          "mean_ns": 21.279213797511165,
+          "frac_negative": 0.0,
+          "comb": 3
+        }
+      },
+      "era_stratification": {
+        "pre_2010": {
+          "n_epochs": 502,
+          "mean_ns": -23.07934828431306,
+          "median_ns": -16.32550162054661,
+          "frac_negative": 0.9681274900398407,
+          "binomial_p": 9.642447493842415e-122,
+          "t_unweighted": -26.495640309611012,
+          "between_epoch_sem_ns": 0.871062107373992
+        },
+        "2010_2012": {
+          "n_epochs": 166,
+          "mean_ns": -8.063409930911348,
+          "median_ns": -7.294817546961042,
+          "frac_negative": 0.9096385542168675,
+          "binomial_p": 1.8917017966763843e-29,
+          "t_unweighted": -10.969001569551173,
+          "between_epoch_sem_ns": 0.7351088319008495
+        },
+        "2012_plus": {
+          "n_epochs": 425,
+          "mean_ns": -7.773329460849334,
+          "median_ns": -7.387941137641176,
+          "frac_negative": 0.9670588235294117,
+          "binomial_p": 1.3845308725330093e-102,
+          "t_unweighted": -29.993083169966717,
+          "between_epoch_sem_ns": 0.2591707366928213
+        }
+      },
+      "band_stratification": {
+        "n_epochs_unassigned": 0,
+        "50cm_UHF": {
+          "n_epochs": 167,
+          "mean_ns": -14.19211535238689,
+          "median_ns": -8.836072096998844,
+          "frac_negative": 0.9341317365269461,
+          "binomial_p": 5.793380975268147e-34,
+          "t_unweighted": -11.023603090875728,
+          "between_epoch_sem_ns": 1.2874298208481174,
+          "nu_mean_mhz": 710.360884619667
+        },
+        "20cm_L": {
+          "n_epochs": 573,
+          "mean_ns": -12.225960652919918,
+          "median_ns": -7.931322086191952,
+          "frac_negative": 0.956369982547993,
+          "binomial_p": 2.3097831641070792e-129,
+          "t_unweighted": -21.385477394656526,
+          "between_epoch_sem_ns": 0.5716945395838932,
+          "nu_mean_mhz": 1376.4016579294287
+        },
+        "10cm_S": {
+          "n_epochs": 353,
+          "mean_ns": -19.412082691630832,
+          "median_ns": -12.163482172734302,
+          "frac_negative": 0.9745042492917847,
+          "binomial_p": 2.3683450914562225e-89,
+          "t_unweighted": -20.071752873146174,
+          "between_epoch_sem_ns": 0.9671344009820932,
+          "nu_mean_mhz": 3166.5315761977467
+        },
+        "amplitude_frequency_scaling": {
+          "loglog_slope": 0.22423807204973262,
+          "slope_se": 0.22132452859887794,
+          "nu_mhz": [
+            710.360884619667,
+            1376.4016579294287,
+            3166.5315761977467
+          ],
+          "abs_signed_mean_ns": [
+            14.19211535238689,
+            12.225960652919918,
+            19.412082691630832
+          ],
+          "interpretation": "slope ~ -1: fixed-phase holonomy (tau=psi/2pi nu); slope ~ -2: plasma dispersive; slope ~ 0: achromatic delay"
+        }
+      }
+    },
+    "j1603": {
+      "pooled": {
+        "n_epochs": 215,
+        "mean_ns": -8.624231872792855,
+        "median_ns": -5.835356882745356,
+        "frac_negative": 0.7162790697674418,
+        "binomial_p": 1.8359714679404612e-10,
+        "t_unweighted": -7.2699369338371165,
+        "between_epoch_sem_ns": 1.186287027147694
+      },
+      "coherence": {
+        "mean_fracneg_within_epoch": 0.5766006667950653,
+        "frac_epochs_all_negative": 0.004651162790697674,
+        "frac_epochs_all_positive": 0.004651162790697674
+      },
+      "randomization_null": {
+        "observed_mean_ns": -8.624231872792855,
+        "null_mean_ns": -0.0003034299549692143,
+        "null_std_ns": 0.8033120275784693,
+        "z": -10.735465356885223,
+        "p": 0.0,
+        "null_ci95_ns": [
+          -1.5896077532301272,
+          1.5595843169542323
+        ]
+      },
+      "config_table": {
+        "(1, 1, 1)": {
+          "n": 2800,
+          "mean_ns": -5.312177718144542,
+          "frac_negative": 0.5128571428571429,
+          "comb": 1
+        },
+        "(-1, 1, 1)": {
+          "n": 469,
+          "mean_ns": -22.067164780835046,
+          "frac_negative": 0.8656716417910447,
+          "comb": -1
+        },
+        "(1, -1, 1)": {
+          "n": 234,
+          "mean_ns": -27.740303070507554,
+          "frac_negative": 0.8760683760683761,
+          "comb": -1
+        },
+        "(-1, -1, 1)": {
+          "n": 27,
+          "mean_ns": -52.32006066138368,
+          "frac_negative": 1.0,
+          "comb": -3
+        },
+        "(1, -1, -1)": {
+          "n": 13,
+          "mean_ns": 18.149593228419725,
+          "frac_negative": 0.07692307692307693,
+          "comb": 1
+        },
+        "(1, 1, -1)": {
+          "n": 11,
+          "mean_ns": 43.83283461082517,
+          "frac_negative": 0.0,
+          "comb": 3
+        },
+        "(-1, 1, -1)": {
+          "n": 12,
+          "mean_ns": 13.214906447549106,
+          "frac_negative": 0.25,
+          "comb": 1
+        },
+        "(-1, -1, -1)": {
+          "n": 9,
+          "mean_ns": -13.991498674433245,
+          "frac_negative": 1.0,
+          "comb": -1
+        }
+      }
+    }
+  }
+}

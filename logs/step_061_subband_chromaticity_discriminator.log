@@ -1,0 +1,9 @@
+[2026-12-06 12:28:15] [INFO] ================================================================================
+[2026-12-06 12:28:15] [INFO] STEP step_061_subband_chromaticity_discriminator STARTED
+[2026-12-06 12:28:15] [INFO] Description: Sub-band psi chromaticity, delay-domain frequency scaling, and arc-geometry correlation discriminators
+[2026-12-06 12:28:15] [INFO] Physics: Distinguish non-exact transport from scintillation-optics systematics via band-to-band psi rotation, delay scaling vs nu^{-2}, and arc-morphology covariance
+[2026-12-06 12:28:15] [INFO] Method: Epoch-label permutation on the sb0/sb1 circular-mean separation; epoch-bootstrap of the delay-domain band ratio; Spearman regression of |psi| on |f_D| and arc-model mismatch
+[2026-12-06 12:28:15] [INFO] ================================================================================
+[2026-12-06 12:28:17] [INFO] ================================================================================
+[2026-12-06 12:28:17] [INFO] STEP COMPLETED SUCCESSFULLY (2.1 seconds)
+[2026-12-06 12:28:17] [INFO] ================================================================================

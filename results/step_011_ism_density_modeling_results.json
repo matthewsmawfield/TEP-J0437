@@ -4,13 +4,13 @@
     124.0
   ],
   "reference_density_g_cm3": 1e-24,
-  "observed_holonomy_ns": 8.100162219444181,
+  "observed_holonomy_ns": 7.908267091546691,
   "shear_integrals": [
     0.005926163872582356,
     0.007106157820609487
   ],
   "total_integrated_density": 8.63800340556687e-23,
-  "constrained_B_phi": 0.6215440663712093,
+  "constrained_B_phi": 0.6068195121117992,
   "temporal_topology": {
     "mean_phi": 0.004324678379199617,
     "max_phi": 0.009999999999999998,
@@ -18,17 +18,17 @@
     "max_shear_pc_inv": 9.989996666667646e-05
   },
   "shear_scaling": {
-    "shear_x0.5": 4.050081109722091,
-    "shear_x1.0": 8.100162219444181,
-    "shear_x2.0": 16.200324438888362,
-    "shear_x5.0": 40.50081109722091,
-    "shear_x10.0": 81.00162219444182
+    "shear_x0.5": 3.9541335457733457,
+    "shear_x1.0": 7.9082670915466915,
+    "shear_x2.0": 15.816534183093383,
+    "shear_x5.0": 39.54133545773346,
+    "shear_x10.0": 79.08267091546692
   },
   "distance_scaling": {
-    "distance_x0.5": 4.050081109722091,
-    "distance_x1.0": 8.100162219444181,
-    "distance_x1.5": 12.150243329166273,
-    "distance_x2.0": 16.200324438888362
+    "distance_x0.5": 3.9541335457733457,
+    "distance_x1.0": 7.9082670915466915,
+    "distance_x1.5": 11.862400637320038,
+    "distance_x2.0": 15.816534183093383
   },
   "theoretical_framework": {
     "note": "TEP v0.8 Temporal Topology formulation. Temporal Shear (\u2207\u03c6) is the operative quantity driving holonomy, replacing legacy discrete approximations.",

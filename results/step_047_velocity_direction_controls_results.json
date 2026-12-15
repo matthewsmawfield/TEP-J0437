@@ -17,8 +17,8 @@
         "J1603-7202": false
       },
       "phase_sigma": {
-        "J0437-4715": 7.397618739814268,
-        "J1603-7202": -0.5263736761306577
+        "J0437-4715": 7.376332336064896,
+        "J1603-7202": -0.5263733675891366
       },
       "interpretation": "Velocity-label permutation requires at least two robust phase detections. The current Parkes/PPTA set has only one, so sign-label specificity is a follow-up test.",
       "test_status": "inconclusive",
@@ -46,7 +46,7 @@
       "n_epoch_phases": 1093,
       "phase_closure_mean_rad": 0.964048,
       "phase_closure_rbar": 0.311374,
-      "rayleigh_p": 9.495142724528462e-47,
+      "rayleigh_p": 9.495227335216117e-47,
       "interpretation": "J0437 has coherent non-zero phase closure before velocity-domain weighting.",
       "test_status": "pass",
       "test_passed": true
@@ -54,18 +54,18 @@
     "blind_freeze_record": {
       "control": "blind_freeze_record",
       "description": "Prove \u03c8 was frozen before velocity labels decoded",
-      "git_commit_hash": "9d1e006c663f",
-      "freeze_timestamp": "2026-10-13T15:23:03.631854",
+      "git_commit_hash": "efdda23cff83",
+      "freeze_timestamp": "2026-12-02T15:52:59.478305",
       "step_003_results_exist": true,
       "step_003_timestamps": {
-        "J0437-4715": "2026-09-26T20:28:06.408688",
-        "J1603-7202": "2026-09-26T20:28:06.409878"
+        "J0437-4715": "2026-11-30T13:09:01.157560",
+        "J1603-7202": "2026-11-30T13:09:33.893211"
       },
       "psi_values": {
-        "J0437-4715": 0.9840495457197855,
-        "J1603-7202": -2.3276090950548984
+        "J0437-4715": 0.9940907343592004,
+        "J1603-7202": -2.327609891184065
       },
-      "psi_value_hash": "cbbc2d48aab0fe19",
+      "psi_value_hash": "af03400fccac4d1e",
       "blind_protocol": [
         "1. Pulsar names hidden during initial analysis",
         "2. \u03c8 computed for anonymous pulsars (A, B, C...)",

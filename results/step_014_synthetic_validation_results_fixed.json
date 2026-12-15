@@ -8,20 +8,20 @@
     "n_samples": 56,
     "detection_made": false,
     "correct_detection": true,
-    "mean_cross_term_snr": 830.9000034187393
+    "mean_cross_term_snr": 830.9000034187392
   },
   "tep_test": {
-    "true_h": 8.100162219444181,
-    "detected_h": 6.704273982342398,
-    "detected_std": 1.501608405128905,
-    "t_statistic": 11.380384392101677,
-    "p_value": 3.1046190609150367e-12,
+    "true_h": 7.908267091546691,
+    "detected_h": 6.512378854444909,
+    "detected_std": 1.480592882631573,
+    "t_statistic": 11.101504696745062,
+    "p_value": 7.96734313781433e-12,
     "n_samples": 56,
     "detection_made": true,
     "correct_detection": true,
     "mean_cross_term_snr": 632.3129339992701,
     "n_realizations": 10,
-    "t_statistic_std": 1.501608405128905
+    "t_statistic_std": 1.480592882631573
   },
   "sensitivity_analysis": [
     {

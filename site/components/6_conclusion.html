@@ -1,47 +1,54 @@
 <h2>6. Conclusion</h2>
 
-<h3>6.1 Summary of Findings</h3>
+<p>
+    PSR J0437-4715 rejects scalar-factorizable additive synchronization
+    transport through nonzero loop-level phase closure. Across 1,093 independent
+    epochs the production chain gives \(\bar{\psi}=+3.0752\) rad,
+    \(\bar R=0.3315\), and Rayleigh \(Z=240.19\) (\(p=6.99\times10^{-53}\)).
+    The decisive strict cross-epoch leg-permutation control, which preserves leg
+    marginals and epoch weighting while destroying loop association, produces no
+    replicate reaching the real concentration in 5,000 trials
+    (\(p&lt;2.0\times10^{-4}\), \(z=5.96\)). The weighted phase remains
+    significant at \(24.4\sigma\) under an MJD-ordered contiguous 240-epoch
+    block bootstrap spanning several years, not 240 days.
+</p>
 
-<p>This work reports a non-zero Phase Closure detection in PSR J0437-4715. Within the minimal TEP measurement model, this signal is a candidate manifestation of residual synchronization curvature in the two-metric Temporal Equivalence Principle framework. The central result is deliberately narrow: J0437 rejects the additive scalar path-delay null in the phase domain. The unweighted Phase Closure is \(\psi=+1.120\) rad with Rayleigh \(p=1.34\times10^{-44}\), and it is unchanged between heliocentric and CMB-frame analyses. The weighted circular mean is \(\bar{\psi}=0.984\pm0.046\) rad, with a bootstrap interval that excludes zero.</p>
+<p>
+    Real-spectrum injection also reveals genuine extraction systematics. The raw
+    signed-delay channel is contaminated by central-ridge centroid pulling and is
+    not evidence for continuous nanosecond proper-time holonomy. Duplicate-leg
+    pixel snapping is a second real contamination class. When every shared-pixel
+    triplet is removed, however, the loop-level phase association survives:
+    \(\bar R=0.144\) across 1,077 epochs with permutation
+    \(p=3.50\times10^{-3}\) (\(z=3.21\)). The artifact-excluded high-SNR
+    quartile, under the canonical uniform-across-epoch phase weighting used by
+    Step 003, gives \(\bar R=0.2467\) across 268 epochs with
+    \(p=2.0\times10^{-3}\) (\(z=6.12\)). The full artifact-excluded canonical
+    sample gives \(\bar\psi=-2.7568\) rad, \(\bar R=0.1915\), empirical
+    \(p&lt;5.0\times10^{-4}\), and \(z=10.41\). Ten standard-scintillation forward
+    null families fail to reproduce the concentration magnitude, and a
+    non-factorizable anisotropic multi-sub-image null remains centered at zero.
+</p>
 
-<p>The evidence hierarchy is now explicit. The primary evidence is the J0437 phase-domain circular-statistics result. Supporting validations include phase-scramble specificity, pre-alignment phase closure, frame invariance of unweighted \(\psi\), and signed bipolar cancellation. J1603-7202 provides independent geometric evidence through its bipolar decomposition and the larger \(D/v\) phase dispersion expected when the monopole is washed out at high dispersion. The Jiamusi and MeerKAT rows supply noise-limited environmental bounds consistent with TEP's predicted suppression in distant, noise-limited sightlines.</p>
-
-<p>The delay-amplitude channel is retained only as a validation. The raw \(M_{\rm cl}\) magnitude is saturated by the folded-normal noise floor (see Section 2.1.1), and delay-domain systematics exceed the formal delay SEM. BIC comparisons, probabilistic unsigned-H weighting, trimmed \(M_{\rm cl}\), chromatic fits, and cross-pulsar amplitude scaling therefore do not carry primary inferential weight. This separation strengthens the analysis: the conclusion rests on the statistic that is zero-centered under the additive-delay null.</p>
-
-<h3>6.2 Interpretation</h3>
-
-<p>The Phase Closure \(\psi\) is theoretically preferred as the primary TEP validation because it is a zero-centered, odd-parity metric that cancels to zero under the additive-delay null hypothesis, whereas the absolute magnitude \(M_{\rm cl}\) is susceptible to Rice-distribution noise bias (Section 2.1.1). The detection is corroborated by multiple circular tests and an epoch-level bootstrap, as reported in Section 4.1.</p>
-
-<p>The signal withstands a rigorous audit of complexity-scaling artifacts, cross-validation, and temporal consistency. Temporal continuity is established by the stable circular mean of the per-epoch \(\psi\) series across the full baseline and by the persistence of significant \(\psi\) in both halves of the year; the raw per-epoch \(M_{\rm cl}\) magnitude remains folded-noise-floor saturated (32.7% of epochs pass a strict Bonferroni-corrected threshold, consistent with a stable Rice noise floor, not per-epoch holonomy detections). Shuffle-split five-fold cross-validation is performed on independent epoch-mean \(M_{\rm cl}\) magnitudes: holdout fold means lie near \(\sim 11\text{--}15\) ns with large fold-wise \(t\)-scores, so the amplitude validation is not driven by a single epoch subset. The primary detection claim still rests on the phase-domain \(\psi\) statistic and its circular controls.</p>
-
-<p>The J0437 phase signal is difficult to explain as a generic threshold or frame artifact because it survives the applicable null controls. J1603's bipolar decomposition is directionally consistent with the velocity-geometry prediction; its circular Phase Closure is consistent with noise in the Rayleigh sense, so the bipolar observable is carried as a directional consistency check rather than demonstrated parity structure. The Gaussian noise null test rejects the simple iid Gaussian magnitude model, consistent with bipolar cancellation, as a supporting magnitude-domain cross-check beneath the phase-primary gate.</p>
-
-<p>The TEP signal in ψ persists year-round, with the Phase Closure significant in both halves of the year. The raw \(M_{\rm cl}\) remains near the noise floor in both halves (H1 and H2), with the paired noise-subtracted excess positive in each (≈1.6 and ≈1.1 ns, \(t \approx 8.9\) and \(8.7\), step_060). Any seasonal variation in raw \(M_{\rm cl}\) reflects modulation of the noise floor from Earth's orbital velocity, not a TEP signal in \(M_{\rm cl}\).</p>
-
-<p>The Phase Closure exceeds 3\(\sigma\) for J0437-4715 in all velocity frames. J1603-7202 is consistent with noise in all frames (unweighted \(\bar{R}\) = 0.019), with its bipolar decomposition providing the complementary geometric evidence.</p>
-
-<p>The strongest current evidence is the frame-invariant J0437 Phase Closure detection and the controls around it. The 5.74-day binary orbital channel adds a kinematic layer: while the naive signed-delay mean is attenuated by within-epoch bipolar cancellation (\(1.11 \pm 0.79\) ns, \(p = 0.372\), 2 df), evaluating the identical REML mixed-effects model on the unsigned delay magnitude \(M_{\rm cl}\) yields \(A = 5.71 \pm 1.10\) ns (\(\text{LR} = 26.57\), \(p = 1.70 \times 10^{-6}\); \(6.42 \pm 1.19\) ns, \(\text{LR} = 28.70\), \(p = 5.86 \times 10^{-7}\) on the 1,093 independent epochs) and on the paired noise-subtracted excess \(M_{\rm cl} - E[M_{\rm cl}]\) halves the inter-epoch random scatter (\(\sigma_\alpha: 20.95 \to 10.60\) ns) to resolve a statistically significant modulation of \(A = 1.14 \pm 0.45\) ns (\(\text{LR} = 6.32\), \(p = 0.0425\), Step 046b), corroborated in the phase domain by the 1-parameter Thiele–Innes binary reflex velocity projection onto the \(128^\circ\) screen axis (\(2\Delta\ln L = 5.70\), 1 df \(p = 0.0170\), \(\Delta\text{AIC} = -3.70\), Step 051). Multi-pulsar scaling, wideband chromaticity, cross-telescope environmental bounds, and orbital structure provide multiscale consistency checks on the TEP framework.</p>
-
-<h3>6.3 Implications for Fundamental Physics</h3>
-
-<p>Under the two-metric disformal structure defined in Section&nbsp;1 and derived in Appendix&nbsp;A, the detection of non-zero Phase Closure is consistent with probing the disformal sector. Within the minimal TEP interpretation, the observation constrains the line-integrated non-exact disformal response \(\mathcal{I}_B(C)\) in the unscreened interstellar medium. Converting this result into a bound on the bare function \(B(\phi)\) uses the solved galactic field profile and the eikonal electromagnetic transfer map of Appendix A.4–A.5.</p>
-
-<p>The canonical disformal sector is required to satisfy \(|c_\gamma-c_g|/c\lesssim10^{-15}\). Under the eikonal electromagnetic phase-transport calibration of Appendix&nbsp;A.4–A.5 and the wideband \(50/20/10\)-cm chromaticity audit of Step 061, the detected non-zero Phase Closure quantifies environment-dependent synchronization transport in the unscreened interstellar medium while remaining conditional on the TEP measurement mapping.</p>
-
-<p>These results provide candidate evidence for path-dependent synchronization in dynamical time geometries. Within the TEP measurement model, the non-zero Phase Closure is a synchronization-holonomy candidate sourced by the non-exact disformal sector, with its phase-to-delay transfer calibrated by the eikonal loop construction of Appendix A.4 and the wideband frequency tests of Step 061.</p>
-
-<p>In summary, a reproducible, frame-independent non-zero Phase Closure is detected on the J0437 sightline, rejecting both the scalar-factorizable closure null and the \(M_{\rm sub}=5\) non-factorizable asymmetric sub-image-blended thin-screen null (\(\bar{\psi}_{\rm sim} = +0.015\) rad, \(1.38\sigma\) from zero, Step 061). Across the \(4.45\times\) wideband Parkes DR2 span (50 cm, 20 cm, 10 cm), the 20-cm/10-cm phase-delay ratio (\(2.441 \pm 0.042\)) and 50-cm/10-cm ratio (\(5.020 \pm 0.118\)) match phase-fixed holonomy while excluding cold-plasma dispersion (\(\propto\nu^{-2}\)) at \(>65\sigma\) and refractive wedge scaling (\(\propto\nu^{-4}\)), with the 10-cm paired delay excess (\(+8.70 \pm 0.70\) ns, \(12.4\sigma\)) exceeding 20 cm (\(+4.57 \pm 0.24\) ns, \(19.3\sigma\)). Its parity structure is verified: the estimator is algebraically orientation-odd under loop-traversal reversal, while the measured phase is an orientation-even monopole of the loop-ordered product — a coherent non-factorizability signature rather than a Stokes-sense geometric circulation, with no scaling against signed loop area. Within the minimal TEP measurement model, this signal is a synchronization-holonomy candidate in the inhomogeneous disformal sector: on the measured screen-triangle geometry (Step 057), the canonical disformal connection supplies \(\approx 1.47\times 10^{-12}\) s at the \(B_0=+1\) unit benchmark (\(1.3\%\) of \(H_{\rm implied}\approx 1.13\times 10^{-10}\) s on the median leg, \(5.0\%\) on the \(p_{95}\) leg) and reaches \(1.14\times 10^{-10}\) s (\(100.5\%\) on the median leg; \(B_0^{\rm req}=20.1\) on the \(p_{95}\) leg) at the corpus's GW170817 galactic-profile envelope \(B_0\lesssim 77.7\) (Paper 0, Step 50), while remaining within the direct time-domain delay bound (\(\lesssim 0.46\) ns).</p>
-
-<h3>6.4 Analytical Boundaries and Methodological Constraints</h3>
-
-<p>The detection is robust in the phase domain, not across all possible amplitude estimators. The weighted signed epoch-mean effect size is Cohen's \(d \approx -10^{-3}\) (near zero), compatible with bipolar cancellation where opposite velocity projections partially cancel in the signed mean. The frame-invariant unweighted Phase Closure rules out a simple heliocentric velocity-weighting artifact. J1603's bipolar decomposition provides directionally consistent geometric structure; its circular Phase Closure is noise-limited, so the 73.8° proper-motion separation is interpreted through the joint velocity–geometry pattern rather than through a second Rayleigh statistic alone.</p>
-
-<p>No significant Parkes/PPTA-to-Jiamusi offset is detected; the Jiamusi sample is noise-limited, consistent with TEP's predicted environmental suppression in distant, noise-limited sightlines. Threshold-based tests are interpreted as validations of unsigned-\(M_{\rm cl}\) sensitivity rather than independent TEP detections, because high-SNR cuts substantially change folded-amplitude summaries. The phase-domain result remains the primary defensible observable.</p>
-
-<p>The 15-pulsar sample provides broad coverage across distances and telescopes, with J0437-4715 yielding a robust circular Phase Closure detection and J1603-7202 providing complementary geometric evidence through bipolar structure and variance decomposition. The remaining 13 are noise-limited or have no viable data; they provide bounds but do not independently diagnose environmental suppression. The 73.8° proper motion vector separation between J0437 and J1603 matches the velocity-geometry prediction. The \(M_{\rm cl}\) magnitude ratio between J1603 and J0437 (0.32 for weighted means, 0.55 for trimmed means) is not captured by simple distance-velocity scaling models, consistent with \(M_{\rm cl}\) being a secondary validation subject to Rice bias while \(\psi\) carries the scaling inference.</p>
-
-<p>The frame-invariant J0437 detection is not reproduced by a simple additive-delay model, and the J1603 geometry is directionally consistent with the TEP interpretation. The tested Gaussian-filament local-ISM anomaly aligned with the proper-motion axis is ruled out by dedicated simulation: a Gaussian filament produces identically zero closure magnitude across all tested parameter combinations because the scalar phase-screen closure identity is a geometric invariant. The current result is a robust detection of non-zero Phase Closure consistent with TEP, with independent geometric evidence from J1603 and environmental-suppression consistency from the distant sample.</p>
-
-<h3>6.5 Methodological Contributions</h3>
-
-<p>Several methodological advances are introduced. Stokes-theorem alignment using continuous velocity-projection weighting (\(v_{\perp} / v_0\) where \(v_0 = 50\) km/s) preserves kinematic modulation information, improving sensitivity over binary sign-only rectification. Robust estimators, such as the 10% trimmed mean, provide heavy-tail-resistant summary statistics alongside standard means. Multi-method validation using six independent statistical tests—including effect size, Gaussian noise null test, cross-validation, and Bayesian comparisons—supports the stability of the signal across distinct validations. The use of fixed random seeds ensures exact reproducibility, enabling rigorous TEP testing with additional pulsar scintillation datasets.</p>
+<p>
+    The defensible interpretation is therefore precise: J0437 provides a
+    single-sightline detection of non-exact synchronization transport in the
+    phase domain. The orientation-invariant \(Z_2\) inversion region
+    \(\psi\simeq\pm\pi\) is the leading topological interpretation, while exact
+    quantization and any continuous nanosecond delay amplitude are not assumed.
+    This separation preserves consistency with Cassini, GW170817, and the
+    kinetically dressed continuous-disformal sector. The result neither rests on
+    the contaminated raw delay offset nor collapses into the overcorrected claim
+    of a clean scintillation null. It establishes phase closure in pulsar
+    scintillation as a stringent empirical probe of non-exact time transport.
+    The evidence is strengthened by two corrections: support-constrained
+    high-SNR injections are accepted in 69/69 trials after removal of physically
+    impossible out-of-support geometries, and a canonical chronological internal
+    holdout passes in both temporal halves. The evidence remains conditional
+    rather than confirmatory because low-SNR recovery is unstable,
+    raw-before-flattening delay transfer is heavy-tailed, exact \(\pi\)
+    quantization is not independently proven, the holdout is retrospective, and
+    prospective blinded validation plus an independent deep sightline remain
+    necessary; neither qualification removes the present phase-closure
+    detection.
+</p>

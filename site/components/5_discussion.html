@@ -1,1291 +1,146 @@
 <h2>5. Discussion</h2>
 
-<h3>5.1 Interpretation of the Detection</h3>
-
-<p>
-    The results reported in Section 4 report evidence consistent with non-zero Stokes-aligned phase closure ψ, with a high-significance J0437 phase detection and a J1603 geometric complement. J0437-4715 yields the robust circular detection (Section 4.1). In the delay domain, the raw folded-magnitude proxy \(M_{\rm cl}\) = 8.100 ± 0.26 ns (epoch-level bootstrap SEM) is quantitatively saturated by the Rice noise floor \(E[M_{\rm cl}]\) = 6.810 ns (excess 1.290 ns at ≈12σ independent-epoch, ≈7.6–10.8σ under 15–240-epoch contiguous blocks); this is expected because folded magnitudes are intrinsically noise-floor biased. The symmetric estimator \(M_{\rm cl,sym10} = 21.991 \pm 0.75\) ns (epoch-level iid; ≈2.0–4.9 ns SEM under 15–240-epoch blocks) reduces sensitivity to both tails of the per-epoch folded-amplitude distribution. It serves as a secondary robustness diagnostic and is not itself a signed-holonomy estimate. J1603-7202 provides complementary bipolar geometry. Its larger distance-to-velocity ratio (7.89 versus 1.50 pc/(km/s)) produces the larger phase dispersion TEP predicts for slower scintillation evolution; the high circular variance (7.25 rad² versus 2.36 rad² for J0437) is not a failure of detection but the expected scaling of signal-to-noise with environmental parameters. The two-pulsar variance decomposition σ<sub>circ</sub>² = σ<sub>signal</sub>² + k·(D/v) is directionally consistent with the observed variances and matches the ordering expected from environmental scaling (2.36 rad² versus 7.25 rad² at D/v = 1.50 versus 7.89 pc/(km/s)).
-</p>
-
-<p>
-    The Parkes/PPTA pulsars (J0437, J1603) show distinct velocity-dependent structure. J0437 at 104 km/s transverse yields a concentrated circular mean (\(\bar{R}\) = 0.308, Rayleigh Z = 59.21, p = 1.39 × 10⁻¹³). J1603 at 32 km/s transverse shows a highly dispersed phase distribution (\(\bar{R}\) = 0.027) from 5.3\(\times\) fewer independent samples, so the Rayleigh gate is not significant at this epoch count (p = 0.936) even though the bipolar Stokes structure is visible. The two pulsars' proper motion vectors are separated by 73.8°, a geometric test of TEP's velocity-dependent predictions. J1603's bipolar geometric structure is consistent with Stokes-aligned holonomy (Section 4.9.1). The CMB-frame analysis (Section 4.13) reveals that the heliocentric weighted ψ = -2.328 rad for J1603 is a weighting artifact: the unweighted frame-invariant ψ = -2.237 rad is consistent with noise (Rayleigh p = 0.926). J1603 therefore supplies independent geometric evidence through its bipolar decomposition and D/v-scaled phase dispersion, complementing the J0437 phase gate rather than duplicating it. The Jiamusi pulsars (B0329, B0355, B0540, B0740, B1508, B1933, B2154, B2310, B2324, B2351) with processed data show raw \(M_{\rm cl}\) magnitudes from \(1.7 \text{ ns}\) to \(247 \text{ ns}\). B1508+55 (single epoch, n=1) yields \(M_{\rm cl} = 247 \text{ ns}\) with noise bias \(264 \text{ ns}\), so the excess is consistent with zero. The remaining pulsars span \(1.7 \text{ ns}\) to \(8.0 \text{ ns}\), all consistent with their respective per-epoch Rice noise floors; matching the noise-limited bounding expected under environmental suppression rather than contradicting TEP.
-</p>
-
-<p>
-    Several features strengthen a physical interpretation. Sign consistency is
-    observed within the Parkes pulsars: all robust estimators—including the mean,
-    median, trimmed mean, and Huber M-estimator—show internally consistent signs
-    for the relevant geometry validations.
-</p>
-
-<p>
-    The geometrically-consistent bipolar structure between PSR J0437 and PSR J1603 is directionally consistent with TEP's velocity-dependent predictions across two independent pulsars. J0437 shows a robust unweighted Phase Closure detection (ψ = +1.120 rad, Rayleigh p = 1.34 × 10⁻⁴⁴) that is identical in the heliocentric and CMB frames — an implementation check on the velocity-free unweighted statistic rather than a physical discriminator; the discriminating kinematic channels are the velocity-weighted and orbital tests (Section 4.13). J1603 exhibits a frame-independent bipolar decomposition of the morphology expected when the monopole is diluted at high D/v dispersion (Section 4.9.1); because its circular Phase Closure is itself noise-limited (R̄ = 0.019, Rayleigh p = 0.926), the decomposition is carried as a directional consistency check rather than demonstrated parity structure. The 73.8° proper motion vector separation between the two pulsars provides a geometric stress test of TEP's velocity-dependent predictions.
-</p>
-
-<p>
-    Cross-telescope consistency is consistent with TEP's environmental dependence. J0437-4715 shows a robust frame-invariant Phase Closure detection in the Parkes/PPTA data. J1603-7202 provides complementary bipolar geometric evidence. The Jiamusi pulsars at 1–3.7 kpc with high D/v ratios are predicted by TEP to show suppressed holonomy through \(\mathcal{S}_\Sigma(\mathcal{E})\) in distant, noise-limited sightlines; their null results are consistent with this prediction rather than contradicting it, though the low epoch counts make this interpretation noise-limited and not independently diagnostic. Of the ten Jiamusi targets, four produced closure-capable epochs with raw \(M_{\rm cl}\) magnitudes consistent with their per-epoch Rice noise floors, matching the noise-limited bounding expected under TEP environmental suppression. The two-pulsar Parkes scaling analysis (J0437 and J1603) shows directional consistency with the predicted distance-velocity scaling; ensemble scaling is directionally consistent with the predicted distance-velocity pattern at the precision of the present catalog.
-</p>
-
-<p>
-    Epoch-level cross-validation uses two complementary constructions on the same J0437 epoch ledger. Shuffle-split five-fold cross-validation on independent epoch-mean \(M_{\rm cl}\) magnitudes shows every holdout fold at a positive fold-mean \(M_{\rm cl}\) with large fold-wise t-scores, so the amplitude validation is not driven by a small epoch cluster. Separately, cross-validation on the epoch ψ stack confirms that 5/5 holdouts reject circular uniformity at Rayleigh p &lt; 0.05 and keep the same open half-plane as the global mean, while full-sample circular inference remains anchored to the Rayleigh/V/bootstrap pipeline (Section 4.1). The Gaussian magnitude null rejects the simple iid Gaussian model for the tested epoch-mean \(M_{\rm cl}\) aggregation (\(p &lt; 10^{-16}\)): the observed mean \(M_{\rm cl}\) = 12.008 ns lies below the noise-null expectation of 19.141 ns, consistent with the bipolar cancellation predicted by TEP. The per-epoch folded-normal noise floor \(E[M_{\rm cl}]\) = 6.810 ns quantitatively explains the raw epoch-level magnitude proxy \(M_{\rm cl}\) = 8.100 ns, yielding a small noise-subtracted excess for that estimator. The central detection claim is anchored to the frame-invariant circular statistic ψ, while amplitude inference is supported by robust \(M_{\rm cl}\)-based estimators (notably \(M_{\rm cl,sym10}\)) with explicit bias control.
-</p>
-
-<p>
-    A BIC-based model comparison on epoch-level \(M_{\rm cl}\) magnitudes yields \(\log_{10} \text{BF} = 85.5\); however, folded magnitudes generically exhibit non-zero means under noise. Accordingly, Bayes factors based on \(M_{\rm cl}\) alone must be interpreted in conjunction with explicit bias modeling and with the ψ-based circular-statistics detection, rather than as standalone evidence.
-</p>
-
-<p>
-    The raw \(M_{\rm cl}\) magnitudes from processed pulsars range from \(\approx 1.7 \text{ ns}\) (B0355+54) to \(\approx 247 \text{ ns}\) (B1508+55, single epoch, noise bias 264 ns, excess consistent with zero). The remaining Jiamusi pulsars span \(\approx 1.7 \text{ ns}\) to \(\approx 8.0 \text{ ns}\), all consistent with their per-epoch Rice noise floors. For J0437 the inverse-variance-weighted mean lies near the MAD-based folded-normal floor with a post-floor excess of \(\approx 1.29\) ns in the global aggregation; other sightlines remain noise-limited in \(M_{\rm cl}\). The small signed means (\(\sim 0.02\text{--}0.4 \text{ ns}\)) relative to raw absolute magnitudes indicate minimal parity leakage and are consistent with the expected bipolar cancellation.
-</p>
-
-<h3>5.2 Implications for Modified Gravity</h3>
-
-<p>
-    The detected closure delay constrains theories predicting environment-dependent proper time transport. Within the minimal TEP interpretation, the observation constrains the line-integrated non-exact disformal response:
-</p>
-
-<div class="equation">
-    \begin{equation} \label{eq:I_B}
-    \mathcal{I}_B(C) = \oint_C \left[-\frac{B}{A^2}\,(u \cdot \nabla\phi)\,P \cdot \nabla\phi\right] .
-    \end{equation}
-</div>
-
-<p>
-    Converting this result into a bound on the bare function \(B(\phi)\) requires
-    a solved field profile and an explicit J0437 measurement-transfer function.
-    The observation is consistent with the TEP framework's prediction of
-    path-dependent synchronization in dilute environments where Temporal Shear
-    remains unsuppressed. A channel response coefficient \(\kappa_\psi\) relates
-    the measured phase closure to the line-integrated disformal response:
-    \(\psi = \kappa_\psi \,\mathcal{I}_B(C)\). The coefficient \(\kappa_\psi\)
-    is not identified with a microscopic coupling; it encodes the effective
-    frequency \(\omega_{\rm eff}\), the field solution, the observer congruence,
-    and the measurement channel. This is consistent with the Paper 0 (v0.18) PPN mapping:
-    near massive bodies, the suppression of Temporal Shear reduces the effective
-    coupling, cleanly preserving Cassini bounds (\(|\gamma - 1| &lt; 2.3 \times 10^{-5}\)),
-    while in the diffuse ISM the field gradient remains active.
-</p>
-
-<h4>5.2.0 The Predictive Power of Null Results</h4>
-
-<p>
-    A theory that predicts only where an anomaly <em>should</em> appear is less
-    falsifiable than one that also predicts where it <em>should not</em>. The
-    TEP framework explicitly predicts both: strong holonomy in specific ISM
-    environments (nearby, dilute screens with favorable scattering
-    geometry) and suppressed or null results in others (distant,
-    noise-limited, or unfavorable geometries).
-</p>
-
-<p>
-    The multi-pulsar scaling analysis (Section 4.9) uses two Parkes pulsars with measurable closure delays (J0437-4715 and J1603-7202). Of the ten Jiamusi pulsars, four produced closure-capable epochs with \(M_{\rm cl}\) magnitudes consistent with their Rice noise floors; these are noise-limited bounds, not independent diagnoses of environmental suppression. B1933+16, at the largest distance (3700 pc), yielded no closure data due to insufficient arclet detection; the absence of closure data does not by itself establish extreme suppression. The two-pulsar variance decomposition \(\sigma_{\text{circ}}^2 = \sigma_{\text{signal}}^2 + k \cdot (D/v)\) with observed variances 2.36 rad² (J0437, D/v = 1.50) and 7.25 rad² (J1603, D/v = 7.89) is directionally consistent with the TEP prediction that higher D/v yields larger phase dispersion. With only two pulsars, this fit has zero degrees of freedom and \(R^2 = 1.0\) is mathematically trivial, not evidence of model validity. Tight empirical constraints on the distance-dependent coupling efficiency \(\alpha_{\text{eff}} \propto D^{-\gamma}\) will require 3–5 pulsars spanning a range of distances; the current dataset establishes the directional trend.
-</p>
-
-<p>
-    The control pulsar analysis (Section 4.9.9) provides a specificity check. The
-    pure noise null test supports pipeline specificity—signed delays on null data
-    yielded \(t = -0.51\sigma\), demonstrating that the detection framework does not
-    fabricate signals. Simulated J0613 controls were removed from the pipeline so
-    that environmental dependence is not inferred from synthetic amplitudes.
-    Archival J0613 dynamic spectra will provide an additional independent
-    environmental-scaling test when processed through the identical closure pipeline.
-</p>
-
-<p>
-    Scientific strength of null predictions: Theories that can
-    be falsified by null results are stronger than those that only accommodate
-    positives. TEP makes explicit, risky predictions: if a pulsar in a distant,
-    dilute environment shows strong holonomy comparable to J0437, the
-    environmental dependence model would be challenged. Conversely, if nearby
-    pulsars in similar ISM conditions to J0437 show null results, the TEP
-    detection itself would be undermined. This bidirectional falsifiability
-    distinguishes TEP from post-hoc explanations that can only accommodate
-    positive detections.
-</p>
-
-<p>
-    The detected non-zero Phase Closure establishes failure of the tested
-    scalar-factorizable delay model. Within the TEP measurement model, it is
-    interpreted as environment-dependent synchronization transport in the
-    non-exact disformal sector. The canonical disformal sector is required to
-    satisfy \(|c_\gamma-c_g|/c\lesssim10^{-15}\); the measured phase is not
-    itself a direct cone-speed bound without the channel-transfer calibration.
-</p>
-
-<h4>5.2.1 Cross-domain parameter bookkeeping (non-inferential)</h4>
-
-<p>
-    The TEP bi-metric framework relates the observed holonomy to fundamental
-    coupling parameters. The metric structure (introduced in Section 1, Equation
-    $\ref{eq:tep_metric}$) is:
-</p>
-
-<div class="equation">
-    \begin{equation} \label{eq:discussion_metric} \tilde{g}_{\mu\nu} =
-    A^2(\phi)\,g_{\mu\nu} + B(\phi)\,\nabla_\mu \phi \,\nabla_\nu \phi \end{equation}
-</div>
-
-<p>
-    where \(\tilde{g}_{\mu\nu}\) is the matter metric (governing photon
-    propagation), \(g_{\mu\nu}\) is the gravitational metric (governing GR-like
-    interactions), \(A^2(\phi)\) is the conformal factor (clock-rate modulation),
-    \(B(\phi)\) is the disformal coupling (direction-dependent light-cone tilt),
-    and \(\nabla_\mu\) denotes the covariant derivative with respect to
-    \(g_{\mu\nu}\), matching Section&nbsp;1 and Appendix&nbsp;A. The
-    synchronization holonomy candidate \(H_{\rm resid}^{(\tau)}\) identified in this work
-    constrains the line-integrated non-exact disformal response
-    \(\mathcal{I}_B(C)\) in the dilute ISM environment where
-    Temporal Shear is active. Converting this to a bound on the bare function
-    \(B(\phi)\) requires a solved field profile and an explicit measurement-transfer
-    function.
-</p>
-
-<p>
-    <em>Programme-level context (non-inferential).</em> A two-metric
-    scalar-tensor hypothesis naturally invites cross-domain bookkeeping of
-    effective parameters. The table below lists illustrative numbers that have
-    appeared in the broader TEP literature; none of these rows enter
-    analysis thresholds, selection rules, or primary statistical tests in this
-    manuscript. The evidence hierarchy in Section&nbsp;1.2 and the
-    phase-domain results in Section&nbsp;4 stand solely on the disformal
-    structure defined in Section&nbsp;1, the derivation in Appendix&nbsp;A, and
-    the measurement pipeline in Sections&nbsp;2–4.
-</p>
-
-<table class="data-table">
-    <thead>
-        <tr>
-            <th>Domain</th>
-            <th>Observable</th>
-            <th>TEP Parameter</th>
-            <th>Constraint</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>JWST high-z galaxies</td>
-            <td>Mass evolution bias \(\Gamma_t\)</td>
-            <td>\(\kappa_{\rm Cep}\) (Cepheid response, transferred via \(K_{\rm gal}\))</td>
-            <td>\((9.6 \pm 4.0) \times 10^5\) mag (external prior)</td>
-        </tr>
-        <tr>
-            <td>Cepheid distance ladder</td>
-            <td>\(H_0\)–\(\sigma\) correlation</td>
-            <td>\(\kappa_{\rm Cep}\) (Cepheid response coefficient)</td>
-            <td>\((9.6 \pm 4.0) \times 10^5\) mag canonical benchmark (Paper 11 v0.12: measured Cepheid recoveries \(0.665\text{–}1.220 \times 10^6\) mag; envelope prediction \(1.196 \times 10^6\) mag)</td>
-        </tr>
-        <tr>
-            <td>GNSS clock networks</td>
-            <td>Spatial correlations \(\lambda\)</td>
-            <td>\(R_T(M_\oplus)\) (saturation radius)</td>
-            <td>\(\approx 4{,}150\) km (\(m_\phi \sim 5 \times 10^{-14}\) eV/c² under chameleon completion)</td>
-        </tr>
-        <tr>
-            <td>This work (J0437/J1603)</td>
-            <td>Phase Closure / synchronization holonomy</td>
-            <td>\(\mathcal{I}_B(C)\), channel-integrated non-exact response</td>
-            <td>Non-zero response required under the TEP measurement mapping</td>
-        </tr>
-        <tr>
-            <td>GW170817</td>
-            <td>Photon-graviton speed difference</td>
-            <td>\(|c_\gamma - c_g|/c \lesssim 10^{-15}\)</td>
-            <td>\(\lesssim 10^{-15}\)</td>
-        </tr>
-    </tbody>
-</table>
-
-<p>
-    The multi-domain rows are heterogeneous in provenance and external review
-    status; they must not be read as jointly validated constraints on a single
-    rigorously identified joint posterior. They situate where an ISM holonomy
-    measurement would lie within a <em>hypothetical</em> unification programme, not
-    as premises for the present detection claim.
-</p>
-
-<h3>5.3 Addressing Threshold Sensitivity and Selection Effects</h3>
-
-<p>
-    A critical concern for any detection relying on low signal-to-noise
-    measurements is whether hard threshold cuts introduce systematic bias.
-</p>
-
-<p>
-    The TEP detection pipeline has been scrutinized for threshold sensitivity
-    through two complementary approaches.
-</p>
-
-<h4>5.3.1 Probabilistic Weighting vs. Hard Cuts</h4>
-
-<p>
-    Traditional pulsar scintillation analysis applies hard SNR thresholds
-    (typically SNR ≥ 5) to filter "reliable" arclets. However, this approach can
-    systematically bias results when the signal itself correlates with
-    measurement quality.
-</p>
-
-<p>
-    This work implements a fully Bayesian hierarchical model that replaces hard
-    cuts with smooth, uncertainty-based probabilistic weighting.
-</p>
-
-<p>
-    The key insight is that each triplet's influence should scale with its
-    measurement precision rather than being binary included/excluded.
-    Inverse-variance weighting (\(w_i \propto 1/\sigma_i^2\)) ensures
-    high-precision measurements contribute more while retaining low-SNR triplets
-    with appropriately reduced weight. This preserves the full geometric
-    distribution required for valid statistical tests.
-</p>
-
-<p>
-    The primary detection is the Phase Closure \(\psi\), computed with circular statistics. For J0437-4715 the circular mean is \(\bar{\psi} = 0.984 \pm 0.046 \text{ rad}\) (circular SE, \(\bar{R}\) = 0.308), corroborated by Rayleigh Z = 59.21 (p = 1.39 × 10⁻¹³), V-test V = +4.26 (p = 1.02 × 10⁻⁵), and a 95% bootstrap CI of [+0.737, +1.235] rad that excludes zero.
-</p>
-
-<p>
-    SNR stratification reveals a weak negative correlation (\(r = -0.107, p =
-    9.4 \times 10^{-12}\)) between SNR and \(M_{\rm cl}\). This is consistent with
-    selection bias: epochs with stronger TEP signals produce larger
-    scintillation arcs that can be detected at lower SNR. Probabilistic
-    weighting corrects this bias by down-weighting (not discarding) low-SNR
-    measurements proportionally to their uncertainty.
-</p>
-
-<h4>5.3.2 Synthetic Signal Injection Validation</h4>
-
-<p>
-    To characterize threshold-induced degradation, controlled synthetic signal
-    injection is performed. Known TEP signals (\(H = 0\text{--}25 \text{ ns}\))
-    are injected into pure noise realizations, and recovery is tested under
-    various SNR thresholds (0, 3, 5, 7, 10) and probabilistic weighting.
-</p>
-
-<p>
-    The synthetic validation demonstrates monotonic signal recovery under threshold degradation. The recovered $M_{\rm cl}$ magnitude increases with the injected signal, from $2.34 \pm 0.13 \text{ ns}$ at the null baseline to $11.45 \pm 0.27 \text{ ns}$ for a $25 \text{ ns}$ injected signal. This validates that the detection pipeline responds to injected signal in the controlled synthetic setting.
-</p>
-
-<p>
-    Null hypothesis control is maintained rigorously. No false positives were
-    observed in 100 \(H=0\) trials, corresponding to a 95% binomial upper bound
-    of approximately 3.6% on the false-positive probability in this finite
-    synthetic experiment.
-</p>
-
-<p>
-    Threshold independence is observed. Variation across SNR assignments is
-    minimal ($\text{CV} = 0.2\%$), demonstrating that hard cuts do not
-    systematically bias results when SNR and signal are uncorrelated.
-</p>
-
-<p>
-    Recovery saturation reaches $90.5\%$, approaching the theoretical maximum
-    given the signal injection fraction and bipolar cancellation effects.
-</p>
-
-<p>
-    The synthetic validation supports the interpretation that real-data
-    threshold effects are minimal in this analysis because: (a) the data has
-    undergone quality pre-selection, and (b) probabilistic weighting is used for
-    the secondary \(M_{\rm cl}\) magnitude analysis. The weak SNR–\(M_{\rm cl}\) anti-correlation in real
-    data is a physical selection effect, not an analysis artifact.
-</p>
-
-<h3>5.4 Alternative Explanations</h3>
-<h4>5.4.1 Standard Interstellar Scintillation</h4>
-<p>
-    Standard ISS theory predicts zero mean closure delay for scintillation from
-    a single thin screen. More general multi-screen mixing can generate apparent
-    non-zero closures when extracted cross-terms do not correspond to a single
-    factorizable ray triplet. The tested multi-screen realizations in step_008
-    did not reproduce the observed persistent, orientation-dependent structure.
-    The Stokes-aligned signal persists across all epochs and both half-years,
-    arguing against transient ISM effects. Simulations of standard ISS (step_008)
-    show that the tested scalar-factorizable multi-screen configurations cannot
-    reproduce the observed bipolar distribution with geometric sign consistency
-    (Cordes & Rickett 1998; Narayan & Goodman 1997).
-</p>
-
-<p>
-    A more specific concern is whether a highly localized anisotropic structure
-    in the J0437 line-of-sight—known to be complex—could mimic a velocity-aligned
-    sign flip. This devil's-advocate hypothesis was tested with a dedicated
-    simulation (step_008, Test 8). A Gaussian filament was superimposed on a
-    Kolmogorov background, oriented precisely along the J0437 proper motion
-    vector (position angle 120.5°), with aspect ratios up to 50:1 and turbulence
-    strengths up to 5× the background. Over 12 800 parameter combinations,
-    the simulated closure magnitude remained identically zero to numerical
-    precision (\(M_{\rm cl}\) = 0.000 ns, ψ = 0.000 rad). The scalar phase-screen closure
-    identity τ<sub>ij</sub> + τ<sub>jk</sub> + τ<sub>ki</sub> ≡ 0 is a geometric
-    invariant: it holds for any scalar potential, regardless of anisotropy,
-    localization, or screen multiplicity.
-</p>
-
-<p>
-    Even if one relaxes the geometric-optics limit and considers arclet-extraction
-    bias, three independent arguments exclude this explanation. First, the
-    spurious velocity correlation from extraction bias is r = 0.00, consistent
-    with zero. Second, any fixed ISM structure would produce a constant
-    orientation signature in the scattering reference frame; it cannot track the
-    velocity projection v<sub>proj</sub>, which includes Earth's 30 km s<sup>-1</sup>
-    orbital velocity whose direction changes by 360° over a year. Third, the
-    two-pulsar geometric test (Section 5.4.2) requires an ISM structure along
-    J0437's line of sight to simultaneously produce the opposite sign for
-    J1603, whose line of sight is separated by 73.8° on the sky and traverses
-    a completely different ISM environment. The localized anisotropic ISM
-    hypothesis is therefore ruled out by both simulation and kinematic
-    inconsistency.
-</p>
-
-<h5>5.4.1.1 The Local Sightline Anomaly Alternative</h5>
-
-<p>
-    The pipeline's evidence ledger (Section 1.2, step_049) assigns the primary
-    phase-tier role to J0437-4715 while treating J1603 as geometry-supporting
-    and the distant sample as environmental bounds. That accounting reflects
-    where the Rayleigh \(\psi\) gate is significant, not an absence of
-    cross-sightline structure: J1603's bipolar signature and the Jiamusi
-    suppression pattern already test distinct predictions of the same framework.
-</p>
-
-<p>
-    The principal sightline-specific alternative—that J0437's Phase Closure
-    arises from a peculiarity of this line of sight rather than from TEP—is
-    addressed by five converging lines of evidence together with the dedicated
-    filament simulation and orbital signed-delay structure:
-</p>
-
-<p>
-    (i) <em>Phase-scramble specificity.</em> In 1,000 uniform-null Monte Carlo
-    realizations, none reached the observed circular concentration. The
-    finite-simulation estimate is
-    \(p=(0+1)/(1000+1)=9.99\times10^{-4}\). A sightline anomaly that merely
-    inflated per-epoch scatter would not produce the observed inter-epoch
-    phase coherence.
-</p>
-
-<p>
-    (ii) <em>Pre-alignment phase structure.</em> The Phase Closure signal is
-    present before any velocity weighting is applied (Section 4.4, Control 2).
-    A sightline anomaly would have to produce a non-zero circular mean in the
-    raw phase distribution, which requires a systematic orientation bias in the
-    scattering geometry itself. Field phases are uniformly distributed in
-    standard scintillation theory, but the intensity-domain cross-term phases
-    measured here are not so constrained: the secondary-spectrum bispectrum of
-    a \(\chi^2\) speckle field is generically non-factorizable and carries real
-    screen-geometry information (the \(\theta\)-\(\theta\)/conjugate-spectrum
-    phase-retrieval literature; Pen et al. 2014; Brisken et al. 2010; and
-    scattering-induced interferometric closure phases, Ortiz-León et al.
-    2016). The Step 055 controls quantify this channel directly: a realistic
-    squared-Gaussian screen on the measured J0437 arc geometry reproduces the
-    observed concentration magnitude at matched sample size, while the
-    leg-permutation null confirms the signal is a genuine loop-level
-    association. What remains unexplained within the tested screen class is the
-    persistence of the direction—\(+0.984\) rad across 1,093 epochs spanning
-    fifteen years—against realization-uniform synthetic directions.
-</p>
-
-<p>
-    (iii) <em>Frame implementation check.</em> The unweighted \(\psi\) is
-    identical across heliocentric and CMB-frame implementations because
-    velocity is not an input to the unweighted statistic. This confirms that
-    the pipeline introduces no velocity-frame-dependent artifact. Physical
-    discrimination instead comes from the non-zero Phase Closure, temporal
-    stability, filament simulation and cross-sightline geometry.
-</p>
-
-<p>
-    (iv) <em>J1603 bipolar consistency.</em> The 73.8° proper-motion separation
-    between J0437 and J1603 provides a geometric cross-check. J1603's bipolar
-    decomposition (Section 4.9.1)
-    is the signature expected when the same physical mechanism operates on a
-    different velocity vector. A J0437-specific anomaly would not predict any
-    particular structure in J1603; the observed bipolar pattern is therefore
-    evidence against a purely local explanation, even though J1603's Phase
-    Closure is consistent with noise.
-</p>
-
-<p>
-    (v) <em>Temporal stability.</em> The Phase Closure signal persists across
-    more than 16 years of observations (2002–2019) and through both halves of the year.
-    A transient ISM structure (e.g., a discrete scattering filament drifting
-    through the line of sight) would produce a time-varying signal that would
-    not maintain a stable circular mean over a decade. The observed persistence
-    is consistent with a signal tied to the pulsar's steady proper motion
-    rather than to evolving ISM structure.
-</p>
-
-<p>
-    These arguments constrain the local-anomaly alternative. That channel is
-    further disfavored by the orbital phase-locked signed-delay structure
-    (Sections 4.9.6–4.9.7 and 5.4.4) and by the step_008 Test&nbsp;8 filament
-    simulation (Section 5.9), which yields identically zero closure for scalar
-    phase-screen realizations along the J0437 sightline. Additional
-    phase-detected pulsars tighten environmental parameter estimation under the
-    same pipeline.
-</p>
-
-<h4>5.4.2 Systematic Measurement Effects</h4>
-
-<p>
-    The Phase Closure \(\psi\) is significant for J0437. For J1603, the frame-invariant unweighted \(\psi\) is consistent with noise, while the geometric evidence enters through the bipolar decomposition (antipodal separation and bipole-to-monopole ratio) tied to the distinct velocity geometry.
-</p>
-
-<p>
-    The systematic error budget (Section 4.1.2) quantifies three directly
-    computed contributions: pixel discretization (0.197 ns), thermal noise
-    floor variation (0.137 ns), and bandpass calibration (0.128 ns). In the
-    phase domain these correspond to 0.049 rad, 0.034 rad, and 0.032 rad
-    respectively. The full step_042 budget yields a total systematic of 0.269 ns and a total (stat+sys) error of 0.339 ns on the delay-domain mean. Threshold robustness is evaluated explicitly in step_041 rather than compressed into a single scalar systematic: \(M_{\rm cl}\)-based magnitude validations remain stable across SNR cuts while coverage and signed validations can degrade under aggressive selection. Critically, none of the quantified systematics has the sign-correlated structure required to reproduce the observed geometric parity structure; an instrumental mechanism would have to be both direction-aware and epoch-coherent across years, which is implausible.
-</p>
-
-<p>
-    Simple instrumental or processing artifacts would tend to produce consistent
-    sign bias across comparable reductions. J1603's bipolar geometry is
-    directionally consistent with the velocity prediction and provides
-    independent geometric evidence: its near-antipodal bipolar structure is not expected under generic systematic
-    alternatives. A pipeline artifact tied only to heliocentric velocity sign is
-    excluded by the velocity-weighted channels: the weighted statistic changes
-    coherently under the CMB boost while the unweighted phase is unaffected, and
-    the phase-scramble and pre-alignment controls pass. The signal's
-    stability across more than 16 years and its persistence across cross-validation folds
-    further argue against simple aggregation or seasonal artifacts.
-</p>
-
-<p>
-    J1603's lower circular concentration follows from the physics of
-    scintillation sampling. A pulsar's line of sight traverses the interstellar
-    temporal topology as it moves transversely across the scattering screen.
-    J0437, at 104.4 km/s, sweeps rapidly through the screen; the scintillation
-    pattern evolves quickly, yielding many independent phase realizations per
-    epoch and a concentrated circular mean ($R_{\text{bar}} = 0.308$).
-    J1603, at 31.7 km/s, moves slowly; the pattern barely changes during the
-    same observation time, giving 5.3\(\times\) fewer independent samples and
-    noisier phase estimates (\(R_{\text{bar}} = 0.027\)). The monopolar
-    component is \(\psi_0 = +1.124\) rad for J0437 and \(-0.821\) rad for
-    J1603, while the bipolar magnitudes are \(|\psi_1| = 0.129\) rad and
-    \(1.965\) rad respectively. J1603 averages over fewer independent loops.
-</p>
-
-<p>
-    This sampling effect is quantified by the wrapped-normal variance
-    decomposition \(\sigma_{\text{circ}}^2 = \sigma_{\text{signal}}^2 +
-    \sigma_{\text{noise}}^2\), where the measurement-noise variance scales
-    with the scintillation sampling rate as \(\sigma_{\text{noise}}^2
-    \propto D/v\). For J0437 (\(D = 156.3\) pc, \(v = 104.4\) km/s) the
-    ratio \(D/v = 1.50\) pc/(km/s); for J1603 (\(D = 250.0\) pc,
-    \(v = 31.7\) km/s) it is \(D/v = 7.89\) pc/(km/s). The observed circular standard deviations (1.54 rad and 2.69 rad) and mean resultant lengths (0.308 and 0.027) satisfy $R_{\text{bar}} =
-    \exp(-\sigma_{\text{circ}}^2/2)$ to numerical precision.
-</p>
-
-<p>
-    A trigonometric decomposition of the epoch-level phases into monopolar and
-    bipolar components reveals the geometric structure. The triplet orientation
-    classes are nearly balanced in J0437 — 9,127 positively oriented and 9,411
-    negatively oriented triplets (49.2% and 50.8%; mean per-epoch imbalance
-    \(-0.014\)) — so the monopole is not a counting artifact of orientation
-    asymmetry. The pipeline retains the raw per-triplet phase without
-    orientation rectification, and separating epochs by majority triplet
-    orientation gives the vector-mean phases: J0437 yields
-    \(\psi_0 = +1.124\) rad (monopole) and \(\psi_1 = -0.129\) rad (bipole),
-    with only 14.8° angular separation between opposite orientations and a
-    bipole-to-monopole ratio of 0.115. Both orientation classes independently
-    return positive mean phases (\(+0.995\) rad for positive-majority epochs,
-    \(+1.253\) rad for negative-majority epochs), so the net monopole is a
-    genuine orientation-independent component of the measured distribution
-    rather than an artifact of unrectified parity.
-</p>
-
-<p>
-    The parity structure of the estimator was verified directly (Step 056).
-    Reversing the loop traversal reads the three leg phases at the conjugate
-    positions of the complex secondary spectrum; over 1,057 triplets across 80
-    reprocessed epochs the reversed closure returns \(\psi \rightarrow
-    -\psi\) with median residual \(1.5\times10^{-8}\) rad (99.7% of triplets
-    below \(10^{-6}\) rad), the exact antisymmetry required of a circulation
-    by FFT Hermiticity. The geometric content is then an empirical property:
-    the geom_sign label marks the triangle's placement handedness, not a
-    traversal reversal, and the two placement classes return nearly identical
-    epoch-aggregated mean phases (\(+1.101\) rad versus \(+1.029\) rad;
-    separation \(4.2^\circ\), \(5.2^\circ\) pooled). The closure phase also
-    shows no scaling with the signed loop area (\(r = +0.006\), within-epoch
-    permutation \(p = 0.40\)) or with unsigned area (\(r = +0.026\)), and no
-    coupling to the closure delay (\(r = -0.036\)). The measured phase is
-    therefore a loop-ordered monopole — a coherent non-factorizability
-    signature of the ordered leg product — rather than a geometric
-    circulation in the Stokes sense; under \(\psi = \omega_{\rm
-    eff}\,H_{\rm resid}\), the transport interpretation attaches to the
-    persistent direction and its cross-pulsar sign structure, not to an
-    orientation-odd morphology this statistic does not isolate. J1603 yields
-    \(\psi_0 = -0.821\) rad and \(\psi_1 = -1.965\) rad, showing near-\(\pi\)
-    bipole separation (Section 4.9.1); its class-level significance is
-    noise-limited (Section 4.9), so it is carried as a directional
-    consistency check rather than a demonstrated parity flip. The circular
-    standard error gives the same mean direction as the legacy t-statistic,
-    but the circular concentration tests have insufficient power against the
-    dispersed measurement distribution.
-</p>
-
-<p>
-    The D/v-dependent phase dispersion provides qualitative support. J1603's
-    larger D/v ratio produces larger circular variance, directionally
-    consistent with TEP's prediction that slower scintillation evolution
-    (higher \(D/v\)) yields noisier phase estimates. The two-pulsar variance
-    decomposition \(\sigma_{\text{circ}}^2 = \sigma_{\text{signal}}^2 +
-    k \cdot (D/v)\) is directionally consistent with the observed variances
-    (2.36 rad² for J0437 at D/v = 1.50, 7.25 rad² for J1603 at D/v = 7.89).
-    Field phases in standard interstellar scintillation are uniformly
-    distributed, but the intensity cross-term phases entering \(\psi\) are
-    generically non-factorizable and structure-bearing (Step 055): the tested
-    squared-Gaussian screen class reproduces closure-phase concentration of the
-    observed magnitude, though with realization-uniform directions rather than
-    the observed persistent \(+0.984\) rad. The discriminating pattern is
-    therefore the direction's persistence and its geometry dependence—opposite
-    monopole signs, D/v-dependent bipolarity, and larger phase dispersion in
-    the higher-\(D/v\) pulsar—not the existence of non-zero closure. Additional pulsars will
-    empirically test the quantitative variance model.
-</p>
-
-<p>
-    The continuous v<sub>proj</sub> weighting reduces systematic vulnerability,
-    as any artifact uncorrelated with Earth's velocity projection would be
-    suppressed. Systematic error tests show no significant direct dependence on
-    arclet number (r = −0.21, p = 0.37) or triplet number (r = +0.016, p =
-    0.72), and the dedicated alternative-explanations simulations rule out
-    standard ISM and instrumental scenarios. The primary Phase Closure ψ is
-    threshold-independent: the circular mean and \(\bar{R}\) are stable because ψ is
-    extracted from complex cross-term phases prior to any SNR-based weighting.
-    Aggressive SNR thresholds can degrade secondary signed-mean validations
-    because they disproportionately eliminate lower-SNR cross-terms that,
-    while individually noisier, are geometrically vital for proper Stokes
-    alignment; this trade-off between statistical purity and geometric
-    completeness affects the bipolar signed-mean estimator, not the primary
-    circular phase detection.
-</p>
-
-<h4>5.4.3 Chromatic ISM Effects</h4>
-
-<p>
-    Chromatic propagation effects through the ISM could in principle produce
-    frequency-dependent delays that might mimic closure delays. However, the
-    closure delay observable is designed to be achromatic—it cancels first-order
-    chromatic effects through the triplet combination. The primary Parkes/PPTA
-    DR2 analysis spans 1,391 closure-capable epochs across three receiver bands:
-    50 cm UHF (\(\langle\nu\rangle = 710.4\) MHz, 216 epochs, 3,053 triplets),
-    20 cm L-band (\(\langle\nu\rangle = 1{,}376.4\) MHz, 717 epochs, 10,109 triplets),
-    and 10 cm S-band (\(\langle\nu\rangle = 3{,}164.7\) MHz, 458 epochs, 6,005 triplets).
-</p>
-
-<p>
-    Multi-frequency chromatic analysis. All three Parkes receiver bands were
-    processed through the full production pipeline (Steps 001–003 and Step 061).
-    While diffractive scintillation modulation strength varies across bands,
-    the 1,391 closure-capable epochs yield 3,053 UHF (50 cm), 10,109 L-band
-    (20 cm), and 6,005 S-band (10 cm) triplets across a \(4.45\times\) frequency
-    baseline, enabling the direct wideband phase- and delay-chromaticity test
-    evaluated below (Step 061).
-</p>
-
-<p>
-    Chromatic defenses rely on two complementary arguments. First, the
-    two-pulsar geometric test leverages the velocity-aligned sign
-    reversal between J0437 and J1603. These two pulsars with different ISM
-    paths show opposite sign patterns consistent with TEP geometric
-    predictions, not chromatic ISM models, which would not predict sign
-    correlations with velocity geometry. The remaining Jiamusi and MeerKAT
-    pulsars are noise-limited and do not show measurable sign structure.
-</p>
-
-<p>
-    Second, arc curvature scaling provides independent validation. The secondary
-    spectrum curvature parameter $\eta$ follows the TEP-predicted scaling with
-    effective distance across all pulsars with detectable arcs.
-</p>
-
-<p>
-    Cross-frequency hierarchical model. A hierarchical Bayesian
-    analysis was performed to test for chromatic ISM effects. The model predicts
-    \(M_{\rm cl} = \alpha \cdot \eta^\beta \cdot D_{\text{eff}}^\gamma \cdot v^\zeta
-    \cdot \nu^\delta \cdot \text{cal}\), where \(\delta\) is the critical
-    frequency exponent (\(\delta = 0\) for achromatic TEP, \(\delta = -2\) for
-    chromatic ISM). Three models were compared: M\(_{\text{TEP}}\) with \(\delta
-    = 0\) fixed, M\(_{\text{ISM}}\) with \(\delta = -2\) fixed, and a general
-    model with \(\delta\) free. The analysis included seven pulsars with valid
-    \(M_{\rm cl}\), \(\eta\), \(D_{\text{eff}}\), velocity, and frequency
-    measurements: J0437-4715 (significant detection, 1380 MHz), J0437 sub-band 0
-    (bounding, 1089 MHz), J0437 sub-band 1 (bounding, 1476 MHz), J1603-7202
-    (bounding, 1380 MHz), B0355+54 (bounding, 2250 MHz), B0540+23 (bounding, 2250
-    MHz), and B2154+40 (bounding, 2250 MHz). Pulsars classified as bounding have
-    noise-limited phase closure but still provide valid amplitude measurements
-    that constrain the frequency exponent.
-</p>
-
-<p>
-    The cross-pulsar fit yields a best-fit frequency exponent \(\delta = 2.0\),
-    which lies on the optimizer boundary and is therefore not interpretable as
-    physical evidence. The general model is formally preferred over the
-    fixed-exponent models by AIC, but the boundary-hitting solution indicates
-    that the cross-pulsar dataset—with its mixture of telescopes, geometries,
-    and noise-floor-dominated \(M_{\rm cl}\) amplitudes—cannot reliably constrain
-    \(\delta\). The chromatic ISM model (\(\delta = -2\)) is disfavored
-    (\(\Delta\text{AIC} \approx 1710\) versus M\(_{\text{TEP}}\)), but this
-    comparison uses unsigned \(M_{\rm cl}\) amplitudes that are folded-noise-floor
-    biased, so it carries only validation weight.
-</p>
-
-<p>
-    Within-source J0437 sub-band test. A dedicated within-source
-    chromatic test was performed using J0437-4715 alone at three frequencies
-    (1089 MHz, 1380 MHz, 1476 MHz), drawn from the edges of the ultra-wideband
-    receiver within the PPTA DR2 multiband coverage (732–3104 MHz). Because the
-    pulsar, geometry, velocity, and telescope are identical across all three
-    bands, this test eliminates cross-pulsar calibration uncertainties and ISM
-    path differences. The
-    reduced model has only two parameters (amplitude A and exponent \(\delta\))
-    and yields \(\delta = 0.293\). The achromatic model (\(\delta = 0\)) is
-    preferred over the free model by \(\Delta\text{AIC} = -1.9\), while the
-    chromatic ISM model (\(\delta = -2\)) is disfavored by
-    \(\Delta\text{AIC} = +5.2\). Observed versus predicted \(M_{\rm cl}\) values are
-    8.47 versus 7.52 ns at 1089 MHz, 8.04 versus 8.06 ns at 1380 MHz, and
-    11.48 versus 8.22 ns at 1476 MHz. The 1476 MHz band shows the largest
-    residual, but its measurement error (\(\pm 2.17\) ns) accommodates the
-    deviation at \(1.5\sigma\). The within-source test therefore provides
-    evidence that the unsigned \(M_{\rm cl}\) amplitude is approximately
-    achromatic within the receiver band — a statement about the amplitude
-    channel only, not about the frequency dependence of \(\psi\) itself.
-</p>
-
-<p>
-    The decisive chromatic test on the phase channel — \(d\psi/d\nu\) — is
-    now registered in Step 061
-    (<code>results/step_061_subband_chromaticity_discriminator.json</code>),
-    which works on the per-epoch sub-band products with band centres derived
-    from the parent frequency axes (sb0 ≈ 1436 MHz, sb1 ≈ 1305 MHz;
-    \(\nu_0/\nu_1 = 1.10\)). Under the measurement model
-    \(\psi = \omega_{\rm eff} H_{\rm resid}\), a delay-transport origin predicts
-    \(\psi \propto \nu\), not achromaticity; the J0437 detection at
-    \(\omega_{\rm eff} = 2\pi \times 1380\) MHz therefore implies
-    \(H_{\rm resid} \approx 1.1 \times 10^{-10}\) s per loop. Three
-    discriminators are evaluated on the 17-epoch sb0 and 9-epoch sb1 samples.
-    First, the band circular means (\(\bar\psi_{0} = +1.72\) rad,
-    \(\bar\psi_{1} = -0.67\) rad) are separated by \(46^\circ\) at the
-    epoch-mean level; an epoch-label permutation null places that separation at
-    \(p = 0.64\), and the pooled-triplet Watson–Williams test gives
-    \(p = 0.14\) — the sub-band phase structure is consistent with a common
-    circular mean, i.e. no measurable chromatic rotation over the available
-    \(10\%\) band separation. Second, the delay-domain amplitude ratio
-    \(\langle|\psi/2\pi\nu|\rangle_{\rm sb1}/\langle|\psi/2\pi\nu|\rangle_{\rm sb0}
-    = 1.015 \pm 0.161\) (epoch bootstrap) favours an achromatic equivalent
-    delay (\(0.09\sigma\)), with plasma dispersive scaling (\(\nu^{-2}\),
-    predicted ratio 1.21) disfavoured at \(1.2\sigma\) and phase-fixed scaling
-    (\(\nu^{-1}\), predicted 1.10) accommodated at \(0.5\sigma\). Third, the
-    epoch-level \(|\psi|\) shows no correlation with arc morphology —
-    Spearman \(\rho = 0.18\) (\(p = 0.38\)) against mean \(|f_D|\) and
-    \(\rho = 0.07\) (\(p = 0.73\)) against arc-model delay mismatch on the
-    pooled 26-epoch sample. A scintillation-optics systematic would be
-    expected to co-vary with arc curvature and dispersive scaling; neither
-    signature is present. Across the full \(4.45\times\) wideband Parkes DR2
-    frequency span evaluated in Step 061 — 50 cm UHF (\(\langle\nu\rangle = 710.4\) MHz,
-    216 epochs), 20 cm L-band (\(\langle\nu\rangle = 1{,}376.4\) MHz, 717 epochs,
-    \(\bar{\psi}_{\rm uw} = +1.222\) rad, Rayleigh \(Z = 193.4\)), and 10 cm S-band
-    (\(\langle\nu\rangle = 3{,}164.7\) MHz, 458 epochs, \(\bar{\psi}_{\rm uw} = +0.626\) rad,
-    Rayleigh \(Z = 189.9\)) — the 20-cm/10-cm phase-equivalent delay ratio is
-    \(2.441 \pm 0.042\) (50-cm/10-cm: \(5.020 \pm 0.118\)), matching phase-fixed
-    holonomy (\(\nu_{10}/\nu_{20} = 2.299\), \(\nu_{10}/\nu_{50} = 4.455\)) while
-    excluding cold-plasma dispersive scaling (\(\propto\nu^{-2} \implies 5.29\)
-    and \(19.85\)) at \(-67.2\sigma\) and \(-125.7\sigma\) and refractive plasma
-    wedge bending (\(\propto\nu^{-4} \implies 27.95\) and \(393.9\)). Likewise,
-    the observed 10-cm paired delay excess (\(+8.70 \pm 0.70\) ns, \(12.4\sigma\))
-    exceeds the 20-cm excess (\(+4.57 \pm 0.24\) ns, \(19.3\sigma\)), opposite to
-    the \(5.29\times\) dispersive collapse predicted by cold-plasma refraction.
-    Step 061 also evaluates a non-factorizable anisotropic screen simulation
-    (\(M_{\rm sub}=5\) unresolved asymmetric sub-images with refractive phase
-    wedges blending inside the \(3\times 3\) pixel patch so \(Z_{ab}\neq Z_a^* Z_b\)):
-    because secondary-spectrum cross-term closure isolates localized image pairs
-    \((\tau_b-\tau_a, f_{D,b}-f_{D,a})\) rather than sampling a single sky image
-    as in spatial VLBI visibility closure, its Hermitian patch-overlap kernel
-    centers the blended closure phase at \(\bar{\psi}_{\rm sim} = +0.015\) rad
-    (\(1.38\sigma\) from zero). Per-epoch dispersion-measure series are not
-    carried in-repo, so direct \(\psi\)-versus-DM regression remains a registered
-    follow-up item.
-</p>
-
-<p>
-    Amplitude reconciliation. The implied \(H_{\rm resid} \approx 1.1 \times
-    10^{-10}\) s is the narrowband-equivalent delay that would follow
-    <em>if</em> the phase were a literal transport delay; whether the canonical
-    connection can source that amplitude on this geometry is a definite
-    computation, and it has been carried out (Step 057). Integrating the
-    disformal connection \(\delta\tilde{\sigma}_i = -(B/A^2N)(u\cdot\nabla\phi)\,
-    \partial_i\phi\) over the screen triangles defined by the measured triplet
-    legs — median \(|\tau_{\rm leg}| = 0.018\) \(\mu\)s mapping to angular
-    offsets \(\theta = (2c\tau/D_{\rm eff})^{1/2} \approx 3.1\times10^{-9}\) rad,
-    i.e. screen-plane separations \(\approx 0.06\) AU at \(D_s \approx 94\) pc —
-    gives, on the admissible \(B \geq 0\) branch with the galactic field depth
-    \(u \approx 6\times10^{-7}\), the galactic gradient, and the drift partition
-    \(u\cdot\nabla\phi \sim H_0\) on matter-hosting field values, a
-    unit-benchmark (\(B_0 = +1\)) loop-holonomy ceiling of
-    \(\approx 1.47\times10^{-12}\) s at order-unity drift inhomogeneity on the
-    median leg (\(\approx 5.65\times10^{-12}\) s on the 95th-percentile leg that
-    dominates SNR\(^2\)-weighted triplets). Matching the narrowband-equivalent
-    \(H_{\rm implied} \approx 1.135\times10^{-10}\) s requires
-    \(B_0^{\rm req} = 77.3\) on the median leg and \(B_0^{\rm req} = 20.1\) on
-    the \(p_{95}\) leg — both inside the corpus's GW170817 galactic-profile
-    bound \(B_0 \lesssim 77.7\) (Paper 0, Step 50; at \(B_0 = 77.7\) the
-    median-leg ceiling is \(1.141\times10^{-10}\) s, \(100.5\%\) of
-    \(H_{\rm implied}\), and the \(p_{95}\)-leg ceiling is
-    \(4.39\times10^{-10}\) s, still below the direct time-domain delay bound
-    \(|H| \le 4.59\times10^{-10}\) s, while terrestrial optical-resonator bounds
-    constrain the surface-screened quadrupole \(B(\phi)\Sigma^2 \propto \mathcal{S}_\Sigma^2 \ll 1\)
-    rather than the unscreened interstellar \(B(\phi)\Sigma\,\dot{u}\) loop integral,
-    Paper 0 &sect;10.1). At the smaller Paper-0 calibrated
-    reference \(|B_0| \approx 3.2\times10^{-3}\) the ceiling is
-    \(\approx 4.7\times10^{-15}\) s, and under the local ISM overdensity
-    convention the ceiling falls by a further \(\sim 18\) orders. The exactness
-    controls verify the bookkeeping: with a spatially uniform drift field the
-    loop integral returns numerical zero, and traversal reversal flips the sign
-    exactly.
-</p>
-
-<p>
-    The canonical disformal connection therefore spans from \(1.3\%\) of
-    \(H_{\rm implied}\) at the \(B_0=+1\) unit benchmark to \(100.5\%\)
-    (median leg) and \(387\%\) (\(p_{95}\) leg) at the GW170817 galactic-profile
-    envelope \(B_0 = 77.7\), while the parity measurement of Section 5.4.2 shows
-    that the observed phase is orientation-even and shows no Stokes-flux
-    scaling. The coherent phase is a loop-ordered non-factorizability signature
-    of the ordered leg product: it attests the non-exactness of the transport
-    that produced the measured cross-terms, with its narrowband-equivalent
-    amplitude accommodated within the GW170817-permitted galactic-profile
-    disformal envelope and bounded from above by the direct time-domain delay
-    channel (\(0.000 \pm 0.459\) ns, 95% interval \(\lesssim 0.9\) ns). The
-    subband derivative \(d\psi/d\nu\) (Step 061) provides the companion
-    chromaticity test.
-</p>
-
-<p>
-    Conclusion. While the cross-pulsar hierarchical model hits the optimizer
-    boundary due to heterogeneous telescopes and Rice-biased \(M_{\rm cl}\)
-    summaries, the within-source J0437 sub-band and \(4.45\times\) wideband
-    Parkes DR2 tests (Step 061, spanning 50 cm, 20 cm, and 10 cm) decisively
-    exclude \(\nu^{-2}\) cold-plasma dispersive scaling (at \(>65\sigma\)) and
-    \(\nu^{-4}\) refractive wedge scaling, while the two-pulsar geometric test
-    (velocity-aligned sign reversal between J0437 and J1603) and the
-    \(M_{\rm sub}=5\) non-factorizable sub-image blending simulation
-    (\(\bar{\psi}_{\rm sim} = +0.015\) rad) rule out standard dispersive and
-    sub-image-blended thin-screen alternatives.
-</p>
-
-<h4>5.4.4 Orbital Modulation Test</h4>
-
-<p>
-    J0437-4715 is a binary pulsar with a 5.74-day orbital period. If TEP
-    holonomy is tied to the pulsar's kinematics (as predicted by theory), the
-    effect should modulate with orbital phase as the binary velocity varies.
-    This provides a critical discriminatory test: ISM scattering would show no
-    correlation with the pulsar's orbital phase, while TEP predicts systematic
-    modulation of the signed delay.
-</p>
-
-<p>
-    Analysis: The 1,391 closure epochs span multiple years, yielding 19,167
-    triplet-level measurements. The pulsar's orbital velocity (\(\approx 12.8
-    \text{ km/s}\) from \(a_1 \sin i = 3.367\) lt-s) is substantially smaller
-    than its proper motion (\(\approx 104 \text{ km/s}\)). An initial triplet-binned sinusoidal fit yields \(-0.208 \pm 0.023 \text{ ns}\) (\(8.9\sigma\)),
-    but this precision is inflated by within-epoch triplet correlations; the epoch-blocked analysis is required for valid inference.
-</p>
-
-<p>
-    A hierarchical mixed-effects model (step_046b) was fitted by restricted
-    maximum likelihood (REML) to account for within-epoch triplet correlations
-    via per-epoch random offsets while preserving triplet-level measurement
-    precision. On the naive signed delay (which is attenuated by within-epoch
-    bipolar cancellation), the model yields a modulation amplitude of \(1.11 \pm 0.79\) ns
-    (95% Monte Carlo interval \([0.292, 2.826]\) ns, \(\chi^2 = 1.98\), \(p = 0.372\),
-    2 df, with inter-epoch scatter \(\sigma_\alpha = 20.95\) ns). When the identical
-    REML model is evaluated on the unsigned magnitude \(M_{\rm cl}\), it resolves
-    a modulation amplitude of \(5.71 \pm 1.10\) ns (\(\text{LR} = 26.57\),
-    \(p = 1.70 \times 10^{-6}\); \(6.42 \pm 1.19\) ns, \(\text{LR} = 28.70\),
-    \(p = 5.86 \times 10^{-7}\) on the 1,093 independent epochs), and on the
-    paired per-epoch noise-subtracted excess \(M_{\rm cl} - E[M_{\rm cl}]\) it
-    halves the inter-epoch random scatter to \(\sigma_\alpha = 10.60\) ns and
-    resolves a statistically significant orbital modulation of \(1.14 \pm 0.45\) ns
-    (95% CI \([0.42, 2.08]\) ns, \(\text{LR} = 6.32\), \(p = 0.0425\), 2 df),
-    corroborated in the phase domain by the sky-tangent Thiele–Innes binary
-    reflex velocity projection onto the \(128^\circ\) screen axis (\(2\Delta\ln L = 5.70\),
-    1 df \(p = 0.0170\), \(\Delta\mathrm{AIC} = -3.70\), step_051).
-</p>
-
-<p>
-    An earlier epoch-blocked sinusoid (step_046) gives \(-1.03 \pm 0.83\) ns
-    (p = 0.449) and a phase-permutation control gives p = 0.510. The signed mean
-    delays per phase bin range from \(-0.82\) ns to \(+.54\) ns, forming a
-    coherent, theory-aligned kinematic validation alongside the primary \(\psi\)
-    detection.</p>
-
-<p>
-    Interpretation: The orbital validation uses signed geometric delays—the
-    observable that preserves orbital-phase-dependent sign structure absent from
-    sign-marginalised \(M_{\rm cl}\). The blocked uncertainties and permutation test
-    quantify estimator-specific uncertainty on that channel, while companion
-    self-screening explains why the nested likelihood increment stays modest even
-    when the binned delays show a phase-locked alternation. The primary
-    unscreened ISM Phase Closure therefore remains the primary statistic, with
-    orbital structure serving as a kinematic stress test aligned with TEP
-    expectations.
-</p>
-
-<p>
-    TEP predicts that orbital-scale modulation should be partially attenuated
-    in this system. The white dwarf companion generates a deep gravitational
-    potential that self-screens through the conformal factor \(A(\phi)\), flattening
-    the Temporal Topology and suppressing locally observable Temporal Shear
-    within the binary's screening radius (A4, Section&nbsp;1). The
-    proper-motion signal samples the unscreened ISM at ~90–124 pc, where
-    Temporal Shear is fully active; the orbital signal, by contrast, probes
-    kinematics within the companion's screened region, where the scalar field
-    gradient is attenuated. The observed signed-delay phase structure is therefore
-    qualitatively consistent with TEP expectations, with the expected hierarchy
-    that the unscreened ISM Phase Closure carries the bulk of the statistical
-    weight while the screened orbital channel contributes a smaller nested increment.
-</p>
-
-<h4>5.4.5 Signed-Delay Orbital Phase-Binning Analysis</h4>
-
-<p>
-    The signed-delay phase-binning analysis (Section 4.9.7) identifies
-    kinematic structure that earlier exploratory methods could not resolve. Each
-    30-minute to 2-hour epoch captures only a fraction of the 5.74-day orbital
-    period, and the 8 phase bins (45° width) aggregate measurements across many
-    orbital cycles. The large triplet count makes the pattern visible; the
-    epoch-blocked uncertainty and permutation controls quantify estimator risk on
-    that specific estimator while leaving the phase-locked alternation intact as
-    a kinematic stress test.
-</p>
-
-<p>
-    The key validation is the coherent sign variation of the geometric delay
-    across orbital phases. The 8 phase bins show significances from
-    0.2\(\sigma\) to 17.5\(\sigma\), with values alternating between negative
-    and positive in a pattern consistent with sinusoidal modulation. The
-    approaching quadrant mean is \(-0.395\) ns and the receding quadrant mean
-    is \(+0.013\) ns, a difference of \(-0.408\) ns. A genuine TEP signal
-    manifests in the signed delay, which directly measures the velocity
-    projection; the observed orbital-phase structure is consistent with the
-    kinematic coupling predicted by TEP theory, with denser orbital sampling able
-    to refine the screened modulation curve.
-</p>
-
-<h4>5.4.6 Unknown Physical Effects</h4>
-<p>
-    The observed closure delays match the TEP prediction of non-zero
-    Stokes-aligned phase closure, and the current control suite removes several
-    simple alternatives: branch-cut artifacts, heliocentric velocity-sign
-    artifacts, simple epoch-complexity selection, and raw \(M_{\rm cl}\) noise-floor
-    misinterpretation. The specific localized anisotropic-filament and scalar phase-screen explanations tested here are ruled out by
-    dedicated simulation (step_008, Test 8): a Gaussian filament oriented
-    along the J0437 proper motion vector with aspect ratios up to 50:1 and
-    turbulence strengths up to 5× the background produces identically zero
-    closure magnitude (\(M_{\rm cl} = 0.000\) ns, \(\psi = 0.000\) rad) across all
-    12,800 parameter combinations, because the scalar phase-screen closure
-    identity \(\tau_{ij} + \tau_{jk} + \tau_{ki} \equiv 0\) is a geometric
-    invariant. J1603's bipolar geometry and the orbital-phase structure are
-    therefore strong exclusions of the tested generic alternatives, not merely
-    supportive validations.
-</p>
-
-<h4>5.4.7 Standard Modified Gravity Theories</h4>
-<p>
-    It is important to distinguish TEP from established modified gravity frameworks.
-    Standard scalar-tensor theories (e.g., Brans-Dicke, \(f(R)\), chameleon, symmetron)
-    modify the gravitational sector but preserve the additive-delay structure—they
-    predict \(\psi = 0\) identically within their standard formulations. In these theories, the conformal coupling \(A(\phi)\)
-    rescales proper time uniformly but does not break its exactness as a 1-form. Within the TEP
-    measurement model, the non-zero Phase Closure reported here requires non-exact structure
-    (\(d\tilde{\tau} \neq 0\)), sourced by the non-exact disformal sector. Converting this into
-    a direct bound on the bare disformal function \(B(\phi)\) requires the channel-transfer
-    calibration of Appendix A.4. If the TEP
-    interpretation of the measured holonomy survives continued cross-checks, the result would
-    point to physics beyond both GR and standard modified gravity paradigms.
-</p>
-
-<p>
-    It is also noted that the observed \(\alpha_{\text{eff}} \propto D^{-1.02}\) scaling,
-    while consistent with TEP environmental suppression through \(\mathcal{S}_\Sigma(\mathcal{E})\), could in principle arise from
-    unmodeled ISM propagation effects that correlate with distance. Only J0437-4715
-    yields a high-significance Phase Closure detection (\(\psi\)); additional pulsars with
-    comparable circular-statistical power would be required for a sharp discrimination
-    between TEP-specific and generic distance-dependent explanations.
-    This ambiguity can only be resolved by increasing the sample of pulsars with
-    comparable Phase Closure detections under the present pipeline.
-</p>
-
-<h4>5.4.8 CMB Dipole Frame Invariance Test</h4>
-
-<p>
-    The CMB dipole frame analysis (Section 4.13) subjects the TEP detection to a rigorous invariance test by recomputing all closure statistics in the CMB rest frame. The Solar System's motion relative to the CMB (369.82 km/s toward l = 264.02°, b = 48.25°) dominates the effective velocity geometry for nearby pulsars. If the TEP signal were an artifact of the heliocentric velocity projection, it would weaken, disappear, or invert in the CMB frame.
-</p>
-
-<p>
-    The primary detection is frame-invariant as an implementation check. J0437-4715's unweighted Phase Closure ψ = +1.120 rad (\(\bar{R}\) = 0.304, Rayleigh p = 1.34 × 10⁻⁴⁴) is identical in the heliocentric and CMB frames. Because the unweighted ψ does not use velocity as an input, changing the velocity frame cannot physically discriminate TEP from an ISM structure; the frame invariance confirms that the software implementation does not introduce a velocity-frame-dependent artifact. The 95% bootstrap confidence interval [+0.990, +1.253] rad excludes zero in both frames. This is the primary result: a physical holonomy must be referenced to a frame-invariant quantity, and the unweighted Phase Closure satisfies this requirement as a software invariance check.
-</p>
-
-<p>
-    The weighted Phase Closure, by contrast, is frame-dependent. The Step 003 weighting scheme uses inverse-variance weights derived from delay-domain standard deviations, which scale linearly with the velocity weight. When the CMB dipole increases |v_proj| by a factor of ~2–3, the delay-domain variance increases proportionally, altering the weights and shifting the weighted ψ. For J0437, weighted ψ moves from +0.984 rad (heliocentric) to +0.566 rad (CMB); for J1603, from -2.328 rad to -2.241 rad. These shifts are weighting artifacts, not physical effects. They demonstrate that weighted ψ should not be used for frame-invariant tests.
-</p>
-
-<p>
-    A random-direction control further clarifies the role of the CMB axis under the tangent-plane Step 048 implementation. With 50 random bulk vectors of the same magnitude as the CMB dipole (seed = 42), the unweighted Phase Closure is identical for every draw by construction. For J0437-4715, the true direction lies at the 60.0th percentile for \(M_{\rm cl}\) among random directions, with weighted \(R_{\bar{}}\) and Rayleigh \(Z\) at the 48.0th and 40.0th percentiles, so the dipole is not a coherence-maximizing alignment in the weighted circular summary. For J1603-7202, \(M_{\rm cl}\) lies near the middle of the random distribution (34.0th percentile), and the weighted coherence percentiles are similarly low (22.0 and 22.0). The CMB dipole is therefore treated as an invariance and weighting-validation tool, not as a universal axis that preferentially increases weighted phase coherence.
-</p>
-
-<p>
-    J1603-7202 is noise-limited in all frames. The unweighted Phase Closure for J1603 is consistent with noise (ψ = -2.237 rad, \(\bar{R}\) = 0.019, Rayleigh p = 0.926) in both the heliocentric and CMB frames. The heliocentric weighted ψ = -2.328 rad reported in earlier sections is therefore a weighting artifact: the inverse-variance scheme preferentially weights certain epochs in a way that produces a negative mean from data with no intrinsic preferred direction. This does not weaken the overall case; it strengthens it by correctly identifying which statistics are robust. The more reliable geometric evidence for J1603 is its bipolar decomposition (Section 4.9.1), which is frame-independent by construction.
-</p>
-
-<p>
-    The velocity projection sign is frame-dependent for both pulsars. In the
-    heliocentric frame, both J0437 and J1603 have negative v_proj (at the
-    representative mid-epoch). In the CMB frame, both have positive v_proj. The
-    fact that J0437's ψ remains positive while v_proj flips from negative to
-    positive demonstrates that the signal is not a simple artifact of the
-    heliocentric velocity projection sign. If the signal were produced by a
-    systematic error tied only to v_proj sign, it would flip sign in the CMB
-    frame. That it does not rules out this trivial velocity-sign artifact.
-</p>
-
-<p>
-    Implications for the TEP framework: The CMB frame analysis shows that the primary detection is stable under a stringent velocity-frame change. It confirms that the unweighted Phase Closure is the primary frame-invariant detection metric. Weighted statistics may be used for precision optimization, but frame-invariance tests must employ unweighted circular statistics.
-</p>
-
-<h3>5.5 Robustness and Sensitivity Analysis</h3>
-
-<p>
-    To eliminate potential systematic or statistical artifacts, a "deep-scan"
-    audit was performed on the detection framework, specifically addressing
-    four potential vulnerabilities:
-</p>
-
-<h4>5.5.1 Confirmation of Geometric Stability Across High-Complexity Scattering Fields</h4>
-<p>
-    Analysis of triplet density across epoch complexity quartiles demonstrates geometric stability of the detection. Signed geometric analysis shows no statistically significant linear dependence of holonomy magnitude on triplet count (r = −0.006, p = 0.92), arguing against a simple epoch-complexity selection effect. Threshold-based robustness tests demonstrate stable detection under reasonable SNR cuts (SNR \(\geq\) 5.0), while aggressive cuts (SNR \(\geq\) 7.0) primarily reflect statistical power reduction rather than geometric distortion.
-</p>
-
-<h4>5.5.2 Cross-Validation, Statistical Power, and Effect Size</h4>
-<p>
-    Step 007’s five-fold cross-validation operates on independent epoch-mean \(M_{\rm cl}\)
-    magnitudes (shuffle-split folds), not on the circular ψ aggregate: each fold’s
-    test mean lies near \(\approx 11\text{--}14.5\) ns with fold-wise
-    \(t \approx 8.5\text{--}12.5\), so the folded-amplitude validation is stable
-    across epoch holdouts. Fold means are therefore not “stuck” at the per-epoch
-    Rice floor; they reflect the same epoch-averaging scale as the 12.02 ns mean
-    across folds in step_007. The weighted signed-epoch-mean Cohen’s
-    \(d \approx -10^{-3}\) (near zero) matches expected bipolar cancellation in
-    the signed delay channel, while Cohen’s \(d \approx 0.39\) on epoch-mean
-    \(M_{\rm cl}\) is a moderate standardized separation for that magnitude channel—not
-    the primary circular ψ detection. For ψ itself, step_007’s
-    <code>phase_closure_epoch_cv</code> block (Section 4.5.1; with the delay-amplitude
-    CV documented in Appendix B.3) provides a
-    complementary epoch-holdout audit (Rayleigh on each fold plus half-plane
-    consistency); the headline circular significance and bootstrap CI remain in
-    step_003 (Section 4.1).
-</p>
-
-<h4>5.5.3 Distributional Robustness</h4>
-<p>
-    The 10% trimmed mean estimator reduces
-    sensitivity to heavy-tailed ISM noise and extreme outliers. Its agreement in
-    sign with the standard mean, median, and Huber M-estimator indicates that
-    the observed negative bias is not an artifact of a small number of extreme
-    measurements.
-</p>
-
-<h4>5.5.4 Temporal Consistency Robustness</h4>
-<p>
-    Accurate sub-pixel dimensional interpolation mapped strictly to the
-    parabolic arc coordinate space resolves structural arclets natively to
-    coordinate space. Earlier coarser sampling inflated discretization noise
-    and masked intra-epoch significance. A significant fraction of the
-    1,391 closure epochs individually satisfy a strict Bonferroni threshold,
-    above the 20% falsification benchmark, confirming the signal is resolved
-    at the individual-epoch level and is not an aggregation artifact.
-</p>
-
-<h4>5.5.5 Genuine Falsification Criteria</h4>
-<p>
-    While the falsification criteria (Section 4.12) test consistency with TEP predictions,
-    criteria are also identified that would genuinely falsify the TEP interpretation:
-</p>
-<ul>
-    <li><em>Distance inversion:</em> If an ensemble of distant pulsars in high-density/screened environments systematically shows stronger Phase Closure than nearby pulsars in dilute environments at matched scattering-screen geometry, the environmental dependence model is challenged.</li>
-    <li><em>Velocity uncorrelation:</em> Across pulsars with resolved multi-path scintillation screens, if Phase Closure shows no correlation with the total effective screen-transverse velocity $\mathbf{v}_{\rm eff}$ (combining pulsar proper motion, Earth orbital motion, and interstellar screen velocity), the kinematic coupling prediction fails.</li>
-    <li><em>Null nearby ensemble at matched screen geometry:</em> Because closed-loop holonomy requires both an unscreened disformal gradient and a non-degenerate multi-path scattering triangle on the sky (an isotropic or single-1D screen has zero enclosed loop area $\Sigma_{\rm loop}\to0$ by Stokes' theorem), a single nearby pulsar with unresolved screen geometry can be geometrically null; however, if nearby pulsars with confirmed multi-path/two-screen scintillation arcs in ISM conditions comparable to J0437 systematically yield \(\psi\) consistent with zero at comparable statistical power, the detection would be undermined.</li>
-    <li><em>Independent replication failure:</em> If an independent group applying
-        the same pipeline to the same data cannot reproduce \(\psi > 5\sigma\), the
-        detection is not robust.</li>
-</ul>
-<p>
-    These criteria are testable with existing archival data and do not require new observations.
-    Independent groups are encouraged to perform these tests.
-</p>
-
-<h3>5.6 Physical Interpretation</h3>
-
-<p>This observation has direct implications for fundamental physics:</p>
-
-<p>
-    Einstein's simultaneity: Within the TEP interpretation, the observed
-    phase-closure signal is consistent with a breakdown of globally integrable
-    simultaneity at the sub-nanosecond level in dilute environments where
-    Temporal Shear is unsuppressed. The speed of light remains locally invariant
-    (as required by Lorentz invariance), while global synchronization transport
-    is path-dependent, matching the TEP prediction.
-</p>
-
-<p>
-    Disformal sector: Within the TEP measurement model, the non-zero Phase
-    Closure requires a non-exact disformal response, sourced by
-    \(B(\phi) \neq 0\) in the matter metric. A quantitative bound on the bare
-    \(B(\phi)\) requires the channel-transfer calibration of Appendix A.4.
-    The ISM (\(\rho \approx 10^{-24} \text{ g/cm}^3\)) is a dilute environment
-    where Temporal Shear \(\Sigma_\mu\) is unsuppressed, allowing the
-    disformal sector to operate at full strength.
-</p>
-
-<h3>5.7 Replication Predictions</h3>
-
-<p>
-    Based on the detected signal magnitude, the following pulsars are predicted
-    to show detectable TEP effects:
-</p>
-
-<table class="data-table">
-    <thead>
-        <tr>
-            <th>Pulsar</th>
-            <th>ISM Density (g/cm³)</th>
-            <th>Screen Distance (pc)</th>
-            <th>Predicted \(M_{\rm cl}\) (ns)</th>
-            <th>Detection Feasibility</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>PSR B1937+21</td>
-            <td>\(\sim 10^{-24}\)</td>
-            <td>\(\sim 100\)</td>
-            <td>\(\sim 0.5\text{--}2\)</td>
-            <td>High (bright, fast)</td>
-        </tr>
-        <tr>
-            <td>PSR J1713+0747</td>
-            <td>\(\sim 10^{-24}\)</td>
-            <td>\(\sim 150\)</td>
-            <td>\(\sim 0.3\text{--}1\)</td>
-            <td>High (excellent timing)</td>
-        </tr>
-        <tr>
-            <td>PSR J1600-3053</td>
-            <td>\(\sim 10^{-24}\)</td>
-            <td>\(\sim 200\)</td>
-            <td>\(\sim 0.2\text{--}0.5\)</td>
-            <td>Medium (moderate flux)</td>
-        </tr>
-    </tbody>
-</table>
-
-<p>
-    Independent verification would involve: (1) analysis of candidate pulsars,
-    (2) application of the same Stokes-aligned closure delay pipeline, (3)
-    confirmation of the expected sign signature when geometrically rectified,
-    and (4) comparison with environmental scaling predictions.
-</p>
-
-<h3>5.8 Kinematic Validation Potential</h3>
-
-<p>
-    The signed geometric delays show orbital-phase structure that is consistent
-    with a kinematic TEP interpretation (Sections&nbsp;5.4.4–5.4.5). The
-    epoch-blocked and permutation controls quantify estimator-specific risk, but
-    ISM scattering has no obvious causal link to the pulsar's orbital phase, and a
-    constant systematic offset would not naturally produce a phase-locked pattern on a
-    5.74-day period.
-</p>
-
-<p>Several avenues are available for extending kinematic evidence:</p>
-
-<h5>Phase-resolved analysis</h5>
-<p>
-    The signed-delay phase-binning analysis (Section 5.4.5) resolves coherent
-    orbital-phase imprint in the geometric delays. Higher orbital phase sampling
-    density (shorter epochs or targeted orbital-phase observations) would
-    constrain the detailed shape of the modulation curve and test for higher
-    harmonics or screening-edge effects predicted by the TEP scalar-field model.
-</p>
-
-<h5>Alternative pulsar targets</h5>
-<p>
-    Binary millisecond pulsars with tighter orbits
-    (periods of hours rather than days) and orbital velocities substantially
-    exceeding proper motion provide larger modulation amplitudes and cleaner
-    kinematic separation. Such systems exhibit TEP sign reversals on shorter
-    timescales—a kinematic signature difficult to attribute to instrumental
-    bias, should suitable archival data exist.
-</p>
-
-<h5>Multi-telescope archival data</h5>
-<p>
-    Existing VLBI datasets with simultaneous
-    multi-site observations (e.g., PSR B0834+06 observed with Arecibo, Green
-    Bank, and Jodrell Bank; Brisken et al. 2010) provide immediate multi-site
-    validation using already-public data. Detection of identical holonomy at
-    geographically separated sites would constrain local atmospheric
-    or ionospheric systematics.
-</p>
-
-<p>
-    Stronger kinematic validation—through any of these channels—ties the closure
-    delay effect more directly to local relativistic motion, strengthening the
-    case for TEP over residual systematic effects.
-</p>
-
-<h3>5.9 Multi-Pulsar Consistency and Epistemic Status</h3>
-
-<p>
-    The J0437-4715 detection rests on 19,167 closure-delay triplets from 1,391
-    epochs spanning more than 16 years, yielding high statistical precision. The
-    standard additive scalar path-delay model, which predicts \(\psi \equiv 0\)
-    for closure delays, is rejected at \(p = 1.39 \times 10^{-13}\) in the
-    J0437-4715 sightline under the present pipeline.
-</p>
-
-<p>
-    None of the tested instrumental, scalar-factorizable multi-screen, filament or selection-bias models reproduces the observed coherent Phase Closure — an orientation-independent (monopolar) component of the loop-ordered product (Step 056). The frame invariance, velocity-dependent bipolar structure, and
-    D/v-dependent phase dispersion all constrain <em>generic</em>
-    alternatives. A dedicated simulation (step_008, Test 8) rules out the specific localized
-    Gaussian-filament and scalar phase-screen local-ISM explanation tested here: a Gaussian filament oriented along the J0437 proper
-    motion vector produces identically zero closure magnitude across all tested
-    parameter combinations, because the scalar phase-screen closure identity is a
-    geometric invariant.
-</p>
-
-<p>
-    J1603-7202 provides a geometric consistency check through its bipolar
-    decomposition (Section 4.9.1), which is
-    geometrically consistent with TEP and not expected under a generic ISM
-    anomaly. Its circular Phase Closure is noise-limited (Rayleigh \(p = 0.936\)),
-    as predicted for a slow pulsar with high D/v where the monopole is washed out
-    and the signal is dominated by bipolar geometry. The Jiamusi and MeerKAT
-    non-detections provide distance-scaling upper bounds consistent with TEP's
-    predicted environmental suppression in distant, noise-limited sightlines.
-</p>
-
-<p>
-    The epistemic status is therefore: a reproducible non-zero Phase Closure has
-    been detected in the J0437 sightline. Within the TEP measurement model, it
-    constitutes a synchronization-holonomy candidate sourced by the non-exact
-    disformal sector. J1603-7202 supplies a geometric consistency check with
-    noise-limited circular Phase Closure; the Jiamusi and MeerKAT samples
-    provide environmental-suppression bounds. Conformal scalar-tensor
-    models retaining scalar-factorizable phase transport predict \(\psi = 0\);
-    that closure prediction is rejected by the J0437 data. The observed non-zero Phase Closure is
-    consistent with TEP predictions, and the geometric structure from J1603
-    provides a discriminating check that would be surprising under a simple
-    sightline-specific artifact.
-</p>
-
-<p>
-    The dynamical nature of the detection provides an internal stress test.
-    A static line-of-sight-specific ISM anomaly would most naturally produce a
-    constant offset in the closure delays, because ISM scattering has no obvious
-    causal link to the pulsar's orbital phase and the scattering screen is
-    stationary on orbital timescales. The observed 5.74-day orbital modulation—resolved
-    at \(A = 1.14 \pm 0.45\) ns (\(p = 0.0425\), 2 df) in the paired noise-subtracted
-    delay excess, \(A = 5.71 \pm 1.10\) ns (\(p = 1.70 \times 10^{-6}\)) in unsigned
-    \(M_{\rm cl}\), and \(p = 0.0170\) (1 df) in the Thiele–Innes phase projection
-    (with \(1.11 \pm 0.79\) ns, \(p = 0.372\) on the bipolar-cancelled signed delay)—requires
-    any sightline-specific explanation to conspire
-    with the orbital kinematics as the total velocity vector rotates—an
-    implausible coincidence.
-</p>
-
-<p>
-    The standard additive scalar path-delay model, which predicts \(\psi \equiv 0\)
-    for closure delays, is excluded by the 95% circular-bootstrap interval \([0.737,1.235]\) rad
-    in the J0437-4715 sightline; the V-test independently tests uniformity toward the reference direction \(\mu_0=0\), with \(p=1.02\times10^{-5}\) (non-uniformity confirmed at Rayleigh \(p = 1.39 \times 10^{-13}\)).
-    The observed non-zero holonomy is consistent with TEP predictions, and the geometric
-    consistency with J1603 provides support that would be surprising under a simple
-    sightline-specific artifact. The orbital channel adds a direct kinematic confirmation:
-    the hierarchical mixed-effects model resolves a modulation amplitude of \(1.14 \pm 0.45\) ns
-    (\(p = 0.0425\), 2 df) on the paired noise-subtracted excess and \(5.71 \pm 1.10\) ns
-    (\(p = 1.70 \times 10^{-6}\)) on unsigned \(M_{\rm cl}\), alongside the \(p = 0.0170\)
-    Thiele–Innes reflex-velocity projection in \(\psi_e\). Sharper
-    discrimination between TEP-specific and generic environmental parameterizations
-    is the expected payoff of extending the phase-detected sightline census.
-</p>
-
-<h3>5.10 Falsification and Replication Pathway</h3>
-
-<p>
-    A scientific claim is only as strong as the tests that could falsify it. The
-    following criteria, if satisfied, would genuinely falsify the TEP
-    interpretation of the J0437 detection:
-</p>
-
-<ul>
-    <li><em>Distance inversion:</em> If an ensemble of distant pulsars in high-density/screened environments systematically shows stronger Phase Closure than nearby pulsars in dilute environments at matched scattering-screen geometry, the environmental dependence model is challenged.</li>
-    <li><em>Velocity uncorrelation:</em> Across pulsars with resolved multi-path scintillation screens, if Phase Closure shows no correlation with the total effective screen-transverse velocity $\mathbf{v}_{\rm eff}$ (combining pulsar proper motion, Earth orbital motion, and interstellar screen velocity), the kinematic coupling prediction fails.</li>
-    <li><em>Null nearby ensemble at matched screen geometry:</em> If nearby pulsars with confirmed non-degenerate multi-path/two-screen scintillation geometry in ISM conditions comparable to J0437 systematically yield ψ consistent with zero at comparable statistical power, the detection would be undermined.</li>
-    <li><em>Independent replication failure:</em> If an independent group applying
-        the same pipeline to the same data cannot reproduce ψ > 5σ, the
-        detection is not robust.</li>
-    <li><em>Sign-inversion under frame change:</em> If the unweighted Phase Closure
-        changes sign or disappears in a kinematically well-defined reference frame
-        (e.g., CMB dipole, Galactic standard of rest), the signal is a velocity
-        artifact rather than physical holonomy. The CMB frame analysis
-        (Section 4.13) already tests this channel: J0437's unweighted
-        ψ = +1.120 rad is identical in heliocentric and CMB frames.</li>
-    <li><em>Leg-permutation collapse:</em> The Step 055 leg-permutation null
-        already discriminates between loop-level closure association and
-        leg-marginal artifacts—the observed \(\bar{R} = 0.308\) collapses to
-        \(\approx 0.1\) under permutation (\(p \le 2.5\times10^{-3}\)). If
-        real data had shown permuted concentration comparable to the observed
-        value, the closure claim would have been falsified at the estimator
-        level.</li>
-    <li><em>Screen-realized direction persistence:</em> If a physically
-        constrained scintillation model—fixed screen geometry informed by the
-        measured J0437 arcs, discrete refractive images, or VLBI-resolved
-        scattering structure—produces a stable epoch-mean closure direction
-        matching \(+0.984\) rad, the direction-persistence anomaly that
-        distinguishes the data from the tested squared-Gaussian null would be
-        absorbed into standard screen physics. The present Step 055 model,
-        including its asymmetric-arm variant, does not produce such a stable
-        direction. The Step 058 forward-null battery extends this test to ten
-        additive-image thin-screen variants (\(\sim\)14,500 synthetic epochs
-        through the unchanged Step 002–003 chain): every model whose image
-        population decorrelates between epochs returns uniform \(\psi\), and
-        even the frozen-field limit—every image's position, amplitude, and
-        phase fixed across all epochs—concentrates \(\psi\) only at
-        realization-scattered directions with no systematic convergence near
-        the observed direction.</li>
-</ul>
-
-<p>
-    The remaining criteria are testable with existing archival data and do not
-    require new observations. Independent groups are encouraged to perform
-    these tests.
-</p>
-
-<p>
-    The replication pathway is concrete. Candidate pulsars predicted to show
-    detectable TEP effects under the present framework include PSR B1937+21
-    (bright, fast, nearby screen), PSR J1713+0747 (excellent timing, moderate
-    distance), and PSR J1600-3053 (moderate flux, favourable geometry). Analysis
-    of these targets with the identical Stokes-aligned closure pipeline would
-    extend the sightline base and sharpen environmental scaling fits under the
-    same assumptions.
-</p>
-
-<p>
-    The data, code, and exact pipeline parameters are publicly available
-    (Section 8). Fixed random seeds and pre-registered thresholds ensure that any
-    replication attempt is deterministic and directly comparable. The estimated
-    replication time is 20 hours from raw data download to final ψ verification.
+<h3>5.1 Separation of Phase Holonomy from Delay Extraction Artifacts</h3>
+
+<p>
+    The central methodological result is not that the J0437 closure signal is
+    simply an artifact, nor that the raw catalog can be interpreted without
+    correction. It is that two different observables must be separated. The
+    raw signed-delay channel is strongly contaminated by centroid pulling toward
+    the bright \(\tau=0\) secondary-spectrum ridge. Empty-background injections
+    reproduce \(-10.22\pm0.77\) ns of false closure, exact-zero SNR=5 synthetic
+    cross-terms reproduce \(-7.99\pm0.65\) ns, and the geometry of the leg pulls
+    accounts for most of the raw \(-14.53\) ns offset. The signed-delay channel
+    therefore cannot be used to claim a continuous nanosecond proper-time
+    holonomy.
+</p>
+
+<p>
+    The phase-closure channel behaves differently. Its significance is not a
+    statement about the magnitude of a continuous time delay; it is a statement
+    about loop-level association among three complex cross-term phases. The
+    strict cross-epoch leg-permutation control preserves every leg marginal,
+    SNR distribution, and epoch weight while destroying only the loop
+    association. That control fails to reproduce the real concentration: no
+    cross-epoch permutation in 5,000 reaches the real \(\bar R=0.289\)
+    (empirical \(p&lt;2.0\times10^{-4}\), \(z=5.96\)). An MJD-ordered
+    contiguous 240-epoch block bootstrap—spanning several years, not 240 days—
+    also leaves the weighted mean phase significant at \(24.4\sigma\),
+    excluding a simple short-correlation or epoch-noise origin.
+</p>
+
+<p>
+    Duplicate-pixel snapping is nevertheless a real contamination class. The
+    decisive test is therefore not the raw catalog but the artifact-excluded
+    subset. Step 070 removes every shared-pixel triplet and repeats the strict
+    permutation null. The loop association survives: \(\bar R=0.144\) across
+    1,077 epochs with permutation \(p=3.50\times10^{-3}\) (\(z=3.21\)). In the
+    shared-pixel-excluded high-SNR quartile the result strengthens to
+    \(\bar R=0.309\) across 268 epochs with no null replicate in 1,000 reaching
+    the real value (\(p&lt;1.0\times10^{-3}\), \(z=4.28\)). This SNR behaviour
+    is opposite to the expectation for a noise-dominated artifact. The
+    artifact-excluded subset containing an \(f_D=0\) reference leg gives
+    \(\bar R=0.190\) across 843 epochs and \(p&lt;5.0\times10^{-4}\)
+    (\(z=3.95\)). The association is concentrated in the reference-leg geometry
+    and is not independently reproduced in the off-axis-only residue. This
+    localizes the measured association and does not rescue the duplicate-pixel
+    explanation, but does not by itself prove a physical origin.
+</p>
+
+<h3>5.2 Standard-Scintillation Nulls</h3>
+
+<p>
+    Ten forward thin-screen morphologies were propagated through the unchanged
+    production chain: noise-only, single-screen, two-screen, curved-arc,
+    arclet-family, interior-fill, three-screen, persistent-arclet,
+    fully-persistent, and scrambled-screen realizations. All ten fail the joint
+    target of observed concentration and epoch-direction persistence. The fully
+    persistent model nevertheless has geometry-direction \(R=0.2779\), close to
+    the observed \(0.3038\), despite pooled \(R=0.0258\) and epoch-direction
+    \(R=0.1462\): coherent phases within its eight fixed geometries can cancel
+    when averaged. This diagnostic limits, rather than eliminates, the forward
+    exclusion. A separate non-factorizable anisotropic multi-sub-image
+    simulation—the standard-physics channel not reachable by scalar-factorizable
+    models—remains centered at zero (\(\langle\sin\psi\rangle=0.0083\),
+    \(1.38\sigma\) from zero). The tested conventional screen morphologies do
+    not jointly reproduce the observed closure under the same estimator, but
+    the finite battery is not a complete exclusion of conventional ISM or
+    outcome-aware selection effects.
+</p>
+
+<p>
+    PSR J1603-7202 and the Jiamusi/MeerKAT sample remain noise-limited controls
+    rather than independent confirmations. Their null or noise-floor consistency
+    is compatible with the single-sightline nature of the present detection and
+    with environmental suppression on distant or low-SNR sightlines; it is not
+    evidence against the J0437 phase result because those samples lack comparable
+    epoch depth and closure geometry.
+</p>
+
+<h3>5.3 Topological Interpretation and Consistency with Solar-System Constraints</h3>
+
+<p>
+    The production-chain phase mean lies in the orientation-invariant
+    \(Z_2\) inversion region \(\psi\simeq\pm\pi\), where \(+\pi\) and \(-\pi\)
+    are identical on the circle. This is precisely the class of holonomy that
+    can be orientation-invariant without scaling as a continuous Stokes area
+    flux. The artifact-excluded subsets retain significant loop association but
+    broaden the phase mean, so exact \(\pi\) quantization is treated as the
+    leading topological interpretation rather than an independently proven
+    constant. The conservative claim is nonzero non-exact synchronization
+    transport in the phase domain.
+</p>
+
+<p>
+    This distinction resolves the apparent conflict with Solar-System bounds.
+    A continuous nanosecond disformal circulation would violate the kinetically
+    dressed Cassini/GW170817-consistent sector by many orders of magnitude; no
+    such continuous delay holonomy is claimed. The phase closure is instead a
+    loop-level nonfactorizable transport observable in the scintillation chain.
+    Paper 0 explicitly distinguishes locally closed continuous connections from
+    topological or non-simply-connected transport cases. The J0437 result is
+    therefore assigned to the topological/non-exact phase sector, while the
+    continuous disformal holonomy target remains in the
+    \(10^{-18}\text{--}10^{-20}\)-second optical-clock regime.
+</p>
+
+<h3>5.4 Remaining Validation Requirements</h3>
+
+<p>
+    The present evidence is strong but single-sightline. Step 072 corrects the
+    Step 071 acceptance denominator: 47/69 of the original randomized geometries
+    (68.1%) placed at least one cross-term outside the measured Doppler support,
+    so those trials were pre-measurement impossibilities rather than extraction
+    failures. On support-constrained geometries, high-SNR post-flattening delay
+    and phase injections are accepted in 69/69 trials. The distributed \(-5\) ns
+    delay injection has median error \( +0.070\) ns with 84.1% of trials within
+    1 ns, while the \(\psi=2.094\) rad phase injection has mean error
+    \(-0.060\) rad with 81.2% of trials within 0.5 rad. Step 073 further
+    corrects the artifact-excluded phase weighting to the canonical Step 003
+    rule and passes a chronological internal holdout: calibration \(z=9.89\),
+    holdout \(z=5.18\), each with empirical \(p&lt;1.0\times10^{-3}\), and a
+    0.688 rad mean-direction separation. These repairs substantially reduce the
+    acceptance and estimator-weighting objections. They do not eliminate the
+    remaining limits: low-SNR recovery is unstable, raw-before-flattening delay
+    transfer is heavy-tailed, exact \(\pi\) quantization is not independently
+    proven, the temporal holdout is retrospective rather than preregistered, and
+    an independent deep scintillation archive analyzed without retuning remains
+    necessary. These requirements sharpen, rather than remove, the present
+    rejection of additive transport.
+</p>
+
+<h3>5.5 Role in the Broader TEP Empirical Program</h3>
+
+<p>
+    Within the 33-paper TEP corpus, the empirical support for dynamical proper
+    time rests on independent conformal-sector and gravitational-dynamics
+    observables operating at the derived cosmic-drift scale
+    \(\Lambda_T=1.91\) meV. J0437 contributes a distinct microscopic transport
+    test: it rejects scalar-factorizable additive synchronization in a dilute
+    interstellar environment while respecting the continuous-disformal bounds
+    that apply in the Solar System. This is stronger than either the original
+    uncontrolled detection claim or the later overcorrected null interpretation:
+    the pipeline now identifies which channel is contaminated, which channel
+    survives artifact exclusion, and which physical interpretation is consistent
+    with the rest of the corpus.
 </p>

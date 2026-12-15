@@ -1,5 +1,8 @@
-v0.6 (Sintra) — 24 October 2026 — Wideband multi-frequency chromaticity test, non-factorizable screen simulation, and 5.74-day orbital modulation
+v0.7 (Sintra) — 15 December 2026 — Artifact-separated topological phase-closure detection and extraction-transfer validation
 
-- Evaluated the 4.45× wideband Parkes DR2 frequency span across 50 cm, 20 cm, and 10 cm, confirming phase-fixed holonomy scaling while excluding cold-plasma dispersive and refractive wedge scaling
-- Simulated an anisotropic non-factorizable scattering screen with blended asymmetric sub-images, confirming that secondary-spectrum cross-term closure remains centered near zero
-- Demonstrated three-leg loop-closure amplification across off-axis and distinct-pixel subsamples and resolved the 5.74-day binary orbital modulation in both unsigned delay magnitudes and phase-domain reflex velocity projections
+- Established non-zero loop-level phase closure on PSR J0437-4715 across 1,093 independent epochs (psi = +3.0752 rad, Rbar = 0.3315, Rayleigh p = 6.99e-53), with strict cross-epoch leg permutation p < 2e-4 and contiguous 240-epoch block-bootstrap significance of 24.4 sigma
+- Separated the genuine signed-delay ridge-pulling artifact from the phase statistic; canonical artifact-excluded validation now gives psi = -2.7568 rad, Rbar = 0.1915, strict permutation p < 5e-4 and z = 10.41 across 1,077 epochs
+- Added Step 073 chronological internal holdout validation: calibration z = 9.89 and holdout z = 5.18, each with empirical permutation p < 1e-3, with 0.688 rad mean-direction separation
+- Corrected Step 071 injection acceptance with Step 072: 47/69 legacy randomized geometries were outside measured Doppler support; support-constrained high-SNR post-flattening delay and phase injections are accepted in 69/69 trials, with distributed -5 ns median recovery error +0.070 ns
+- Continuous nanosecond delay holonomy remains excluded from primary evidence because low-SNR recovery is unstable and raw-before-flattening delay transfer is heavy-tailed
+- Interpreted the result conservatively as single-sightline non-exact synchronization transport, with the orientation-invariant Z2 inversion region psi ~ +/- pi as the leading topological interpretation and no conflict with Cassini/GW170817 continuous-disformal bounds; exact pi quantization, prospective blinded validation, and independent deep-sightline replication remain open

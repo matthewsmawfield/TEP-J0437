@@ -1,0 +1,341 @@
+{
+  "step": 74,
+  "title": "Frozen estimator and selection stability atlas for canonical phase closure",
+  "rng_seed": 742026,
+  "n_perm_per_configuration": 500,
+  "frozen_grid": {
+    "snr_quantile_thresholds": {
+      "q50": 16430.33923657735,
+      "q75": 78707.69962565103,
+      "q90": 214553.56979166644
+    },
+    "minimum_triplets_per_epoch": [
+      3,
+      5,
+      8,
+      10
+    ],
+    "geometry_classes": [
+      "all_no_shared",
+      "with_fD0_leg",
+      "off_axis_no_fD0"
+    ],
+    "canonical_configuration": "canonical_all_min5_snr0",
+    "selection_rule": "fixed before execution; no phase outcomes used to choose thresholds or geometries"
+  },
+  "artifact_control": {
+    "shared_pixel_triplets_excluded": 2567,
+    "n_triplets_total": 19143
+  },
+  "configurations": {
+    "canonical_all_min5_snr0": {
+      "status": "completed",
+      "spec": {
+        "geometry": "all_no_shared",
+        "min_triplets": 5,
+        "snr_min": 0.0
+      },
+      "real": {
+        "psi_mean_rad": -2.756849346381416,
+        "rbar": 0.19150380325904376,
+        "n_epochs": 1077,
+        "n_triplets_available": 16576
+      },
+      "permutation": {
+        "n_perm": 500,
+        "null_rbar_mean": 0.029885454234173395,
+        "null_rbar_std": 0.014710178070014509,
+        "null_rbar_max": 0.09023491575334809,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.001996007984031936,
+        "z_parametric": 10.986838381944276,
+        "runtime_seconds": 6.948010207852349
+      },
+      "strict_pass": true,
+      "strong_pass": true,
+      "direction_difference_from_canonical_rad": 0.0,
+      "abs_direction_difference_from_canonical_rad": 0.0
+    },
+    "snr_q50": {
+      "status": "completed",
+      "spec": {
+        "geometry": "all_no_shared",
+        "min_triplets": 5,
+        "snr_min": 16430.33923657735
+      },
+      "real": {
+        "psi_mean_rad": -2.621540444401659,
+        "rbar": 0.21916439068685836,
+        "n_epochs": 543,
+        "n_triplets_available": 7761
+      },
+      "permutation": {
+        "n_perm": 500,
+        "null_rbar_mean": 0.03990017549204787,
+        "null_rbar_std": 0.021868381303458886,
+        "null_rbar_max": 0.1246370450571311,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.001996007984031936,
+        "z_parametric": 8.197415835549592,
+        "runtime_seconds": 5.5734129580669105
+      },
+      "strict_pass": true,
+      "strong_pass": true,
+      "direction_difference_from_canonical_rad": 0.13530890197975687,
+      "abs_direction_difference_from_canonical_rad": 0.13530890197975687
+    },
+    "snr_q75": {
+      "status": "completed",
+      "spec": {
+        "geometry": "all_no_shared",
+        "min_triplets": 5,
+        "snr_min": 78707.69962565103
+      },
+      "real": {
+        "psi_mean_rad": -2.535040786110335,
+        "rbar": 0.24673221195913878,
+        "n_epochs": 268,
+        "n_triplets_available": 3870
+      },
+      "permutation": {
+        "n_perm": 500,
+        "null_rbar_mean": 0.06061602343743662,
+        "null_rbar_std": 0.03068355208094638,
+        "null_rbar_max": 0.15063513971739037,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.001996007984031936,
+        "z_parametric": 6.065666322813878,
+        "runtime_seconds": 5.388118542032316
+      },
+      "strict_pass": true,
+      "strong_pass": true,
+      "direction_difference_from_canonical_rad": 0.22180856027108087,
+      "abs_direction_difference_from_canonical_rad": 0.22180856027108087
+    },
+    "snr_q90": {
+      "status": "completed",
+      "spec": {
+        "geometry": "all_no_shared",
+        "min_triplets": 5,
+        "snr_min": 214553.56979166644
+      },
+      "real": {
+        "psi_mean_rad": -2.398343885800811,
+        "rbar": 0.242059074212923,
+        "n_epochs": 112,
+        "n_triplets_available": 1521
+      },
+      "permutation": {
+        "n_perm": 500,
+        "null_rbar_mean": 0.08913322402313208,
+        "null_rbar_std": 0.04547502043503306,
+        "null_rbar_max": 0.23108343515643143,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.001996007984031936,
+        "z_parametric": 3.362853908076089,
+        "runtime_seconds": 5.25302412500605
+      },
+      "strict_pass": true,
+      "strong_pass": false,
+      "direction_difference_from_canonical_rad": 0.35850546058060484,
+      "abs_direction_difference_from_canonical_rad": 0.35850546058060484
+    },
+    "min3": {
+      "status": "completed",
+      "spec": {
+        "geometry": "all_no_shared",
+        "min_triplets": 3,
+        "snr_min": 0.0
+      },
+      "real": {
+        "psi_mean_rad": -2.7211138031248816,
+        "rbar": 0.18026292134374577,
+        "n_epochs": 1197,
+        "n_triplets_available": 16576
+      },
+      "permutation": {
+        "n_perm": 500,
+        "null_rbar_mean": 0.029172762509962213,
+        "null_rbar_std": 0.013479878570441969,
+        "null_rbar_max": 0.07883843391917379,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.001996007984031936,
+        "z_parametric": 11.208569724440013,
+        "runtime_seconds": 7.301894958829507
+      },
+      "strict_pass": true,
+      "strong_pass": true,
+      "direction_difference_from_canonical_rad": 0.035735543256534275,
+      "abs_direction_difference_from_canonical_rad": 0.035735543256534275
+    },
+    "min8": {
+      "status": "completed",
+      "spec": {
+        "geometry": "all_no_shared",
+        "min_triplets": 8,
+        "snr_min": 0.0
+      },
+      "real": {
+        "psi_mean_rad": -2.754265413788205,
+        "rbar": 0.2106191509001408,
+        "n_epochs": 977,
+        "n_triplets_available": 16576
+      },
+      "permutation": {
+        "n_perm": 500,
+        "null_rbar_mean": 0.03258853964978603,
+        "null_rbar_std": 0.016428313469919336,
+        "null_rbar_max": 0.08132247653710854,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.001996007984031936,
+        "z_parametric": 10.836816060049827,
+        "runtime_seconds": 7.789713999954984
+      },
+      "strict_pass": true,
+      "strong_pass": true,
+      "direction_difference_from_canonical_rad": 0.0025839325932106583,
+      "abs_direction_difference_from_canonical_rad": 0.0025839325932106583
+    },
+    "min10": {
+      "status": "completed",
+      "spec": {
+        "geometry": "all_no_shared",
+        "min_triplets": 10,
+        "snr_min": 0.0
+      },
+      "real": {
+        "psi_mean_rad": -2.7423378097933764,
+        "rbar": 0.2115237943052256,
+        "n_epochs": 901,
+        "n_triplets_available": 16576
+      },
+      "permutation": {
+        "n_perm": 500,
+        "null_rbar_mean": 0.0322962770763135,
+        "null_rbar_std": 0.016550616627515096,
+        "null_rbar_max": 0.08432600048295723,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.001996007984031936,
+        "z_parametric": 10.829053760507609,
+        "runtime_seconds": 6.620287457946688
+      },
+      "strict_pass": true,
+      "strong_pass": true,
+      "direction_difference_from_canonical_rad": 0.0145115365880395,
+      "abs_direction_difference_from_canonical_rad": 0.0145115365880395
+    },
+    "geom_with_fD0_leg": {
+      "status": "completed",
+      "spec": {
+        "geometry": "with_fD0_leg",
+        "min_triplets": 5,
+        "snr_min": 0.0
+      },
+      "real": {
+        "psi_mean_rad": -2.6958900125757683,
+        "rbar": 0.22027499872986528,
+        "n_epochs": 843,
+        "n_triplets_available": 11667
+      },
+      "permutation": {
+        "n_perm": 500,
+        "null_rbar_mean": 0.03754846868772139,
+        "null_rbar_std": 0.017922716745643903,
+        "null_rbar_max": 0.10273282818715691,
+        "n_ge_real": 0,
+        "p_ge_real_empirical": 0.001996007984031936,
+        "z_parametric": 10.195247329708282,
+        "runtime_seconds": 7.019820624962449
+      },
+      "strict_pass": true,
+      "strong_pass": true,
+      "direction_difference_from_canonical_rad": 0.06095933380564756,
+      "abs_direction_difference_from_canonical_rad": 0.06095933380564756
+    },
+    "geom_off_axis_no_fD0": {
+      "status": "completed",
+      "spec": {
+        "geometry": "off_axis_no_fD0",
+        "min_triplets": 5,
+        "snr_min": 0.0
+      },
+      "real": {
+        "psi_mean_rad": -2.2082168793124497,
+        "rbar": 0.02095759960519211,
+        "n_epochs": 405,
+        "n_triplets_available": 4909
+      },
+      "permutation": {
+        "n_perm": 500,
+        "null_rbar_mean": 0.043825087081022646,
+        "null_rbar_std": 0.023452140874354953,
+        "null_rbar_max": 0.1548787886993223,
+        "n_ge_real": 416,
+        "p_ge_real_empirical": 0.8323353293413174,
+        "z_parametric": -0.9750703613091571,
+        "runtime_seconds": 5.245987375034019
+      },
+      "strict_pass": false,
+      "strong_pass": false,
+      "direction_difference_from_canonical_rad": 0.5486324670689662,
+      "abs_direction_difference_from_canonical_rad": 0.5486324670689662
+    }
+  },
+  "scan_index": {
+    "snr_threshold_scan": [
+      "canonical_all_min5_snr0",
+      "snr_q50",
+      "snr_q75",
+      "snr_q90"
+    ],
+    "minimum_triplet_scan": [
+      "min3",
+      "canonical_all_min5_snr0",
+      "min8",
+      "min10"
+    ],
+    "geometry_scan": [
+      "canonical_all_min5_snr0",
+      "geom_with_fD0_leg",
+      "geom_off_axis_no_fD0"
+    ]
+  },
+  "stability_summary": {
+    "n_configurations": 9,
+    "n_completed": 9,
+    "n_strict_pass": 8,
+    "strict_pass_fraction_completed": 0.8888888888888888,
+    "max_abs_direction_difference_from_canonical_rad": 0.5486324670689662,
+    "canonical_psi_mean_rad": -2.756849346381416,
+    "canonical_rbar": 0.19150380325904376
+  },
+  "geometry_power_diagnostic": {
+    "off_axis_strict_pass": false,
+    "reference_leg_strict_pass": true,
+    "note": "The off-axis subset is a geometry-resolved power diagnostic. It is reported rather than hidden; the primary validation does not require every low-power geometric residue to reproduce the full effect."
+  },
+  "fwer_correction": {
+    "n_perm": 500,
+    "real_max_rbar": 0.24673221195913878,
+    "null_max_rbar_mean": 0.10269420896769867,
+    "null_max_rbar_std": 0.0360820060620462,
+    "null_max_rbar_95": 0.17128905032259284,
+    "p_fwer": 0.003992015968063872,
+    "fwer_pass": true,
+    "n_configs_tested": 9
+  },
+  "validation_gates": {
+    "canonical_configuration_strong": true,
+    "snr_threshold_scan_robust": true,
+    "minimum_triplet_scan_robust": true,
+    "reference_leg_geometry_strong": true,
+    "direction_stable_within_90deg": true,
+    "offaxis_power_diagnostic_completed": true,
+    "fwer_corrected_pass": true
+  },
+  "n_validation_gates_passed": 7,
+  "n_validation_gates_total": 7,
+  "estimator_selection_stability_supported": true,
+  "runtime_seconds": 122.98096629185602,
+  "interpretation": "A frozen sensitivity atlas over estimator multiplicity, SNR threshold, and loop geometry. Passing configurations reduce the concern that the detection depends on one outcome-aware subset choice; they do not constitute independent replication or literal preregistration."
+}

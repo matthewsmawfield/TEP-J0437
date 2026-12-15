@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-J0437/scripts/steps/step_076_doppler_degeneracy_validation.py", line 160, in <module>
+    main()
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-J0437/scripts/steps/step_076_doppler_degeneracy_validation.py", line 101, in main
+    single_types = [rows[f"single_zero_fD0{i}"] for i in (1, 2, 3)]
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-J0437/scripts/steps/step_076_doppler_degeneracy_validation.py", line 101, in <listcomp>
+    single_types = [rows[f"single_zero_fD0{i}"] for i in (1, 2, 3)]
+KeyError: 'single_zero_fD03'

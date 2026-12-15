@@ -373,9 +373,9 @@
   "real_data_comparison": {
     "real_data": {
       "n_thresholds_tested": 6,
-      "mean_H_across_thresholds_ns": -0.10858561873114721,
-      "std_H_across_thresholds_ns": 0.3118972884065933,
-      "coefficient_of_variation": -2.872362768211839
+      "mean_H_across_thresholds_ns": -0.11022933353457952,
+      "std_H_across_thresholds_ns": 0.30458420705144135,
+      "coefficient_of_variation": -2.76318650657442
     },
     "synthetic_validation": {
       "expected_degradation_pattern": "Hard cuts cause systematic H underestimation",

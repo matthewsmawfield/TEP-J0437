@@ -1,39 +1,39 @@
 {
   "gr_null_test": {
-    "observed_mean_abs_ns": 27.07107211127389,
-    "t_stat_abs": 91.75579014652597,
+    "observed_mean_abs_ns": 27.096382986932962,
+    "t_stat_abs": 92.3163696511548,
     "p_value_abs": 0.0,
-    "gr_null_mean_ns": 39.10194017356502,
+    "gr_null_mean_ns": 38.97357972934375,
     "test_passed": true,
     "note": "Test uses |H| magnitude (correct TEP observable) instead of signed mean"
   },
   "geometric_invariance": {
-    "raw_mean_ns": 20.12236871970632,
-    "raw_t": 99.95129433248967,
-    "aligned_mean_ns": 27.07107211127389,
-    "aligned_t": 91.75579014652597,
-    "trimmed_mean_ns": 17.669674810735764,
-    "trimmed_t": 147.4766517517332,
+    "raw_mean_ns": 20.122368719770428,
+    "raw_t": 99.95129433323385,
+    "aligned_mean_ns": 27.096382986932962,
+    "aligned_t": 92.3163696511548,
+    "trimmed_mean_ns": 17.76038971920925,
+    "trimmed_t": 146.75155261096356,
     "alignment_effective": true,
     "test_passed": true
   },
   "aggregate_mean": {
-    "mean_ns": 27.07107211127389,
-    "t_stat": 91.75579014652597,
+    "mean_ns": 27.096382986932962,
+    "t_stat": 92.3163696511548,
     "ci_95": [
-      26.506214081766625,
-      27.659047170201156
+      26.55082429055717,
+      27.687648696061924
     ],
     "zero_excluded": true,
     "test_passed": true
   },
   "ism_anisotropy": {
-    "h1_mean_ns": 33.158377009679505,
-    "h2_mean_ns": 20.4472567364754,
-    "asymmetry_ns": 12.711120273204106,
-    "asymmetry_t": 22.201624011749196,
-    "cohen_d": 0.3150185546073938,
-    "relative_difference": 0.4742456859440027,
+    "h1_mean_ns": 33.52474799477344,
+    "h2_mean_ns": 20.101447841676315,
+    "asymmetry_ns": 13.423300153097127,
+    "asymmetry_t": 23.630416863488723,
+    "cohen_d": 0.3349143601383106,
+    "relative_difference": 0.5006247392239337,
     "same_sign": true,
     "test_passed": false,
     "note": "Test uses |H| magnitude (TEP observable) and effect-size threshold (Cohen's d < 0.3) to avoid sample-size inflation of t-statistics. Threshold accounts for expected ~29% seasonal modulation from Earth's orbital velocity."

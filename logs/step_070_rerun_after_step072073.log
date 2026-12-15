@@ -1,0 +1,20 @@
+      Step 070: synthesizing topological holonomy evidence
+      Step 070 complete: primary_supported=True; gates=12/12
+{
+  "output": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-J0437/results/step_070_topological_holonomy_synthesis.json",
+  "primary_supported": true,
+  "gates": {
+    "strict_full_sample_xepoch_permutation": true,
+    "artifact_excluded_no_shared_xepoch_permutation": true,
+    "artifact_excluded_high_snr_xepoch_permutation": true,
+    "canonical_artifact_excluded_xepoch_permutation": true,
+    "canonical_temporal_holdout": true,
+    "corrected_high_snr_injection_usability": true,
+    "shared_pixel_excluded_loop_amplification": true,
+    "forward_screen_models_fail_to_reproduce": true,
+    "nonfactorizable_screen_centers_at_zero": true,
+    "z2_orientation_invariant_pi_point": true,
+    "traversal_reversal_estimator_odd": true,
+    "block_bootstrap_phase_robust": true
+  }
+}

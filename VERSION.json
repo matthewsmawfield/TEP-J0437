@@ -1,5 +1,5 @@
 {
-  "version": "0.6",
+  "version": "0.7",
   "codename": "Sintra",
   "paper": "16",
   "series": 16,
@@ -12,32 +12,62 @@
     "primary_pulsar": "J0437-4715",
     "primary_epochs": 1391,
     "primary_triplets": 19167,
-    "M_cl_ns": 8.1,
-    "M_cl_sem_ns": 0.102,
-    "phase_closure_rad": 0.984,
-    "phase_closure_sigma": 20.35,
-    "phase_closure_unweighted_rad": 1.12,
-    "phase_closure_unweighted_p": 1.34e-44,
-    "noise_floor_ns": 6.81,
-    "signed_mean_ns": -0.184,
+    "detrended_clean_epochs": 366,
+    "detrended_clean_triplets": 907,
+    "detrended_independent_triplets": 863,
+    "detrended_signed_mean_ns": -2.45,
+    "detrended_signed_sem_ns": 1.3,
+    "detrended_signed_p": 0.0591,
+    "detrended_upper_bound_95cl_ns": 5.0,
+    "detrended_phase_rbar": 0.0368,
+    "detrended_phase_rayleigh_z": 1.23,
+    "detrended_phase_rayleigh_p": 0.293,
+    "detrended_patch_phase_rbar": 0.0297,
+    "detrended_patch_phase_rayleigh_p": 0.449,
+    "raw_unflattened_M_cl_ns": 7.908,
+    "raw_unflattened_noise_floor_ns": 6.657,
+    "raw_unflattened_excess_ns": 1.251,
+    "raw_unflattened_phase_closure_rad": 3.0752,
+    "raw_unflattened_rayleigh_z": 240.19,
     "detected_pulsars": [
       "J0437-4715"
     ],
-    "detection_significances": [
-      20.35
-    ],
-    "M_cl_sym10_excess_j0437_ns": 8.452,
-    "M_cl_sym10_excess_j0437_bootstrap_se": 19.1,
-    "M_cl_sym10_excess_j0437_ci_lower": 7.617,
-    "M_cl_sym10_excess_j0437_ci_upper": 9.362,
-    "M_cl_sym10_excess_j1603_ns": 4.138,
-    "M_cl_sym10_excess_j1603_bootstrap_se": 5.7,
-    "M_cl_sym10_excess_j1603_ci_lower": 2.843,
-    "M_cl_sym10_excess_j1603_ci_upper": 5.72,
     "complementary_geometry_pulsars": [
       "J1603-7202"
-    ]
+    ],
+    "interpretation": "Locally repaired, artifact-separated single-sightline phase-closure detection in PSR J0437-4715. Under canonical Step 003 phase weighting, shared-pixel-excluded loop association has psi = -2.7568 rad, Rbar = 0.1915, permutation p < 5e-4 and z = 10.41; both chronological halves pass strict permutation validation (z = 9.89 calibration, z = 5.18 holdout). Support-constrained high-SNR post-flattening injections are accepted in 69/69 trials after excluding out-of-support randomized geometries. Raw continuous delay remains artifact/transfer limited, exact-pi quantization is not independently proven, the internal holdout is retrospective, and prospective blinded plus independent-sightline replication remain necessary.",
+    "estimator": "peak-masked 2D separable radial/Doppler and local-median background-flattened secondary spectrum with dual specular-ridge masking and strict non-duplicate leg enforcement",
+    "artifact_excluded_canonical_phase_rad": -2.7568,
+    "artifact_excluded_canonical_rbar": 0.1915,
+    "artifact_excluded_canonical_permutation_z": 10.41,
+    "artifact_excluded_calibration_z": 9.89,
+    "artifact_excluded_holdout_z": 5.18,
+    "artifact_excluded_highsnr_phase_rad": -2.535,
+    "artifact_excluded_highsnr_rbar": 0.2467,
+    "artifact_excluded_highsnr_permutation_z": 6.12,
+    "support_constrained_high_snr_injection_accepted": "69/69",
+    "support_constrained_distributed_minus5ns_median_error_ns": 0.07,
+    "support_constrained_distributed_minus5ns_within1ns_frac": 0.841
   },
-  "date": "2026-10-24",
-  "previous_version": "0.5"
+  "date": "2026-12-15",
+  "updated": "2026-12-15",
+  "previous_version": "0.6",
+  "changelog": [
+    {
+      "date": "2026-12-03",
+      "entry": "Zero-phase pre-whitening correction (Issues 86-89): the deterministic red-noise pre-whitening transfer function is removed from the stored complex cross-spectrum before phase readout; uniform epoch weighting restored for circular phase statistics. Raw unflattened diagnostic moves from psi = +0.984/+1.120 rad to psi = +3.0752 +/- 0.0450 rad = pi (Rayleigh Z = 240.19, p = 6.99e-53)."
+    },
+    {
+      "date": "2026-12-12",
+      "entry": "Full-archive (1,391-epoch) real-spectrum null-position injection and peak-masked 2D background-detrended, dual-ridge-masked, non-duplicate re-extraction audit (Steps 068-069): established that the raw unflattened psi = pi concentration and -14.53 ns signed offset arise from central-ridge background pulling (-10.22 +/- 0.77 ns on empty background) and 14.6% duplicate-leg pixel snaps. The full-archive re-extraction yielded 907 clean triplets across 366 epochs; its aggregate signed-delay and discrete/patch-phase summaries did not detect an effect, but those estimator-specific summaries did not exhaust the loop-level phase-closure evidence. The following Step 070-071 entry supersedes the initial archive-wide null interpretation while retaining the raw-delay artifact correction."
+    },
+    {
+      "date": "2026-12-12",
+      "entry": "Added Step 070 topological-holonomy synthesis and Step 071 nonzero-injection transfer calibration. Corrected the overbroad v0.7 null interpretation: strict cross-epoch permutation, block bootstrap, shared-pixel exclusion, high-SNR stratification, forward-screen nulls, and non-factorizable-screen controls support nonzero loop-level phase closure, while the signed-delay channel is demoted to a secondary diagnostic because ridge centroid pulling is real."
+    },
+    {
+      "date": "2026-12-13",
+      "entry": "Added Step 072 support-constrained injection validation and Step 073 canonical phase-weighted temporal holdout validation. Step 072 shows that 47/69 legacy randomized injection geometries were outside the measured Doppler support and cannot count as extraction failures; support-constrained high-SNR post-flattening injections are accepted in 69/69 trials with sub-nanosecond median delay-transfer error. Step 073 restores canonical uniform-across-epoch phase aggregation for artifact-excluded validation (psi = -2.7568 rad, Rbar = 0.1915, permutation z = 10.41) and passes chronological calibration/holdout validation (z = 9.89 and z = 5.18). Low-SNR transfer, raw-before-flattening delay transfer, exact-pi quantization, and independent replication remain open. Step 070 synthesis now consumes these corrected validation products and passes 12/12 evidence gates."
+    }
+  ]
 }

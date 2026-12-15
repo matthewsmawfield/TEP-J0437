@@ -750,15 +750,26 @@ def audit_jiamusi_archive() -> Dict[str, object]:
 def audit_optional_archives() -> List[Dict[str, object]]:
     audits: List[Dict[str, object]] = []
     j0613_dir = PROJECT_ROOT / "data" / "raw" / "j0613"
-    j0613_files = list(j0613_dir.rglob("*.dynspec")) if j0613_dir.exists() else []
+    j0613_files = (
+        (list(j0613_dir.rglob("*.dynspec")) + list(j0613_dir.rglob("*.rf")))
+        if j0613_dir.exists()
+        else []
+    )
+    j0613_proc = PROJECT_ROOT / "data" / "processed" / "j0613"
+    j0613_npz = list(j0613_proc.glob("*.npz")) if j0613_proc.exists() else []
+    j0613_catalog = j0613_dir / "metadata" / "j0613_dap_catalog.json"
     audits.append(
         {
             "pulsar": "J0613-0200",
-            "source": "CSIRO DAP (manual acquisition)",
+            "source": "CSIRO DAP P456 semester collections (step_000b_j0613_dap_acquisition.py)",
             "raw_dir": str(j0613_dir.relative_to(PROJECT_ROOT)),
             "present_dynspec": len(j0613_files),
-            "complete": bool(j0613_files),
-            "note": "Control pulsar raw data is optional until acquired into data/raw/j0613/.",
+            "present_npz": len(j0613_npz),
+            "complete": bool(j0613_files or j0613_npz),
+            "dap_catalog": str(j0613_catalog.relative_to(PROJECT_ROOT))
+            if j0613_catalog.exists()
+            else None,
+            "note": "Control pulsar raw PSRFITS acquired via P456 semester collections; npz dynspecs in data/processed/j0613/.",
         }
     )
 

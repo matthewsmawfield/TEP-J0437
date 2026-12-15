@@ -90,6 +90,8 @@ SEC_DIR = PROJECT_ROOT / "data" / "secondary" / "j0437"
 CATALOG = PROJECT_ROOT / "data" / "processed" / "j0437_epoch_catalog.json"
 PROC_DIR_J1603 = PROJECT_ROOT / "data" / "processed" / "j1603"
 SEC_DIR_J1603 = PROJECT_ROOT / "data" / "secondary" / "j1603"
+PROC_DIR_J0613 = PROJECT_ROOT / "data" / "processed" / "j0613"
+SEC_DIR_J0613 = PROJECT_ROOT / "data" / "secondary" / "j0613"
 CATALOG_J1603 = PROJECT_ROOT / "data" / "processed" / "j1603_epoch_catalog.json"
 PROC_DIR_JIAMUSI = PROJECT_ROOT / "data" / "processed" / "jiamusi"
 SEC_DIR_JIAMUSI = PROJECT_ROOT / "data" / "secondary" / "jiamusi"
@@ -240,6 +242,17 @@ def compute_secondary_spectrum(
     postdark[postdark < 1e-10] = 1e-10
     S = S / postdark[np.newaxis, :]
 
+    # Phase post-darkening (zero-phase pre-whitening):
+    # Pre-whitening np.diff(I_lambda, axis=1) multiplies the DFT along lambda by
+    # H(f) = exp(+i 2 pi f_lambda) - 1 = 2 |sin(pi f_lambda)| * U(f_lambda).
+    # Multiplying F by conj(U) removes the one-sided filter phase while retaining
+    # the pre-whitened amplitude weights across 3x3 cross-term patches and zeroing DC.
+    H_pw = np.exp(1j * 2.0 * np.pi * f_lambda) - 1.0
+    dc_mask = np.abs(f_lambda) > 1e-12
+    U_pw = np.zeros_like(H_pw)
+    U_pw[dc_mask] = H_pw[dc_mask] / np.abs(H_pw[dc_mask])
+    F = F * np.conj(U_pw)[np.newaxis, :]
+
     # ── Step 6: Compute physical axes ──
     # f_lambda axis -> delay tau (conjugate to wavelength)
     # f_lambda has units of m⁻¹. Geometric delay: tau = f_lambda · lambda_ref² / c
@@ -260,6 +273,7 @@ def compute_secondary_spectrum(
     return {
         "secondary": S.astype(np.float32),
         "secondary_complex": F.astype(np.complex64),
+        "phase_postdarkened": np.bool_(True),
         "tau_us": tau_us.astype(np.float64),
         "fD_mHz": fD_mHz.astype(np.float64),
     }
@@ -382,10 +396,15 @@ def detect_arcs(
                 }
             )
 
-    # Reject DC-like arcs with very small curvature (eta < 0.001)
-    # These represent power at tau≈0 for all fD, not real parabolic arcs
-    # Real arcs for J0437-4715 have eta ~ 0.004-0.014 us/mHz²
-    arcs = [a for a in arcs if a["eta"] >= 0.001]
+    # Reject DC-like degenerate arcs: power concentrated at tau≈0 for all fD.
+    # A parabola is resolvable only if its tau displacement at the largest
+    # |fD| exceeds a few tau pixels — the cut must scale with the axes, since
+    # J0437 arcs sit at eta ~ 0.004-0.014 while J0613's finer scintles give
+    # eta ~ 1e-5 us/mHz^2.
+    tau_res = float(tau_pos[1] - tau_pos[0]) if n_tau_pos > 1 else 1.0
+    fD_max = float(np.max(np.abs(fD_mHz))) if len(fD_mHz) else 1.0
+    dc_eta = 3.0 * tau_res / max(fD_max**2, 1e-30)
+    arcs = [a for a in arcs if a["eta"] >= dc_eta]
 
     arcs.sort(key=lambda a: a["snr"], reverse=True)
     
@@ -649,7 +668,7 @@ def repair_corrupt_secondary_files(
     return repaired
 
 
-def process_epoch(npz_path: Path, out_dir: Path, min_snr: float, n_subbands: int = 1) -> str:
+def process_epoch(npz_path: Path, out_dir: Path, min_snr: float, n_subbands: int = 1, eta_range: tuple = (0.0001, 0.01)) -> str:
     """Process one epoch: secondary spectrum + arc + arclet detection.
     
     If n_subbands > 1, the frequency band is divided into N sub-bands,
@@ -686,15 +705,28 @@ def process_epoch(npz_path: Path, out_dir: Path, min_snr: float, n_subbands: int
         sb_suffix = f"_sb{sb}" if n_subbands > 1 else ""
         out_path = out_dir / f"{stem}{sb_suffix}_secondary.npz"
 
+        # Signed pulsed flux (raw .rf path) needs double-centering before the
+        # FFT and central-spike masking in the secondary spectrum; positive-
+        # intensity .pcm products must keep the scintle mean structure.
+        signed_pulsed = bool(np.nanmin(dynspec) < 0)
+
         # Compute secondary spectrum
         try:
+            if signed_pulsed:
+                dynspec = dynspec - dynspec.mean(axis=0, keepdims=True)
+                dynspec = dynspec - dynspec.mean(axis=1, keepdims=True)
             ss = compute_secondary_spectrum(dynspec, dt_s, freq_MHz)
         except ValueError as e:
             # Skip epochs with abnormally large arrays (bad data)
             return f"SKIP {stem}: {e}"
 
+        if signed_pulsed:
+            # Mask the unscattered central spike before arc detection
+            ss["secondary"] = ss["secondary"].copy()
+            ss["secondary"][np.abs(ss["fD_mHz"]) < 0.5, :] = 0.0
+
         # Detect arcs via Hough transform
-        arcs = detect_arcs(ss["secondary"], ss["tau_us"], ss["fD_mHz"])
+        arcs = detect_arcs(ss["secondary"], ss["tau_us"], ss["fD_mHz"], eta_range=eta_range)
 
         # Detect arclets along arcs
         arclets = detect_arclets(
@@ -731,6 +763,7 @@ def process_epoch(npz_path: Path, out_dir: Path, min_snr: float, n_subbands: int
 
         if n_al >= 3:
             save_kwargs["secondary_complex"] = ss["secondary_complex"].astype(np.complex64)
+            save_kwargs["phase_postdarkened"] = np.bool_(True)
             _save_secondary_npz(out_path, save_kwargs, compressed=True)
         else:
             _save_secondary_npz(out_path, save_kwargs, compressed=False)
@@ -894,6 +927,78 @@ def main(workers: int = None, min_snr: float = MIN_SNR_DEFAULT, n_subbands: int 
             json.dump({"n_epochs": len(sec_epochs), "epochs": sec_epochs}, cf, indent=2, cls=NpEncoder)
 
         print_status(f"J1603: {ok} processed, {skip} skipped, {fail} failed", "SUCCESS")
+
+    # Process J0613-0200 (control pulsar, P456 DFB 20cm via step_000b)
+    j0613_files = (
+        sorted(PROC_DIR_J0613.glob("*.npz")) if PROC_DIR_J0613.exists() else []
+    )
+    if j0613_files:
+        # J0613 is ~25x fainter than J0437; its arclets sit at SNR ~2-3, so
+        # the J0437-tuned min_snr=5 rejects every arclet. Use 2.0 here.
+        j0613_min_snr = 2.0
+        print_status(
+            f"Processing {len(j0613_files)} J0613 epochs (control pulsar, min_snr={j0613_min_snr})...",
+            "INFO",
+        )
+        SEC_DIR_J0613.mkdir(parents=True, exist_ok=True)
+        ok = fail = skip = 0
+
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            futures = {
+                # J0613 at 900 pc with a mid-line screen gives eta ~ 0.02-0.2
+                # us/mHz^2 — above the J0437-tuned default range.
+                pool.submit(
+                    process_epoch, f, SEC_DIR_J0613, j0613_min_snr,
+                    1, (2e-3, 0.5)
+                ): f
+                for f in j0613_files
+            }
+            for fut in as_completed(futures):
+                msg = fut.result()
+                print_status(msg, "INFO")
+                if msg.startswith("OK"):
+                    ok += 1
+                elif msg.startswith("SKIP"):
+                    skip += 1
+                else:
+                    fail += 1
+
+        print_status(f"\nJ0613 Processing Summary:", "INFO")
+        print_status(f"  OK: {ok}, Failed: {fail}, Skipped: {skip}", "INFO")
+
+        n_rep = repair_corrupt_secondary_files(SEC_DIR_J0613, PROC_DIR_J0613, min_snr)
+        if n_rep:
+            print_status(f"Repaired {n_rep} corrupt J0613 secondary file(s)", "WARNING")
+
+        sec_epochs = []
+        for sp in sorted(SEC_DIR_J0613.glob("*_secondary.npz")):
+            try:
+                arr = np.load(sp, allow_pickle=False)
+                arclets = arr["arclets"] if "arclets" in arr else np.empty((0, 3))
+                sec_epochs.append(
+                    {
+                        "file": sp.name,
+                        "mjd_start": float(arr["mjd_start"]),
+                        "eta_screen1": float(arr["eta_screen1"])
+                        if "eta_screen1" in arr
+                        else 0.0,
+                        "eta_screen2": float(arr["eta_screen2"])
+                        if "eta_screen2" in arr
+                        else 0.0,
+                        "n_arclets": int(arr["n_arclets"])
+                        if "n_arclets" in arr
+                        else len(arclets),
+                    }
+                )
+            except Exception as e:
+                print_status(f"SKIP {sp.name}: {e}", "WARNING")
+        sec_epochs.sort(key=lambda x: x["mjd_start"])
+
+        cat_path = PROJECT_ROOT / "data" / "secondary" / "j0613_secondary_catalog.json"
+        with open(cat_path, "w") as cf:
+            json.dump({"n_epochs": len(sec_epochs), "epochs": sec_epochs}, cf, indent=2, cls=NpEncoder)
+
+        print_status(f"J0613: {ok} processed, {skip} skipped, {fail} failed", "SUCCESS")
 
     # Process Jiamusi pulsars
     jiamusi_files = (

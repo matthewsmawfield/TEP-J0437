@@ -170,11 +170,30 @@ class HTMLToPDFConverter:
                 logger.warning(f"Request failed: {request.url} - {request.failure}")
             )
             
+            # Serve render-critical CDN scripts from vendored offline copies and
+            # prevent analytics/polyfill requests from blocking local rendering.
+            repo_root = Path(__file__).resolve().parents[2]
+            mathjax_local = repo_root / 'site' / 'assets' / 'mathjax' / 'tex-mml-chtml.js'
+            boldsymbol_local = repo_root / 'site' / 'assets' / 'mathjax' / 'boldsymbol.js'
+
+            async def offline_render_route(route):
+                url = route.request.url
+                if 'googletagmanager.com' in url or 'google-analytics.com' in url or 'core-js-bundle' in url:
+                    await route.fulfill(status=200, content_type='application/javascript', body='')
+                elif 'cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js' in url and mathjax_local.exists():
+                    await route.fulfill(status=200, content_type='application/javascript', body=mathjax_local.read_bytes())
+                elif 'cdn.jsdelivr.net/npm/mathjax@3/es5/input/tex/extensions/boldsymbol.js' in url and boldsymbol_local.exists():
+                    await route.fulfill(status=200, content_type='application/javascript', body=boldsymbol_local.read_bytes())
+                else:
+                    await route.continue_()
+
+            await page.route('**/*', offline_render_route)
+
             # Navigate to the HTML file
             file_url = input_path.resolve().as_uri()
             logger.info(f"Loading HTML file: {file_url}")
             
-            await page.goto(file_url, wait_until='networkidle', timeout=60000)
+            await page.goto(file_url, wait_until='domcontentloaded', timeout=60000)
             
             # Inject CSS for better PDF rendering
             css_content = self._get_css_for_pdf(options)

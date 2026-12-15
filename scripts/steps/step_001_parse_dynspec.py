@@ -54,12 +54,38 @@ RAW_DIR_MPTA = (
 )
 RAW_DIR_PPTA_DR2 = PROJECT_ROOT / "data" / "raw" / "j0437"
 RAW_DIR_J1603 = PROJECT_ROOT / "data" / "raw" / "j1603"
+RAW_DIR_J0613 = PROJECT_ROOT / "data" / "raw" / "j0613"
 RAW_DIR_MEERKAT = PROJECT_ROOT / "data" / "raw" / "meerkat" / "data" / "pdfb4"
 RAW_DIR_JIAMUSI = PROJECT_ROOT / "data" / "raw" / "jiamusi"
 PROC_DIR = PROJECT_ROOT / "data" / "processed" / "j0437"
 PROC_DIR_J1603 = PROJECT_ROOT / "data" / "processed" / "j1603"
+PROC_DIR_J0613 = PROJECT_ROOT / "data" / "processed" / "j0613"
 PROC_DIR_MEERKAT = PROJECT_ROOT / "data" / "processed" / "meerkat"
 PROC_DIR_JIAMUSI = PROJECT_ROOT / "data" / "processed" / "jiamusi"
+
+# Maximum plausible sub-integration length (seconds). Scintillation dynamic
+# spectra use ~30-60 s rows; anything longer than 10 minutes indicates a
+# corrupt time axis. (issues.md #39 resolution backlog, 2026-12-06: cached
+# .npz products with non-positive or oversized dt_s were identified as a
+# future-rerun input-validation hazard.)
+DT_S_MAX_S = 600.0
+
+
+def validate_dt_s(dt_s, context=""):
+    """Sanity gate for the dynamic-spectrum time step.
+
+    Returns True when dt_s is finite, positive, and physically plausible;
+    otherwise prints a warning and returns False.
+    """
+    ok = np.isfinite(dt_s) and 0.0 < dt_s <= DT_S_MAX_S
+    if not ok:
+        print_status(
+            f"Invalid dt_s={dt_s!r} s {context}; expected 0 < dt_s <= "
+            f"{DT_S_MAX_S:.0f} s — excluding epoch",
+            "WARNING",
+        )
+    return ok
+
 
 # --- ASCII dynspec reader (Scintools format) ---------------------------------─
 
@@ -139,6 +165,9 @@ def parse_ascii_dynspec(
             dt_s = np.mean(np.diff(time_axis)) * 60.0
         else:
             log_exclusion("insufficient_time_samples_for_dt")
+            return None
+        if not validate_dt_s(dt_s, context=f"({path.name}, ascii)"):
+            log_exclusion("invalid_dt_s")
             return None
 
         # Clean data
@@ -260,9 +289,20 @@ def parse_psrfits_dynspec(
                 log_exclusion(f"insufficient_time_samples: nsub={nsub} < 10")
                 return None
 
-            # Get scaling and extract intensity
-            dat_scl = subint.data["DAT_SCL"]
-            dat_offs = subint.data["DAT_OFFS"]
+            # Get scaling and extract intensity. Older DFB fold files store
+            # DAT_SCL/DAT_OFFS as flat per-row vectors (nsub, npol*nchan) or,
+            # when the singleton axis is squeezed, (nsub, nchan); normalise
+            # to (nsub, npol, nchan) first.
+            dat_scl = np.asarray(subint.data["DAT_SCL"])
+            dat_offs = np.asarray(subint.data["DAT_OFFS"])
+            if dat_scl.ndim == 2 and dat_scl.shape[1] == npol * nchan:
+                dat_scl = dat_scl.reshape(nsub, npol, nchan)
+            if dat_offs.ndim == 2 and dat_offs.shape[1] == npol * nchan:
+                dat_offs = dat_offs.reshape(nsub, npol, nchan)
+            if dat_scl.ndim == 2 and dat_scl.shape[1] == nchan:
+                dat_scl = dat_scl[:, np.newaxis, :]
+            if dat_offs.ndim == 2 and dat_offs.shape[1] == nchan:
+                dat_offs = dat_offs[:, np.newaxis, :]
 
             scl_expanded = dat_scl[:, :, :, np.newaxis]
             offs_expanded = dat_offs[:, :, :, np.newaxis]
@@ -273,18 +313,85 @@ def parse_psrfits_dynspec(
             else:
                 intensity = scaled_data[:, 0, :, :]
 
-            dynspec = np.mean(intensity, axis=-1).astype(np.float32)
-
             dat_freq = subint.data["DAT_FREQ"][0]
             freq_MHz = dat_freq.astype(np.float64)
 
-            tsubint = (
-                subint.data["TSUBINT"][0] if "TSUBINT" in subint.columns.names else None
-            )
-            if tsubint is None or nsub == 0:
-                log_exclusion("missing_tsubint_or_nsub")
+            if path.name.endswith(".rf"):
+                # Raw DFB fold archives are NOT incoherently dedispersed: the
+                # pulse phase sweeps across the band by the full DM delay, so
+                # averaging channels smears it away (fatal for high-DM sources
+                # like J0613). The pipeline must (i) remove the coherent
+                # instrumental baseline wiggle, (ii) align channels at the
+                # source DM, (iii) excise RFI, and (iv) extract on-pulse minus
+                # off-pulse flux — the full-profile mean is not the pulsar.
+                dm = f0 = None
+                if "PSRPARAM" in hdul:
+                    for row in hdul["PSRPARAM"].data:
+                        txt = str(row[0])
+                        if txt.startswith("DM "):
+                            dm = float(txt.split()[1])
+                        if txt.startswith("F0 "):
+                            f0 = float(txt.split()[1])
+                if dm is None or f0 is None:
+                    log_exclusion("missing_dm_or_f0_for_dedispersion")
+                    return None
+                period_s = 1.0 / f0
+                # (i) coherent instrumental baseline wiggle per subint
+                resid = intensity - intensity.mean(axis=1, keepdims=True)
+                # (ii) dedisperse: lower-frequency pulses arrive later, so
+                # roll those channels back by the DM delay in phase bins
+                fg = freq_MHz / 1000.0
+                fref = fg.max()
+                dt_dm = 4.148e-3 * dm * (fg**-2 - fref**-2)
+                shift = np.round(-dt_dm / period_s * nbin).astype(int)
+                for ch in range(nchan):
+                    resid[:, ch, :] = np.roll(resid[:, ch, :], shift[ch], axis=-1)
+                # on/off windows from the dedispersed mean profile
+                prof = resid.mean(axis=(0, 1))
+                peak = int(prof.argmax())
+                onw = ((np.arange(nbin) - peak) % nbin) < max(8, nbin // 16)
+                offw = ~onw
+                # (iii) MAD-based RFI excision on off-pulse statistics
+                off_vals = resid[:, :, offw]
+                mad = np.median(np.abs(off_vals - np.median(off_vals))) * 1.4826
+                if mad > 0:
+                    resid[np.abs(resid) > 8.0 * mad] = np.nan
+                # (iv) on-pulse minus off-pulse flux per subint/channel
+                on = np.nanmean(resid[:, :, onw], axis=-1)
+                off = np.nanmean(resid[:, :, offw], axis=-1)
+                dynspec = (on - off).astype(np.float32)
+                # Neutral-fill zapped cells so downstream finite checks and
+                # the FFT are well-defined
+                med = np.nanmedian(dynspec, axis=0, keepdims=True)
+                dynspec = np.where(np.isfinite(dynspec), dynspec, med).astype(np.float32)
+                dynspec = np.nan_to_num(dynspec, nan=0.0).astype(np.float32)
+            else:
+                # Calibrated .rf.pcm products are already dedispersed; the
+                # profile-mean collapse is valid there.
+                dynspec = np.mean(intensity, axis=-1).astype(np.float32)
+
+            # dt is the time separation between sub-integrations. OFFS_SUB
+            # differences are the ground truth under both archive conventions
+            # (raw DFB .rf stores TSUBINT as per-subint seconds; some calibrated
+            # archives store the full integration instead). TSUBINT alone is
+            # the fallback — it must NOT be divided by nsub.
+            if "OFFS_SUB" in subint.columns.names and nsub > 1:
+                offs = np.sort(np.asarray(subint.data["OFFS_SUB"], dtype=np.float64))
+                # OFFS_SUB is in days when small, seconds when large
+                scale = 86400.0 if np.median(np.diff(offs)) < 1.0 else 1.0
+                dt_s = float(np.median(np.diff(offs)) * scale)
+            else:
+                tsubint = (
+                    subint.data["TSUBINT"][0] if "TSUBINT" in subint.columns.names else None
+                )
+                if tsubint is None or nsub == 0:
+                    log_exclusion("missing_tsubint_or_nsub")
+                    return None
+                dt_s = float(tsubint)
+
+            if not validate_dt_s(dt_s, context=f"({path.name}, psrfits)"):
+                log_exclusion("invalid_dt_s")
                 return None
-            dt_s = float(tsubint / nsub)
 
             # Check for valid data (reject overflow/corrupted values)
             if not np.all(np.isfinite(dynspec)):
@@ -303,6 +410,26 @@ def parse_psrfits_dynspec(
                 return None
 
             dynspec = np.nan_to_num(dynspec, nan=0.0, posinf=0.0, neginf=0.0)
+
+            if path.name.endswith(".rf"):
+                # Signed pulsed flux, left in native units: the positive-
+                # intensity median/clip chain below is invalid for signed
+                # on-off data (it discards negative pixels and divides by a
+                # near-zero median), and per-channel standardisation would
+                # up-weight noisy channels and dilute the scintles. The
+                # secondary-spectrum step performs its own detrending.
+                print_status(f"Parsed PSRFITS dynspec: {nsub}x{nchan}, dt={dt_s:.2f}s, mjd={mjd:.5f}", "DATA")
+                print_status(f"  Intensity stats: mean={np.mean(dynspec):.3f}, std={np.std(dynspec):.3f}, max={np.max(dynspec):.3f}", "CALC")
+                print_status(f"  RFI Masking: {np.sum(np.isnan(dynspec)) / dynspec.size * 100:.1f}% pixels masked", "CALC")
+                return {
+                    "dynspec": dynspec.astype(np.float32),
+                    "freq_MHz": freq_MHz.astype(np.float64),
+                    "dt_s": float(dt_s),
+                    "mjd_start": float(mjd),
+                    "n_time": int(nsub),
+                    "n_freq": int(nchan),
+                    "filename": fname,
+                }
 
             col_med = np.median(dynspec, axis=0)
             col_med[col_med == 0] = 1
@@ -402,6 +529,9 @@ def parse_jiamusi_dynspec(
             dt_s = (unique_mjds[1] - unique_mjds[0]) * 86400.0
         else:
             dt_s = 30.0
+        if not validate_dt_s(dt_s, context=f"({path.name}, jiamusi)"):
+            log_exclusion("invalid_dt_s")
+            return None
 
         # Clean data
         dynspec = np.nan_to_num(dynspec, nan=0.0, posinf=0.0, neginf=0.0)
@@ -484,6 +614,9 @@ def parse_dynspec_file(
         return parse_ascii_dynspec(path, exclusion_log=exclusion_log)
     elif path.suffix == ".dly" or path.name.endswith(".dly"):
         # PSRFITS format
+        return parse_psrfits_dynspec(path, exclusion_log=exclusion_log)
+    elif path.suffix in (".rf", ".cf") or path.name.endswith((".rf", ".cf")):
+        # Raw PSRFITS fold-mode archives (e.g. P456 semester collections)
         return parse_psrfits_dynspec(path, exclusion_log=exclusion_log)
     elif path.suffix == ".dat" and "jiamusi" in str(path).lower():
         # Jiamusi 66m telescope format
@@ -639,13 +772,16 @@ def main(workers: int = None, force: bool = False):
         epochs = []
         for npz_path in sorted(PROC_DIR.glob("*.npz")):
             arr = np.load(npz_path, allow_pickle=False)
+            dt_val = float(arr["dt_s"])
+            if not validate_dt_s(dt_val, context=f"({npz_path.name}, cached)"):
+                continue
             epochs.append(
                 {
                     "file": npz_path.name,
                     "mjd_start": float(arr["mjd_start"]),
                     "n_time": int(arr["n_time"]),
                     "n_freq": int(arr["n_freq"]),
-                    "dt_s": float(arr["dt_s"]),
+                    "dt_s": dt_val,
                     "freq_min": float(arr["freq_MHz"].min()),
                     "freq_max": float(arr["freq_MHz"].max()),
                 }
@@ -704,13 +840,16 @@ def main(workers: int = None, force: bool = False):
         epochs = []
         for npz_path in sorted(PROC_DIR_J1603.glob("*.npz")):
             arr = np.load(npz_path, allow_pickle=False)
+            dt_val = float(arr["dt_s"])
+            if not validate_dt_s(dt_val, context=f"({npz_path.name}, cached)"):
+                continue
             epochs.append(
                 {
                     "file": npz_path.name,
                     "mjd_start": float(arr["mjd_start"]),
                     "n_time": int(arr["n_time"]),
                     "n_freq": int(arr["n_freq"]),
-                    "dt_s": float(arr["dt_s"]),
+                    "dt_s": dt_val,
                     "freq_min": float(arr["freq_MHz"].min()),
                     "freq_max": float(arr["freq_MHz"].max()),
                 }
@@ -732,6 +871,86 @@ def main(workers: int = None, force: bool = False):
 
         print_status(
             f"J1603: {ok_count} new, {skip_count} cached, {fail_count} failed.\n"
+            f"  Epoch catalogue -> {catalog_path}\n"
+            f"  Parse exclusion audit -> {excl_path}",
+            "SUCCESS",
+        )
+
+    # J0613-0200 raw PSRFITS .rf archives (control pulsar, P456 DFB 20cm)
+    # Note: step_000b acquisition writes npz straight to PROC_DIR_J0613 and
+    # deletes the large .rf; any retained .rf files are (re)parsed here.
+    j0613_files = []
+    if RAW_DIR_J0613.exists():
+        j0613_files = list(RAW_DIR_J0613.rglob("*.rf")) + list(
+            RAW_DIR_J0613.rglob("*.dynspec")
+        )
+        if j0613_files:
+            print_status(
+                f"Found {len(j0613_files)} .rf/.dynspec files in j0613/ (control pulsar)",
+                "INFO",
+            )
+    if j0613_files or PROC_DIR_J0613.exists():
+        PROC_DIR_J0613.mkdir(parents=True, exist_ok=True)
+        print_status(
+            f"Processing {len(j0613_files)} J0613 files (control pulsar)...", "INFO"
+        )
+        ok_count = fail_count = skip_count = 0
+        exclusions: list = []
+
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            futures = {
+                pool.submit(process_one, f, PROC_DIR_J0613, force): f for f in j0613_files
+            }
+            for fut in as_completed(futures):
+                msg = fut.result()
+                if msg.startswith("OK"):
+                    ok_count += 1
+                elif msg.startswith("SKIP"):
+                    skip_count += 1
+                else:
+                    fail_count += 1
+                    _record_parse_failure(exclusions, msg)
+                print_status(msg, "INFO")
+
+        print_status(f"\nJ0613 Processing Summary:", "INFO")
+        print_status(
+            f"  OK: {ok_count}, Failed: {fail_count}, Skipped: {skip_count}", "INFO"
+        )
+
+        epochs = []
+        for npz_path in sorted(PROC_DIR_J0613.glob("*.npz")):
+            arr = np.load(npz_path, allow_pickle=False)
+            dt_val = float(arr["dt_s"])
+            if not validate_dt_s(dt_val, context=f"({npz_path.name}, cached)"):
+                continue
+            epochs.append(
+                {
+                    "file": npz_path.name,
+                    "mjd_start": float(arr["mjd_start"]),
+                    "n_time": int(arr["n_time"]),
+                    "n_freq": int(arr["n_freq"]),
+                    "dt_s": dt_val,
+                    "freq_min": float(arr["freq_MHz"].min()),
+                    "freq_max": float(arr["freq_MHz"].max()),
+                }
+            )
+        epochs.sort(key=lambda x: x["mjd_start"])
+
+        catalog_path = PROJECT_ROOT / "data" / "processed" / "j0613_epoch_catalog.json"
+        with open(catalog_path, "w") as cf:
+            json.dump({"n_epochs": len(epochs), "epochs": epochs}, cf, indent=2, cls=NpEncoder)
+
+        excl_path = PROJECT_ROOT / "data" / "processed" / "j0613_parse_exclusions.json"
+        with open(excl_path, "w", encoding="utf-8") as xf:
+            json.dump(
+                {"n_excluded": len(exclusions), "exclusions": exclusions},
+                xf,
+                indent=2,
+                cls=NpEncoder,
+            )
+
+        print_status(
+            f"J0613: {ok_count} new, {skip_count} cached, {fail_count} failed.\n"
             f"  Epoch catalogue -> {catalog_path}\n"
             f"  Parse exclusion audit -> {excl_path}",
             "SUCCESS",
@@ -771,13 +990,16 @@ def main(workers: int = None, force: bool = False):
         epochs = []
         for npz_path in sorted(PROC_DIR_MEERKAT.glob("*.npz")):
             arr = np.load(npz_path, allow_pickle=False)
+            dt_val = float(arr["dt_s"])
+            if not validate_dt_s(dt_val, context=f"({npz_path.name}, cached)"):
+                continue
             epochs.append(
                 {
                     "file": npz_path.name,
                     "mjd_start": float(arr["mjd_start"]),
                     "n_time": int(arr["n_time"]),
                     "n_freq": int(arr["n_freq"]),
-                    "dt_s": float(arr["dt_s"]),
+                    "dt_s": dt_val,
                     "freq_min": float(arr["freq_MHz"].min()),
                     "freq_max": float(arr["freq_MHz"].max()),
                 }
@@ -836,13 +1058,16 @@ def main(workers: int = None, force: bool = False):
         epochs = []
         for npz_path in sorted(PROC_DIR_JIAMUSI.glob("*.npz")):
             arr = np.load(npz_path, allow_pickle=False)
+            dt_val = float(arr["dt_s"])
+            if not validate_dt_s(dt_val, context=f"({npz_path.name}, cached)"):
+                continue
             epochs.append(
                 {
                     "file": npz_path.name,
                     "mjd_start": float(arr["mjd_start"]),
                     "n_time": int(arr["n_time"]),
                     "n_freq": int(arr["n_freq"]),
-                    "dt_s": float(arr["dt_s"]),
+                    "dt_s": dt_val,
                     "freq_min": float(arr["freq_MHz"].min()),
                     "freq_max": float(arr["freq_MHz"].max()),
                 }

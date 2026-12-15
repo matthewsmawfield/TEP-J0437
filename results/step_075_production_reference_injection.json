@@ -1,0 +1,100 @@
+{
+  "step": 75,
+  "title": "Production-chain reference-geometry injection validation",
+  "rng_seed": 750437,
+  "snr_target": 50.0,
+  "n_epochs_loaded": 120,
+  "n_catalog_tau_triplets_seen": 69,
+  "n_paired_geometry_trials": 69,
+  "geometry_design": {
+    "offaxis_control": "support-constrained randomized Doppler geometry with all legs away from fD=0",
+    "reference_fD0": "matched catalogue tau geometry with exactly one exact-zero Doppler cross-term; zero leg cycles fD01/fD12/fD02",
+    "pairing": "both classes use the same epoch and catalogue tau geometry within a trial"
+  },
+  "aggregates": {
+    "delay_distributed_minus5ns_offaxis_control": {
+      "n": 64,
+      "mean_error_ns": -3.0381495620693846,
+      "median_error_ns": 0.09984371786754798,
+      "std_error_ns": 24.92075546718499,
+      "frac_abs_err_lt_1ns": 0.40625,
+      "frac_abs_err_lt_2ns": 0.421875,
+      "mean_recovered_ns": -8.038149562069385,
+      "attempted": 69,
+      "valid_measurements": 64,
+      "acceptance_rate": 0.927536231884058,
+      "leg_failure_counts": {
+        "leg01": 3,
+        "leg12": 3,
+        "leg02": 1
+      },
+      "measured_global_snr_median": 50.87732770110172
+    },
+    "delay_distributed_minus5ns_reference_fD0": {
+      "n": 63,
+      "mean_error_ns": 2.067425119120444,
+      "median_error_ns": 1.069653185686521,
+      "std_error_ns": 41.62379539719105,
+      "frac_abs_err_lt_1ns": 0.047619047619047616,
+      "frac_abs_err_lt_2ns": 0.07936507936507936,
+      "mean_recovered_ns": -2.9325748808795575,
+      "attempted": 69,
+      "valid_measurements": 63,
+      "acceptance_rate": 0.9130434782608695,
+      "leg_failure_counts": {
+        "leg01": 2,
+        "leg12": 2,
+        "leg02": 4
+      },
+      "measured_global_snr_median": 51.421774608441766
+    },
+    "phase_psi_2p094_offaxis_control": {
+      "n": 63,
+      "mean_error_rad": 0.13354158184873077,
+      "Rbar_error": 0.45350870834981116,
+      "rms_error_rad": 1.324648944414099,
+      "frac_abs_err_lt_0p2": 0.4603174603174603,
+      "frac_abs_err_lt_0p5": 0.5555555555555556,
+      "attempted": 69,
+      "valid_measurements": 63,
+      "acceptance_rate": 0.9130434782608695,
+      "leg_failure_counts": {
+        "leg01": 3,
+        "leg12": 4,
+        "leg02": 1
+      },
+      "measured_global_snr_median": 51.52083483012121
+    },
+    "phase_psi_2p094_reference_fD0": {
+      "n": 62,
+      "mean_error_rad": 0.32193530822194844,
+      "Rbar_error": 0.26879418435086394,
+      "rms_error_rad": 1.5446444049382169,
+      "frac_abs_err_lt_0p2": 0.1774193548387097,
+      "frac_abs_err_lt_0p5": 0.3225806451612903,
+      "attempted": 69,
+      "valid_measurements": 62,
+      "acceptance_rate": 0.8985507246376812,
+      "leg_failure_counts": {
+        "leg01": 3,
+        "leg12": 2,
+        "leg02": 4
+      },
+      "measured_global_snr_median": 51.96811485193939
+    }
+  },
+  "validation_gates": {
+    "paired_injection_sample_completed": true,
+    "offaxis_control_delay_usable": false,
+    "offaxis_control_phase_usable": false,
+    "reference_delay_transfer_calibrated": true,
+    "reference_phase_transfer_calibrated": true,
+    "reference_delay_high_snr_usable": false,
+    "reference_phase_high_snr_usable": false
+  },
+  "n_validation_gates_passed": 3,
+  "n_validation_gates_total": 7,
+  "production_reference_transfer_supported": false,
+  "runtime_seconds": 12.13667275,
+  "scientific_interpretation": "This is the first direct high-SNR injection calibration of the production raw-spectrum measurement chain on reference-leg geometries. Passing reference gates mean the geometry that carries the real association can transmit nonzero closure through the production extractor. Failure does not prove the real association is artificial, but leaves its geometry transfer uncalibrated; success does not prove physical origin or independent replication."
+}

@@ -3,76 +3,82 @@
     "description": "Per-triplet leg phases (phi_01, phi_12, phi_02) recomputed through the unchanged step_002->step_003 chain on every stored viable epoch; psi = phi_01 + phi_12 - phi_02 reconstructed after permuting one leg across triplets within each epoch ('xepoch': leg drawn from a different epoch). Destroys loop-level association while preserving every leg marginal, the estimator chain, and epoch weights.",
     "n_perm_replicates": 400,
     "real": {
-      "psi_mean": 0.9840494974502261,
-      "rbar": 0.30759394013167146,
-      "n_epochs": 1093
+      "psi_mean": 3.0745127928045273,
+      "rbar": 0.32672910261905447,
+      "n_epochs": 1094
     },
     "permuted": {
       "01": {
-        "rbar_mean": 0.128909539161789,
-        "rbar_std": 0.03246859314058036,
-        "psi_mean_of_means": 0.6821220379095904,
+        "rbar_mean": 0.12528511317081095,
+        "rbar_std": 0.018576968207611955,
+        "psi_mean_of_means": 2.9564181890243635,
         "p_ge_real": 0.0024937655860349127
       },
       "12": {
-        "rbar_mean": 0.10947738483946115,
-        "rbar_std": 0.03408616092934104,
-        "psi_mean_of_means": 1.0558035698494261,
+        "rbar_mean": 0.12354218446862278,
+        "rbar_std": 0.018980914255609396,
+        "psi_mean_of_means": 2.9600681704059797,
         "p_ge_real": 0.0024937655860349127
       },
       "02": {
-        "rbar_mean": 0.09704969401499838,
-        "rbar_std": 0.03693931871212611,
-        "psi_mean_of_means": 0.8858039103815989,
+        "rbar_mean": 0.10758148593508965,
+        "rbar_std": 0.01902014170627036,
+        "psi_mean_of_means": 2.8371802134895794,
         "p_ge_real": 0.0024937655860349127
       },
       "any": {
-        "rbar_mean": 0.11350588578449144,
-        "rbar_std": 0.03460268237857368,
-        "psi_mean_of_means": 0.8669386569912364,
+        "rbar_mean": 0.11934833363005644,
+        "rbar_std": 0.019527570458745758,
+        "psi_mean_of_means": 2.912123389380914,
         "p_ge_real": 0.0024937655860349127
       },
       "xepoch": {
-        "rbar_mean": 0.06604830896131571,
-        "rbar_std": 0.03290047445300609,
-        "psi_mean_of_means": 1.1377189008551356,
+        "rbar_mean": 0.06668152775380656,
+        "rbar_std": 0.01989528705068801,
+        "psi_mean_of_means": 2.97260251560699,
+        "p_ge_real": 0.0024937655860349127
+      },
+      "marginal_preserving": {
+        "rbar_mean": 0.027176663427307988,
+        "rbar_std": 0.013754775652904935,
+        "psi_mean_of_means": 1.07039431357199,
         "p_ge_real": 0.0024937655860349127
       }
     }
   },
   "control_B_nonfactorizable_screen": {
-    "description": "I(nu,t)=|E|^2 with E a complex Gaussian field whose conjugate spectrum concentrates on the measured J0437 arc curvatures (eta1=0.0072, eta2=0.0076 us/mHz^2, arclet |fD|max 6.50 mHz modelled as a Gaussian of sigma=3.25 mHz, arc thickness 0.0030 us) plus white noise matched to the observed flux statistics. Pushed through step_002/step_003 unchanged. Intensity cross-terms of a chi^2 field are non-factorizable by construction -- the standard-physics channel the factorizable step_008 suite cannot reach.",
+    "description": "I(nu,t)=|E|^2 with E a complex Gaussian field whose conjugate spectrum concentrates on the measured J0437 arc curvatures (eta1=0.0076, eta2=0.0076 us/mHz^2, arclet |fD|max 6.95 mHz modelled as a Gaussian of sigma=3.48 mHz, arc thickness 0.0030 us) plus white noise matched to the observed flux statistics. Pushed through step_002/step_003 unchanged. Intensity cross-terms of a chi^2 field are non-factorizable by construction -- the standard-physics channel the factorizable step_008 suite cannot reach.",
     "n_synth_tasks": 3000,
-    "n_viable": 71,
-    "psi_mean": 0.20303406095123247,
-    "rbar": 0.2602517014288338,
-    "epoch_psi_std": 1.7828172891093101,
-    "epoch_dir_rbar_unweighted": 0.09232757925721259,
+    "n_viable": 66,
+    "psi_mean": 0.5117232519021044,
+    "rbar": 0.21831348839269107,
+    "epoch_psi_std": 1.6028343236674938,
+    "epoch_dir_rbar_unweighted": 0.21831348839269107,
     "matched_n_comparison": {
-      "n_synth_viable": 71,
-      "rbar_real_subsample_mean": 0.3521476003372071,
-      "rbar_real_subsample_std": 0.12754609934050493,
-      "p_synth_ge_real": 0.24438902743142144,
-      "frac_synth_epoch_within_0p5rad_of_real": 0.19718309859154928,
-      "synth_epoch_mean_rayleigh_z": 0.605231114296278,
-      "synth_epoch_mean_rayleigh_p": 0.5475710043212881
+      "n_synth_viable": 66,
+      "rbar_real_subsample_mean": 0.33859095179084014,
+      "rbar_real_subsample_std": 0.0828963376972057,
+      "p_synth_ge_real": 0.08229426433915212,
+      "frac_synth_epoch_within_0p5rad_of_real": 0.12121212121212122,
+      "synth_epoch_mean_rayleigh_z": 3.1456114281362537,
+      "synth_epoch_mean_rayleigh_p": 0.04245308768857437
     },
     "variant_split": {
       "symmetric": {
-        "n_viable": 41,
-        "psi_mean": -2.2974991130895788,
-        "rbar": 0.2768781229299345,
-        "epoch_dir_rbar_unweighted": 0.13619192789541146
+        "n_viable": 30,
+        "psi_mean": -0.0010452791469968536,
+        "rbar": 0.4346283262623164,
+        "epoch_dir_rbar_unweighted": 0.43462832626231634
       },
       "asymmetric": {
-        "n_viable": 30,
-        "psi_mean": 0.3336487831525581,
-        "rbar": 0.4250860918257938,
-        "epoch_dir_rbar_unweighted": 0.03612590830667265
+        "n_viable": 36,
+        "psi_mean": 1.638011136450123,
+        "rbar": 0.19681340591174487,
+        "epoch_dir_rbar_unweighted": 0.19681340591174487
       }
     },
-    "permuted_rbar_mean": 0.3853444913338753,
-    "permuted_rbar_std": 0.08139047256784798
+    "permuted_rbar_mean": 0.12147431640008303,
+    "permuted_rbar_std": 0.05854707044208836
   },
-  "interpretation": "If the permuted Rbar collapses well below the real value, the concentration is a loop-level association, not a leg-marginal artifact. If the realistic screen null's Rbar/mean is far below the observed psi=0.984 rad, Rbar=0.308 concentration, standard non-factorizable screen structure does not reproduce it."
+  "interpretation": "If the permuted Rbar collapses well below the real value, the concentration is a loop-level association, not a leg-marginal artifact. If the realistic screen null's Rbar/mean is far below the observed psi=3.075 rad, Rbar=0.327 concentration, standard non-factorizable screen structure does not reproduce it."
 }

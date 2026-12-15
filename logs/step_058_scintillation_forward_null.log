@@ -1,0 +1,46 @@
+[2026-12-05 18:32:48] [INFO] ================================================================================
+[2026-12-05 18:32:48] [INFO] STEP step_058_scintillation_forward_null STARTED
+[2026-12-05 18:32:48] [INFO] Description: Standard-scintillation forward null for the phase-closure statistic
+[2026-12-05 18:32:48] [INFO] Physics: Test whether thin-screen scintillation physics (multi-screen propagation, non-quadratic arc curvature, discrete arclet families, interior fill, persistent arclet structure) can concentrate closure phases mundanely
+[2026-12-05 18:32:48] [INFO] Method: Simulate additive-image thin-screen dynamic spectra on empirical epoch grids and push through the unchanged step_002->step_003 chain (Hough arcs, arclet detection, cross-screen triplet requirement, sub-pixel cross-term measurement, complex-patch phase extraction); report pooled and epoch-direction circular statistics per model
+[2026-12-05 18:32:48] [INFO] ================================================================================
+[2026-12-05 18:32:48] [INFO] ═══ ======================================================================
+[2026-12-05 18:32:48] [INFO] ═══ STEP 058: STANDARD-SCINTILLATION FORWARD NULL
+[2026-12-05 18:32:48] [INFO] ═══ ======================================================================
+[2026-12-05 18:32:48] [INFO]       Models: ['noise_only', 'single_screen', 'two_screens', 'curved_arc', 'arclet_families', 'interior_fill', 'three_screens', 'persistent_arclets', 'fully_persistent', 'two_screens_scrambled']
+[2026-12-05 18:32:48] [INFO]       Epochs/model: 1500 (fully_persistent: 8 geometries x 60)
+[2026-12-05 18:32:48] [INFO]       Workers: 13
+[2026-12-05 18:32:48] [INFO] ═══ --- model 1/10: noise_only ---
+[2026-12-05 18:32:48] [INFO]         noise_only: submitting 1500 simulated epochs
+[2026-12-05 18:33:53] [INFO]         viable 298/1500, triplets 4003, psi_uw=-3.118, Rbar=0.009, Z=0.7, dir_Rbar=0.023
+[2026-12-05 18:33:53] [INFO] ═══ --- model 2/10: single_screen ---
+[2026-12-05 18:33:53] [INFO]         single_screen: submitting 1500 simulated epochs
+[2026-12-05 18:35:13] [INFO]         viable 684/1500, triplets 12038, psi_uw=+2.058, Rbar=0.004, Z=0.5, dir_Rbar=0.027
+[2026-12-05 18:35:13] [INFO] ═══ --- model 3/10: two_screens ---
+[2026-12-05 18:35:13] [INFO]         two_screens: submitting 1500 simulated epochs
+[2026-12-05 18:36:57] [INFO]         viable 653/1500, triplets 11747, psi_uw=-2.480, Rbar=0.012, Z=3.4, dir_Rbar=0.031
+[2026-12-05 18:36:57] [INFO] ═══ --- model 4/10: curved_arc ---
+[2026-12-05 18:36:57] [INFO]         curved_arc: submitting 1500 simulated epochs
+[2026-12-05 18:38:46] [INFO]         viable 696/1500, triplets 12206, psi_uw=-1.762, Rbar=0.004, Z=0.4, dir_Rbar=0.039
+[2026-12-05 18:38:46] [INFO] ═══ --- model 5/10: arclet_families ---
+[2026-12-05 18:38:46] [INFO]         arclet_families: submitting 1500 simulated epochs
+[2026-12-05 18:41:03] [INFO]         viable 623/1500, triplets 10828, psi_uw=-0.202, Rbar=0.020, Z=8.4, dir_Rbar=0.061
+[2026-12-05 18:41:03] [INFO] ═══ --- model 6/10: interior_fill ---
+[2026-12-05 18:41:03] [INFO]         interior_fill: submitting 1500 simulated epochs
+[2026-12-05 18:42:15] [INFO]         viable 96/1500, triplets 1656, psi_uw=+1.861, Rbar=0.043, Z=6.2, dir_Rbar=0.153
+[2026-12-05 18:42:15] [INFO] ═══ --- model 7/10: three_screens ---
+[2026-12-05 18:42:15] [INFO]         three_screens: submitting 1500 simulated epochs
+[2026-12-05 18:44:01] [INFO]         viable 698/1500, triplets 12555, psi_uw=-0.262, Rbar=0.005, Z=0.7, dir_Rbar=0.011
+[2026-12-05 18:44:01] [INFO] ═══ --- model 8/10: persistent_arclets ---
+[2026-12-05 18:44:01] [INFO]         persistent_arclets: submitting 1500 simulated epochs
+[2026-12-05 18:45:45] [INFO]         viable 679/1500, triplets 12915, psi_uw=-0.416, Rbar=0.019, Z=9.6, dir_Rbar=0.052
+[2026-12-05 18:45:45] [INFO] ═══ --- model 9/10: fully_persistent ---
+[2026-12-05 18:45:45] [INFO]         fully_persistent: submitting 480 simulated epochs
+[2026-12-05 18:46:24] [INFO]         viable 224/480, triplets 4170, psi_uw=-2.308, Rbar=0.026, Z=5.6, dir_Rbar=0.146
+[2026-12-05 18:46:24] [INFO] ═══ --- model 10/10: two_screens_scrambled ---
+[2026-12-05 18:46:24] [INFO]         two_screens_scrambled: submitting 1500 simulated epochs
+[2026-12-05 18:48:01] [INFO]         viable 671/1500, triplets 11683, psi_uw=-2.621, Rbar=0.002, Z=0.1, dir_Rbar=0.031
+[2026-12-05 18:48:01] [INFO] [PASS] Wrote /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-J0437/results/step_058_scintillation_forward_null.json
+[2026-12-05 18:48:01] [INFO] ================================================================================
+[2026-12-05 18:48:01] [INFO] STEP COMPLETED SUCCESSFULLY (912.6 seconds)
+[2026-12-05 18:48:01] [INFO] ================================================================================

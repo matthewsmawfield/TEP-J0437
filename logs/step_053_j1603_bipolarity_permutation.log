@@ -1,0 +1,9 @@
+[2026-12-02 15:56:03] [INFO] ================================================================================
+[2026-12-02 15:56:03] [INFO] STEP step_053_j1603_bipolarity_permutation STARTED
+[2026-12-02 15:56:03] [INFO] Description: Permutation null for the J1603 bipolar decomposition
+[2026-12-02 15:56:03] [INFO] Physics: Test whether the observed monopole/bipole separation and ratio exceed angle-shuffled baselines
+[2026-12-02 15:56:03] [INFO] Method: Circular permutation of epoch phases; recompute bipolar decomposition and compare observed statistics to the null distribution
+[2026-12-02 15:56:03] [INFO] ================================================================================
+[2026-12-02 15:56:22] [INFO] ================================================================================
+[2026-12-02 15:56:22] [INFO] STEP COMPLETED SUCCESSFULLY (18.9 seconds)
+[2026-12-02 15:56:22] [INFO] ================================================================================

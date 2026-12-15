@@ -1,15 +1,39 @@
 {
   "status": "insufficient_data",
-  "n_pulsars_with_data": 0,
-  "pulsars": [],
+  "n_pulsars_with_data": 2,
+  "pulsars": [
+    "J0437-4715",
+    "J1603-7202"
+  ],
   "message": "Ensemble scaling analysis requires at least 3 pulsars with kinematics data. Current analysis limited to 2 pulsars (J0437-4715, J1603-7202). Full ensemble analysis pending additional pulsar data.",
   "observed_data": {
-    "pulsars": [],
-    "phase_z": [],
-    "h_raw": [],
-    "h_noise": [],
-    "h_excess": [],
-    "predictor": [],
-    "distances": []
+    "pulsars": [
+      "J0437-4715",
+      "J1603-7202"
+    ],
+    "phase_z": [
+      20.56055152010576,
+      18.340949581705964
+    ],
+    "h_raw": [
+      7.908267091546691,
+      2.5572479697173613
+    ],
+    "h_noise": [
+      6.657001941509371,
+      2.331948533396784
+    ],
+    "h_excess": [
+      1.2512651500373195,
+      0.22529943632057714
+    ],
+    "predictor": [
+      30.673475978333524,
+      15.836174029518274
+    ],
+    "distances": [
+      156.3,
+      250.0
+    ]
   }
 }

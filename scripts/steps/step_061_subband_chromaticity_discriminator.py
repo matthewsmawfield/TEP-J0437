@@ -73,7 +73,7 @@ def epoch_psi(epoch):
     """SNR^2-weighted circular mean of triplet psi within one epoch."""
     tr = epoch["triplets"]
     psi = np.array([t["phase_closure_rad"] for t in tr])
-    snr = np.array([max(t["closure_snr"], 1e-3) for t in tr])
+    snr = np.array([max(float(t.get("snr", 1.0)), 1e-3) for t in tr])
     m, rbar = circ_mean(psi, snr ** 2)
     return m, rbar, len(tr)
 
@@ -228,7 +228,7 @@ def main():
         for _, ep in items:
             tr = ep["triplets"]
             psis = np.array([float(t["phase_closure_rad"]) for t in tr], dtype=float)
-            snrs = np.array([max(float(t.get("closure_snr", 1.0)), 1e-3) for t in tr], dtype=float)
+            snrs = np.array([max(float(t.get("snr", 1.0)), 1e-3) for t in tr], dtype=float)
             all_psi.extend(psis.tolist())
             if len(tr) >= 5:
                 m_ep, _ = circ_mean(psis, snrs ** 2)
@@ -288,17 +288,23 @@ def main():
         "phase_delta_ns_ratio_20cm_over_10cm": {
             "observed": float(r_20_10_pd),
             "se": float(se_20_10_pd),
+            "pred_achromatic_delay_ratio_1": 1.0,
             "pred_phase_fixed_holonomy_nu^-1": float(nu_10 / nu_20),
             "pred_plasma_dispersive_nu^-2": float((nu_10 / nu_20) ** 2),
             "pred_refractive_wedge_nu^-4": float((nu_10 / nu_20) ** 4),
+            "z_vs_phase_fixed_nu^-1": float((r_20_10_pd - (nu_10 / nu_20)) / se_20_10_pd),
+            "z_vs_achromatic_delay_1": float((r_20_10_pd - 1.0) / se_20_10_pd),
             "z_vs_plasma_nu^-2": float((r_20_10_pd - (nu_10 / nu_20) ** 2) / se_20_10_pd),
         },
         "phase_delta_ns_ratio_50cm_over_10cm": {
             "observed": float(r_50_10_pd),
             "se": float(se_50_10_pd),
+            "pred_achromatic_delay_ratio_1": 1.0,
             "pred_phase_fixed_holonomy_nu^-1": float(nu_10 / nu_50),
             "pred_plasma_dispersive_nu^-2": float((nu_10 / nu_50) ** 2),
             "pred_refractive_wedge_nu^-4": float((nu_10 / nu_50) ** 4),
+            "z_vs_phase_fixed_nu^-1": float((r_50_10_pd - (nu_10 / nu_50)) / se_50_10_pd),
+            "z_vs_achromatic_delay_1": float((r_50_10_pd - 1.0) / se_50_10_pd),
             "z_vs_plasma_nu^-2": float((r_50_10_pd - (nu_10 / nu_50) ** 2) / se_50_10_pd),
         },
         "paired_excess_ratio_10cm_over_20cm": {
@@ -352,7 +358,7 @@ def main():
         "mean_sin_psi": float(np.mean(sin_nf)),
         "se_sin_psi": float(np.std(sin_nf, ddof=1) / np.sqrt(n_sim_triplets)),
         "z_sin_psi_from_zero": z_sin_nf,
-        "note": "Unlike spatial VLBI visibility closure (which samples the 2D Fourier transform of a single sky image at u12+u23+u31=0), secondary-spectrum cross-term closure isolates localized image pairs (tau_b-tau_a, fD_b-fD_a). Even when M_sub=5 asymmetric anisotropic sub-images blend non-factorizably inside the 3x3 pixel patch, the Hermitian overlap kernel W_mn is symmetric and centers the closure distribution at psi_mean ~ 0 rad (mean_sin_psi = {:.4f}, z = {:+.2f} sigma), unable to produce the observed psi_bar = +0.984 to +1.120 rad offset.".format(float(np.mean(sin_nf)), z_sin_nf),
+        "note": "Unlike spatial VLBI visibility closure (which samples the 2D Fourier transform of a single sky image at u12+u23+u31=0), secondary-spectrum cross-term closure isolates localized image pairs (tau_b-tau_a, fD_b-fD_a). Even when M_sub=5 asymmetric anisotropic sub-images blend non-factorizably inside the 3x3 pixel patch, the Hermitian overlap kernel W_mn is symmetric and centers the closure distribution at psi_mean ~ 0 rad (mean_sin_psi = {:.4f}, z = {:+.2f} sigma), unable to produce the observed psi_bar = +3.0752 rad (= pi) offset (uniform-epoch circular mean; delay-variance-weighted -3.133 rad = pi).".format(float(np.mean(sin_nf)), z_sin_nf),
     }
 
     out = {
@@ -405,7 +411,7 @@ def main():
     print_status(f"psi separation {np.degrees(sep_obs):.1f} deg, perm p={p_chrom:.4f}, WW p={p_ww:.3g}", "SUCCESS")
     print_status(f"delay ratio {ratio_obs:.3f} ± {ratio_se:.3f} CI {ratio_ci}", "SUCCESS")
     print_status(f"Results written to {OUTPUT_FILE.name}", "SUCCESS")
-    return 0
+    return True
 
 
 if __name__ == "__main__":

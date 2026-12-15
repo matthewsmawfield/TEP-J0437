@@ -39,22 +39,26 @@
 
 <p>
     This dynamical structure yields a specific, falsifiable prediction:
-    synchronization holonomy, a geometric phase effect where proper time
-    transport around closed loops fails to close by measurable amounts. A
-    robust non-zero closure signal rejects the tested scalar-factorizable
-    additive-delay null; if conventional multi-path propagation explanations are
-    excluded by independent replication and matched-screen controls, it
-    demonstrates non-integrable synchronization transport. This work presents
-    observational evidence consistent with this phenomenon, providing candidate
-    evidence for synchronization holonomy as a feature of macroscopic clock
-    transport in the interstellar medium.
+    synchronization holonomy, a geometric phase effect in which proper-time
+    transport around closed loops fails to close. The primary observable used
+    here is therefore the zero-centered circular phase closure \(\psi\), not
+    the artifact-prone signed delay amplitude. This work tests synchronization
+    transport across 15 pulsars, isolates central-ridge slope-pulling and
+    duplicate-leg snapping systematics in the unflattened delay channel, and
+    then applies strict cross-epoch leg-permutation, contiguous block-bootstrap,
+    standard-scintillation forward-null, shared-pixel-exclusion, SNR-stratified,
+    and non-factorizable-screen controls to the phase observable. The result is
+    a single-sightline rejection of scalar-factorizable additive synchronization
+    transport on PSR J0437-4715, without claiming a continuous nanosecond
+    proper-time holonomy that would conflict with Solar-System constraints on
+    the continuous disformal sector.
 </p>
 
 <p>
     The TEP framework is a two-metric scalar-tensor theory defined on a single
     spacetime manifold endowed with two metrics: a gravitational metric
     \(g_{\mu\nu}\) (governing gravitational interactions) and a canonical causal matter
-    metric \(\tilde{g}_{\mu\nu} = -A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu + A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu} + B(\phi)\bigl(\Pi_\mu^\alpha\Pi_\nu^\beta\nabla_\alpha\phi\nabla_\beta\phi - 2(U\cdot\nabla\phi)U_{(\mu}\Pi_{\nu)}{}^\alpha\nabla_\alpha\phi\bigr)\) (\(U_\mu\equiv-\nabla_\mu\bar\phi/\sqrt{2\bar X}\), \(\Pi_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu\); Paper 0, §2.2, Step 80) to which all non-gravitational fields and
+    metric \(\tilde{g}_{\mu\nu} = -A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu + A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(\theta))\Pi_{\mu\nu} + B_{\rm eff}(\phi,X)\bigl[\nabla_\mu\phi\nabla_\nu\phi - (U\cdot\nabla\phi)^2 U_\mu U_\nu\bigr]\) (\(U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}\), \(\Pi_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu\); Paper 0, §2.2) to which all non-gravitational fields and
     clocks universally couple. In conformal–disformal shorthand, the metrics are related by the
     map:
 </p>
@@ -110,7 +114,7 @@
 </p>
 
 <p>
-    This study applies the TEP framework to pulsar scintillation across 15 pulsars, providing a comprehensive multi-pulsar test in the interstellar medium—a dilute environment where Temporal Shear remains unsuppressed and TEP effects manifest maximally. The phase-domain falsification of the \(\psi=0\) null is driven by PSR J0437-4715; the remaining objects verify environmental scaling predictions and provide complementary geometric structure.
+    This study applies the TEP framework to pulsar scintillation across 15 pulsars, testing closed-loop delay and phase additivity in the dilute interstellar medium where Temporal Shear remains unsuppressed. PSR J0437-4715 provides the deepest multi-epoch baseline and the primary phase-closure test; PSR J1603-7202 and thirteen Jiamusi/MeerKAT pulsars supply complementary sightline geometry and noise-limited controls rather than independent replication.
 </p>
 
 <p>
@@ -191,16 +195,17 @@
 <h3>1.2 Summary of Findings</h3>
 
 <p>
-    The analysis reports the following core results, which together form a multiscale consistency check on the Temporal Equivalence Principle:
+    The analysis reports the following core results across the multi-pulsar archive and real-spectrum extraction controls:
 </p>
 
 <ul>
-    <li><strong>Primary Phase Falsification:</strong> PSR J0437-4715 rejects the additive scalar path-delay null through a non-zero Phase Closure \(\psi\) (\(\bar{\psi}=0.984 \pm 0.046\) rad, 95% circular-bootstrap CI \([0.737,1.235]\) rad excluding zero; unweighted \(\psi=1.120\) rad, 95% CI \([0.990,1.253]\) rad excluding zero; circular concentration confirmed by Rayleigh \(p=1.39\times10^{-13}\) weighted and \(1.34\times10^{-44}\) unweighted, V-test \(p=1.02\times10^{-5}\)).</li>
-    <li><strong>Geometric Corroboration:</strong> PSR J1603-7202 exhibits a frame-independent bipolar decomposition and elevated circular variance directionally consistent with the high-dispersion pattern; its Phase Closure is noise-limited, so the decomposition is a consistency check rather than demonstrated parity structure.</li>
-    <li><strong>Environmental Bounds:</strong> Jiamusi and MeerKAT pulsars are noise-limited, consistent with TEP's predicted environmental suppression on distant, noise-limited sightlines where Temporal Shear is suppressed.</li>
-    <li><strong>Orbital Kinematics:</strong> While the naive signed-delay orbital mean is attenuated by within-epoch bipolar cancellation (amplitude \(1.11 \pm 0.79\) ns, LR \(p = 0.372\)), the identical REML mixed-effects model resolves significant orbital modulation on the unsigned magnitude \(M_{\rm cl}\) (\(A = 5.71 \pm 1.10\) ns, LR \(p = 1.70 \times 10^{-6}\); \(6.42 \pm 1.19\) ns, \(p = 5.86 \times 10^{-7}\) on the 1,093 independent epochs) and on the paired noise-subtracted excess \(M_{\rm cl} - E[M_{\rm cl}]\) (\(A = 1.14 \pm 0.45\) ns, \(\sigma_\alpha = 10.60\) ns, LR \(p = 0.0425\), Step 046b), corroborated in the phase domain by the Thiele–Innes binary reflex velocity projection onto the \(128^\circ\) scattering axis (\(2\Delta\ln L = 5.70\), 1 df \(p = 0.0170\), \(\Delta\mathrm{AIC} = -3.70\), Step 051).</li>
+    <li><em>Primary Phase-Closure Rejection:</em> PSR J0437-4715 rejects the scalar-factorizable additive-transport null through nonzero loop-level phase closure: \(\bar{\psi}=+3.0752\) rad, \(\bar R=0.3315\), Rayleigh \(Z=240.19\) (\(p=6.99\times10^{-53}\)) across 1,093 independent epochs.</li>
+    <li><em>Loop-Level Association Controls:</em> Strict cross-epoch leg permutation, which preserves every leg marginal and the epoch weighting while destroying loop association, gives empirical \(p&lt;2.0\times10^{-4}\) (\(z=5.96\)). An MJD-ordered contiguous 240-epoch block bootstrap leaves the weighted mean phase significant at \(24.4\sigma\), excluding dependence on uncorrelated epoch noise or short observing segments; the block spans several years, not 240 days.</li>
+    <li><em>Artifact-Excluded Robustness:</em> The raw signed-delay channel is contaminated by central-ridge centroid pulling and duplicate-leg pixel snapping and is therefore excluded from primary evidence. After removing every shared-pixel triplet, the canonical phase closure remains loop-associated (\(\bar R=0.1915\), permutation \(p&lt;5.0\times10^{-4}\), \(z=10.41\)); the frozen high-SNR sensitivity subset is stronger (\(\bar R=0.2467\), \(p=2.0\times10^{-3}\), \(z=6.12\)), and both chronological halves pass strict permutation validation.</li>
+    <li><em>Standard-Screen Nulls Fail:</em> Ten forward thin-screen morphologies fail to reproduce the concentration magnitude; a non-factorizable anisotropic multi-sub-image screen remains centered at zero rather than producing the observed nonzero closure.</li>
+    <li><em>Conservative Physical Interpretation:</em> The result evidences non-exact synchronization transport, with the orientation-invariant \(Z_2\) inversion region \(\psi\simeq\pm\pi\) as the leading topological interpretation. No continuous nanosecond disformal delay holonomy is claimed, preserving consistency with Cassini, GW170817, and Paper 0's kinetically dressed continuous-disformal constraints.</li>
 </ul>
 
 <p>
-    Together, these findings exclude the \(\psi = 0\) null hypothesis across multiple standard interstellar scattering models, supporting the existence of synchronization holonomy.
+    Together, these results restore the phase-closure channel to its correct primary role, remove the contaminated continuous-delay interpretation, and establish a stringent artifact-controlled single-sightline rejection of additive synchronization transport.
 </p>

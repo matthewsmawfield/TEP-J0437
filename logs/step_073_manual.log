@@ -1,0 +1,67 @@
+{
+  "validation_gates": {
+    "full_canonical_permutation_strong": true,
+    "calibration_temporal_permutation_present": true,
+    "holdout_temporal_permutation_strong": true,
+    "direction_consistent_within_90deg": true,
+    "high_snr_sensitivity_strong": true
+  },
+  "temporal_holdout_supported": true,
+  "full": {
+    "status": "completed",
+    "real": {
+      "psi_mean_rad": -2.756849346381416,
+      "rbar": 0.19150380325904373,
+      "n_epochs": 1077,
+      "n_triplets": 16576
+    },
+    "permutation": {
+      "n_perm": 2000,
+      "null_rbar_mean": 0.030237125530165623,
+      "null_rbar_std": 0.015497966015117146,
+      "null_rbar_max": 0.1046088471374618,
+      "n_ge_real": 0,
+      "p_ge_real_empirical": 0.0004997501249375312,
+      "z_parametric": 10.405667270890522,
+      "runtime_seconds": 34.410696083999994
+    }
+  },
+  "calibration": {
+    "status": "completed",
+    "real": {
+      "psi_mean_rad": -3.009838024676026,
+      "rbar": 0.254054399977042,
+      "n_epochs": 539,
+      "n_triplets": 7986
+    },
+    "permutation": {
+      "n_perm": 1000,
+      "null_rbar_mean": 0.04214437583452899,
+      "null_rbar_std": 0.021436179288058896,
+      "null_rbar_max": 0.13667448160623297,
+      "n_ge_real": 0,
+      "p_ge_real_empirical": 0.000999000999000999,
+      "z_parametric": 9.885624732601405,
+      "runtime_seconds": 20.951138167000003
+    }
+  },
+  "holdout": {
+    "status": "completed",
+    "real": {
+      "psi_mean_rad": -2.321405006024133,
+      "rbar": 0.15103283443063634,
+      "n_epochs": 538,
+      "n_triplets": 7966
+    },
+    "permutation": {
+      "n_perm": 1000,
+      "null_rbar_mean": 0.04025708052248304,
+      "null_rbar_std": 0.021381110087101484,
+      "null_rbar_max": 0.12955933228088118,
+      "n_ge_real": 0,
+      "p_ge_real_empirical": 0.000999000999000999,
+      "z_parametric": 5.181010408574654,
+      "runtime_seconds": 15.825347333000003
+    }
+  }
+}

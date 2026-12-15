@@ -1,0 +1,173 @@
+{
+  "psi_uniform_rad": {
+    "value": 3.075240158318211,
+    "expect": [
+      "+3.0752",
+      "3.0752"
+    ],
+    "source": "step_003_closure_final_summary_j0437.json:phase_closure_mean_rad"
+  },
+  "psi_circ_se_rad": {
+    "value": 0.044950067908706176,
+    "expect": [
+      "0.0450"
+    ],
+    "source": "step_003_closure_final_summary_j0437.json:phase_closure_circ_se_rad"
+  },
+  "psi_rbar": {
+    "value": 0.33147332086802916,
+    "expect": [
+      "0.3315"
+    ],
+    "source": "step_003_closure_final_summary_j0437.json:rbar"
+  },
+  "rayleigh_z": {
+    "value": 240.1857935097528,
+    "expect": [
+      "240.19"
+    ],
+    "source": "step_003_closure_final_summary_j0437.json:rayleigh_z"
+  },
+  "rayleigh_p": {
+    "value": 6.987432468422318e-53,
+    "expect": [
+      "6.99"
+    ],
+    "source": "step_003_closure_final_summary_j0437.json:rayleigh_p"
+  },
+  "psi_weighted_rad": {
+    "value": null,
+    "expect": [
+      "-3.133",
+      "\u22123.133"
+    ],
+    "source": "step_048_cmb_dipole_frame_analysis.json (J0437 weighted)"
+  },
+  "band_20cm_ratio": {
+    "value": null,
+    "expect": [
+      "2.391"
+    ],
+    "source": "step_061 T4 ratio 20cm/10cm"
+  },
+  "band_50cm_ratio": {
+    "value": null,
+    "expect": [
+      "4.655"
+    ],
+    "source": "step_061 T4 ratio 50cm/10cm"
+  },
+  "band_epoch_means": {
+    "value": {
+      "50cm_UHF": 3.1234474919102055,
+      "20cm_L": -3.0180645509950756,
+      "10cm_S": 2.7025160216036586
+    },
+    "expect": [
+      "+3.123",
+      "-3.018",
+      "+2.703",
+      "\u22123.018"
+    ],
+    "source": "step_061 T4 band epoch-weighted means"
+  },
+  "artifact_excluded_canonical_psi_rad": {
+    "value": -2.756849346381416,
+    "expect": [
+      "-2.7568"
+    ],
+    "source": "step_073 full artifact-excluded canonical phase mean"
+  },
+  "artifact_excluded_canonical_rbar": {
+    "value": 0.19150380325904376,
+    "expect": [
+      "0.1915"
+    ],
+    "source": "step_073 full artifact-excluded canonical Rbar"
+  },
+  "artifact_excluded_canonical_perm_z": {
+    "value": 10.405667270890525,
+    "expect": [
+      "10.41"
+    ],
+    "source": "step_073 full artifact-excluded canonical permutation z"
+  },
+  "artifact_excluded_highsnr_psi_rad": {
+    "value": -2.535040786110335,
+    "expect": [
+      "-2.5350"
+    ],
+    "source": "step_073 high-SNR sensitivity phase mean"
+  },
+  "artifact_excluded_highsnr_rbar": {
+    "value": 0.24673221195913878,
+    "expect": [
+      "0.2467"
+    ],
+    "source": "step_073 high-SNR sensitivity Rbar"
+  },
+  "artifact_excluded_highsnr_perm_z": {
+    "value": 6.1242757692240115,
+    "expect": [
+      "6.12"
+    ],
+    "source": "step_073 high-SNR sensitivity permutation z"
+  },
+  "temporal_calibration_perm_z": {
+    "value": 9.885624732601405,
+    "expect": [
+      "9.89"
+    ],
+    "source": "step_073 temporal calibration permutation z"
+  },
+  "temporal_holdout_perm_z": {
+    "value": 5.181010408574654,
+    "expect": [
+      "5.18"
+    ],
+    "source": "step_073 temporal holdout permutation z"
+  },
+  "support_constrained_highsnr_acceptance": {
+    "value": 1.0,
+    "expect": [
+      "69/69"
+    ],
+    "source": "step_072 support-constrained high-SNR injection acceptance"
+  },
+  "support_constrained_delay_median_error_ns": {
+    "value": 0.06963148922956997,
+    "expect": [
+      "+0.070",
+      "0.070"
+    ],
+    "source": "step_072 distributed -5 ns median transfer error"
+  },
+  "M_cl_ns": {
+    "value": 7.908267091546691,
+    "expect": [
+      "7.908"
+    ],
+    "source": "step_003_closure_final_summary_j0437.json:H_magnitude_ns"
+  },
+  "H_noise_bias_ns": {
+    "value": 6.657001941509371,
+    "expect": [
+      "6.657"
+    ],
+    "source": "step_003_closure_final_summary_j0437.json:H_noise_bias_ns"
+  },
+  "H_excess_ns": {
+    "value": 1.2512651500373195,
+    "expect": [
+      "1.251"
+    ],
+    "source": "step_003_closure_final_summary_j0437.json:H_excess_ns"
+  },
+  "H_trim_magnitude_ns": {
+    "value": 22.15701630189785,
+    "expect": [
+      "22.157"
+    ],
+    "source": "step_003_closure_final_summary_j0437.json:H_trim_magnitude_ns"
+  }
+}
