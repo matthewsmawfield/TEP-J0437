@@ -13,7 +13,7 @@ import json, sys, time
 from pathlib import Path
 import numpy as np
 
-REPO = Path('/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-J0437')
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO/'scripts/steps'))
 import step_069_detrended_j0437_reextraction as s69
 import step_003_closure_delays_final as s003

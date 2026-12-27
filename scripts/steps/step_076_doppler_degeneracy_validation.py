@@ -92,15 +92,22 @@ def main():
         rows[name] = row
         seed += 10000
 
-    combined = rows["single_zero_any"]["real"]["psi_mean_rad"]
+    combined = rows["single_zero_any"].get("real", {}).get("psi_mean_rad")
     for name, row in rows.items():
-        if row.get("status") == "completed":
+        if row.get("status") == "completed" and combined is not None:
             row["direction_difference_from_single_zero_rad"] = circdiff(row["real"]["psi_mean_rad"], combined)
             row["abs_direction_difference_from_single_zero_rad"] = abs(row["direction_difference_from_single_zero_rad"])
 
-    single_types = [rows[f"single_zero_fD0{i}"] for i in (1, 2, 3)]
-    max_single_type_diff = max(r["abs_direction_difference_from_single_zero_rad"] for r in single_types)
-    multi_shift = rows["multi_zero_degenerate"]["abs_direction_difference_from_single_zero_rad"]
+    single_types = [
+        rows[k]
+        for k in ("single_zero_fD01", "single_zero_fD12", "single_zero_fD02")
+        if rows.get(k, {}).get("status") == "completed"
+    ]
+    max_single_type_diff = max(
+        (r["abs_direction_difference_from_single_zero_rad"] for r in single_types),
+        default=float("nan"),
+    )
+    multi_shift = rows["multi_zero_degenerate"].get("abs_direction_difference_from_single_zero_rad", float("nan"))
 
     gates = {
         "single_zero_combined_strong": strong_pass(rows["single_zero_any"]),

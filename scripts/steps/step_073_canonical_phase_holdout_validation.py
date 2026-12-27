@@ -38,6 +38,8 @@ RNG_SEED = 302437
 FULL_N_PERM = 2000
 SPLIT_N_PERM = 1000
 HIGH_SNR_N_PERM = 500
+STRESS_N_PERM = 500
+STRATIFIED_N_PERM = 300
 
 
 def canonical_phase_aggregate(epoch_list):
@@ -149,20 +151,288 @@ def shared_pixel_mask(coords):
     )
 
 
-def build_epochs(legs, snr, gd, mjd_all, idx_all, mask):
+def build_epochs(legs, snr, gd, mjd_all, idx_all, mask, has_fD0_all=None):
     epochs = []
     for k, (i, j) in enumerate(idx_all):
         m = mask[i:j]
         if np.any(m):
-            epochs.append(
-                {
-                    "legs": legs[i:j][m],
-                    "snr": snr[i:j][m],
-                    "geo_delta": gd[i:j][m],
-                    "mjd": float(mjd_all[k]),
-                }
-            )
+            rec = {
+                "legs": legs[i:j][m],
+                "snr": snr[i:j][m],
+                "geo_delta": gd[i:j][m],
+                "mjd": float(mjd_all[k]),
+            }
+            if has_fD0_all is not None:
+                rec["has_fD0"] = has_fD0_all[i:j][m]
+            epochs.append(rec)
     return sorted(epochs, key=lambda e: e["mjd"])
+
+
+def alternative_epoch_weighting_audit(epochs):
+    """Evaluate alternative across-epoch weighting schemes on the canonical sample."""
+    psi_ep, rbar_ep, n_ep = [], [], []
+    for e in epochs:
+        legs = e["legs"]
+        snr = e["snr"]
+        if len(legs) < MIN_TRIPLETS_EPOCH:
+            continue
+        psi = (legs[:, 0] + legs[:, 1] - legs[:, 2] + np.pi) % (2.0 * np.pi) - np.pi
+        w = np.square(np.maximum(np.asarray(snr, dtype=float), 1e-6))
+        m, rb = circular_mean_and_rbar(psi, w)
+        psi_ep.append(m)
+        rbar_ep.append(rb)
+        n_ep.append(len(legs))
+    psi_ep = np.asarray(psi_ep, dtype=float)
+    rbar_ep = np.asarray(rbar_ep, dtype=float)
+    n_ep = np.asarray(n_ep, dtype=float)
+    schemes = {
+        "uniform_canonical": np.ones_like(psi_ep),
+        "within_epoch_rbar": rbar_ep,
+        "n_triplet": n_ep,
+        "sqrt_n_triplet": np.sqrt(n_ep),
+    }
+    out = {"n_epochs": int(len(psi_ep)), "schemes": {}}
+    for name, w in schemes.items():
+        m, rb = circular_mean_and_rbar(psi_ep, w)
+        out["schemes"][name] = {
+            "psi_mean_rad": float(m),
+            "rbar": float(np.clip(rb, 0.0, 1.0)),
+        }
+    return out
+
+
+def _permute_derangement(epoch_list, rng, col):
+    """Global without-replacement cross-epoch derangement on leg `col`."""
+    legs_by_epoch = [e["legs"] for e in epoch_list]
+    lengths = [len(L) for L in legs_by_epoch]
+    if not lengths or not sum(lengths) or 2 * max(lengths) > sum(lengths):
+        raise ValueError("Cross-epoch derangement requires no epoch to contain more than half the rows")
+    ep_ids = np.concatenate([np.full(n, k, dtype=np.int32) for k, n in enumerate(lengths)])
+    all_col = np.concatenate([L[:, col] for L in legs_by_epoch])
+    n_tot = len(all_col)
+    perm = rng.permutation(n_tot)
+    bad = np.where(ep_ids[perm] == ep_ids)[0]
+    while len(bad) > 0:
+        for i in bad:
+            if ep_ids[perm[i]] != ep_ids[i]:
+                continue
+            ei = ep_ids[i]
+            pi = ep_ids[perm[i]]
+            while True:
+                j = int(rng.integers(0, n_tot))
+                if ep_ids[j] != ei and ep_ids[perm[j]] != ei and pi != ep_ids[j]:
+                    perm[i], perm[j] = perm[j], perm[i]
+                    break
+        bad = np.where(ep_ids[perm] == ep_ids)[0]
+    if np.any(ep_ids[perm] == ep_ids):
+        raise RuntimeError("Derangement invariant violated")
+    drawn = all_col[perm]
+    out = []
+    pos = 0
+    for e, n in zip(epoch_list, lengths):
+        legs = e["legs"].copy()
+        legs[:, col] = drawn[pos:pos + n]
+        pos += n
+        out.append({"legs": legs, "snr": e["snr"], "geo_delta": e["geo_delta"]})
+    return out
+
+
+def _permute_uniform_donor_epoch(epoch_list, rng, col=0):
+    """Uniform donor-epoch sampling: each other epoch k' != k has equal probability."""
+    n_ep = len(epoch_list)
+    if n_ep < 2:
+        raise ValueError("uniform donor-epoch sampling requires >= 2 epochs")
+    col_by_epoch = [e["legs"][:, col] for e in epoch_list]
+    lengths = np.array([len(c) for c in col_by_epoch], dtype=np.int32)
+    out = []
+    for k, e in enumerate(epoch_list):
+        legs = e["legs"].copy()
+        n = len(legs)
+        donors = rng.integers(0, n_ep - 1, size=n)
+        donors = np.where(donors >= k, donors + 1, donors)
+        vals = np.empty(n, dtype=float)
+        for idx_i, d_ep in enumerate(donors):
+            j = int(rng.integers(0, lengths[d_ep]))
+            vals[idx_i] = col_by_epoch[d_ep][j]
+        legs[:, col] = vals
+        out.append({"legs": legs, "snr": e["snr"], "geo_delta": e["geo_delta"]})
+    return out
+
+
+def _build_joint_strata(epoch_list):
+    """Assign each triplet to a joint (geo_delta quartile, SNR quartile, fD=0 ridge) stratum."""
+    gd_all = np.concatenate([np.abs(e["geo_delta"]) for e in epoch_list])
+    snr_all = np.concatenate([e["snr"] for e in epoch_list])
+    fD0_all = np.concatenate([e["has_fD0"].astype(np.int32) for e in epoch_list])
+    gd_q = np.quantile(gd_all, [0.25, 0.50, 0.75])
+    snr_q = np.quantile(snr_all, [0.25, 0.50, 0.75])
+    gd_bin = np.digitize(gd_all, gd_q, right=False)
+    snr_bin = np.digitize(snr_all, snr_q, right=False)
+    strata = (gd_bin * 8 + snr_bin * 2 + fD0_all).astype(np.int32)
+    ep_ids = np.concatenate([np.full(len(e["legs"]), k, dtype=np.int32) for k, e in enumerate(epoch_list)])
+    all_legs = np.concatenate([e["legs"] for e in epoch_list], axis=0)
+    pools = {}
+    n_single_epoch_strata = 0
+    for s in np.unique(strata):
+        idx_s = np.where(strata == s)[0]
+        ep_s = ep_ids[idx_s]
+        if len(np.unique(ep_s)) < 2:
+            n_single_epoch_strata += 1
+        pools[int(s)] = (idx_s, ep_s)
+    return strata, ep_ids, all_legs, pools, {
+        "n_strata_populated": int(len(pools)),
+        "n_single_epoch_strata": int(n_single_epoch_strata),
+        "geo_delta_quartiles": [float(x) for x in gd_q],
+        "snr_quartiles": [float(x) for x in snr_q],
+    }
+
+
+def _permute_jointly_stratified(epoch_list, rng, col, strata, ep_ids, all_legs, pools):
+    """Strict cross-epoch draw matched within (geo_delta quartile, SNR quartile, fD=0) stratum."""
+    n_tot = len(all_legs)
+    drawn = np.empty(n_tot, dtype=float)
+    for s, (idx_s, ep_s) in pools.items():
+        m = len(idx_s)
+        if len(np.unique(ep_s)) < 2:
+            # Fallback to global cross-epoch draw only if stratum has <2 epochs
+            cand = rng.integers(0, n_tot, size=m)
+            bad = ep_ids[cand] == ep_s
+            while np.any(bad):
+                cand[bad] = rng.integers(0, n_tot, size=int(bad.sum()))
+                bad = ep_ids[cand] == ep_s
+            drawn[idx_s] = all_legs[cand, col]
+        else:
+            pick = rng.integers(0, m, size=m)
+            bad = ep_s[pick] == ep_s
+            while np.any(bad):
+                pick[bad] = rng.integers(0, m, size=int(bad.sum()))
+                bad = ep_s[pick] == ep_s
+            drawn[idx_s] = all_legs[idx_s[pick], col]
+    out = []
+    pos = 0
+    for e in epoch_list:
+        n = len(e["legs"])
+        legs = e["legs"].copy()
+        legs[:, col] = drawn[pos:pos + n]
+        pos += n
+        out.append({"legs": legs, "snr": e["snr"], "geo_delta": e["geo_delta"]})
+    return out
+
+
+def _stress_worker(task):
+    kind, leg_label, seed, nrep, epochs = task
+    rng = np.random.default_rng(seed)
+    col = {"01": 0, "12": 1, "02": 2}[leg_label]
+    vals = []
+    if kind == "xepoch":
+        mode = f"xepoch_{leg_label}"
+        for _ in range(nrep):
+            agg = canonical_phase_aggregate(_permute_legs(epochs, rng, mode))
+            if agg is not None:
+                vals.append(float(agg["rbar"]))
+    elif kind == "derangement":
+        for _ in range(nrep):
+            agg = canonical_phase_aggregate(_permute_derangement(epochs, rng, col))
+            if agg is not None:
+                vals.append(float(agg["rbar"]))
+    elif kind == "uniform_donor":
+        for _ in range(nrep):
+            agg = canonical_phase_aggregate(_permute_uniform_donor_epoch(epochs, rng, col))
+            if agg is not None:
+                vals.append(float(agg["rbar"]))
+    elif kind == "stratified":
+        strata, ep_ids, all_legs, pools, _ = _build_joint_strata(epochs)
+        for _ in range(nrep):
+            agg = canonical_phase_aggregate(
+                _permute_jointly_stratified(epochs, rng, col, strata, ep_ids, all_legs, pools)
+            )
+            if agg is not None:
+                vals.append(float(agg["rbar"]))
+    else:
+        raise ValueError(f"Unknown stress kind: {kind}")
+    return vals
+
+
+def run_stress_null(kind, leg_label, epochs, real_rbar, n_perm, seed):
+    configure_blas_thread_env()
+    nworkers = max(1, min(worker_count(role="cpu_bound", reserve=2), n_perm))
+    base = n_perm // nworkers
+    extra = n_perm % nworkers
+    tasks = [
+        (kind, leg_label, seed + 1009 * w, base + (1 if w < extra else 0), epochs)
+        for w in range(nworkers)
+        if base + (1 if w < extra else 0) > 0
+    ]
+    t0 = time.perf_counter()
+    if len(tasks) == 1:
+        vals = _stress_worker(tasks[0])
+    else:
+        vals = []
+        with ProcessPoolExecutor(max_workers=len(tasks)) as ex:
+            for part in ex.map(_stress_worker, tasks):
+                vals.extend(part)
+    vals = np.asarray(vals, dtype=float)
+    vals = vals[np.isfinite(vals)]
+    n_ge = int(np.sum(vals >= real_rbar))
+    mu = float(np.mean(vals)) if len(vals) else 0.0
+    sd = float(np.std(vals, ddof=1)) if len(vals) > 1 else 0.0
+    return {
+        "n_perm": int(len(vals)),
+        "null_rbar_mean": mu,
+        "null_rbar_std": sd,
+        "null_rbar_max": float(np.max(vals)) if len(vals) else None,
+        "n_ge_real": n_ge,
+        "p_ge_real_empirical": float((n_ge + 1) / (len(vals) + 1)) if len(vals) else 1.0,
+        "z_parametric": float((real_rbar - mu) / sd) if sd > 0 else 0.0,
+        "runtime_seconds": float(time.perf_counter() - t0),
+    }
+
+
+def run_strict_null_stress_tests(epochs_primary, real_rbar):
+    """Execute and archive all stricter null stress tests on the canonical artifact-excluded sample."""
+    _, _, _, _, strata_meta = _build_joint_strata(epochs_primary)
+
+    multi_leg = {}
+    for idx_l, leg_label in enumerate(("01", "12", "02")):
+        multi_leg[leg_label] = run_stress_null(
+            "xepoch", leg_label, epochs_primary, real_rbar, STRESS_N_PERM, RNG_SEED + 100000 + idx_l * 10000
+        )
+
+    derangements = {}
+    for idx_l, leg_label in enumerate(("01", "12", "02")):
+        derangements[leg_label] = run_stress_null(
+            "derangement", leg_label, epochs_primary, real_rbar, STRESS_N_PERM, RNG_SEED + 200000 + idx_l * 10000
+        )
+
+    uniform_donor = run_stress_null(
+        "uniform_donor", "01", epochs_primary, real_rbar, STRESS_N_PERM, RNG_SEED + 300000
+    )
+
+    stratified = {}
+    for idx_l, leg_label in enumerate(("01", "12", "02")):
+        stratified[leg_label] = run_stress_null(
+            "stratified", leg_label, epochs_primary, real_rbar, STRATIFIED_N_PERM, RNG_SEED + 400000 + idx_l * 10000
+        )
+
+    def _summary(d):
+        zs = [v["z_parametric"] for v in d.values()]
+        n_ge_tot = int(sum(v["n_ge_real"] for v in d.values()))
+        return {
+            "z_min": float(min(zs)),
+            "z_max": float(max(zs)),
+            "total_n_ge_real": n_ge_tot,
+            "by_leg": d,
+        }
+
+    return {
+        "multi_leg_xepoch_exclusion": _summary(multi_leg),
+        "global_without_replacement_derangements": _summary(derangements),
+        "uniform_donor_epoch_sampling": uniform_donor,
+        "jointly_stratified_xepoch_permutations": {
+            **_summary(stratified),
+            "stratification": strata_meta,
+        },
+    }
 
 
 def audit_subset(name, epochs, n_perm, seed):
@@ -182,6 +452,8 @@ def main():
     legs, snr, gd, coords, mjd_all, idx_all = load_cache()
     shared = shared_pixel_mask(coords)
     primary_mask = ~shared
+    fD_legs = coords[:, [1, 3, 5]].astype(float)
+    has_fD0_all = np.any(np.abs(fD_legs) < 1e-6, axis=1)
 
     step070_path = RESULTS / "step_070_topological_holonomy_synthesis.json"
     if step070_path.exists():
@@ -190,8 +462,8 @@ def main():
     else:
         snr_q75 = float(np.quantile(snr, 0.75))
 
-    epochs_primary = build_epochs(legs, snr, gd, mjd_all, idx_all, primary_mask)
-    epochs_high = build_epochs(legs, snr, gd, mjd_all, idx_all, primary_mask & (snr >= snr_q75))
+    epochs_primary = build_epochs(legs, snr, gd, mjd_all, idx_all, primary_mask, has_fD0_all=has_fD0_all)
+    epochs_high = build_epochs(legs, snr, gd, mjd_all, idx_all, primary_mask & (snr >= snr_q75), has_fD0_all=has_fD0_all)
 
     qualifying = [e for e in epochs_primary if len(e["legs"]) >= MIN_TRIPLETS_EPOCH]
 
@@ -214,6 +486,10 @@ def main():
             "high_snr_frozen_threshold_sensitivity", epochs_high, HIGH_SNR_N_PERM, RNG_SEED + 30000
         ),
     }
+
+    full_real_rbar = results["full_artifact_excluded_canonical"]["real"]["rbar"]
+    alt_weighting = alternative_epoch_weighting_audit(epochs_primary)
+    stress_tests = run_strict_null_stress_tests(epochs_primary, full_real_rbar)
 
     cal_real = results["temporal_calibration_first_half"]["real"]
     hold_real = results["temporal_holdout_second_half"]["real"]
@@ -267,6 +543,8 @@ def main():
             "abs_direction_difference_rad": float(abs(dpsi)),
         },
         "results": results,
+        "alternative_epoch_weighting": alt_weighting,
+        "strict_null_stress_tests": stress_tests,
         "validation_gates": gates,
         "n_validation_gates_passed": n_pass,
         "n_validation_gates_total": len(gates),

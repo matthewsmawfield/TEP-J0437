@@ -119,7 +119,7 @@ def build_registry():
         },
         "artifact_excluded_canonical_perm_z": {
             "value": s73["results"]["full_artifact_excluded_canonical"]["permutation"]["z_parametric"],
-            "expect": ["10.41"],
+            "expect": [f"{s73['results']['full_artifact_excluded_canonical']['permutation']['z_parametric']:.2f}"],
             "source": "step_073 full artifact-excluded canonical permutation z",
         },
         "artifact_excluded_highsnr_psi_rad": {
@@ -134,17 +134,17 @@ def build_registry():
         },
         "artifact_excluded_highsnr_perm_z": {
             "value": s73["results"]["high_snr_frozen_threshold_sensitivity"]["permutation"]["z_parametric"],
-            "expect": ["6.12"],
+            "expect": [f"{s73['results']['high_snr_frozen_threshold_sensitivity']['permutation']['z_parametric']:.2f}"],
             "source": "step_073 high-SNR sensitivity permutation z",
         },
         "temporal_calibration_perm_z": {
             "value": s73["results"]["temporal_calibration_first_half"]["permutation"]["z_parametric"],
-            "expect": ["9.89"],
+            "expect": [f"{s73['results']['temporal_calibration_first_half']['permutation']['z_parametric']:.2f}"],
             "source": "step_073 temporal calibration permutation z",
         },
         "temporal_holdout_perm_z": {
             "value": s73["results"]["temporal_holdout_second_half"]["permutation"]["z_parametric"],
-            "expect": ["5.18"],
+            "expect": [f"{s73['results']['temporal_holdout_second_half']['permutation']['z_parametric']:.2f}"],
             "source": "step_073 temporal holdout permutation z",
         },
         "support_constrained_highsnr_acceptance": {

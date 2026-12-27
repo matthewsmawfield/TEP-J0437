@@ -33,52 +33,52 @@
         "p_ge_real": 0.0024937655860349127
       },
       "xepoch": {
-        "rbar_mean": 0.06668152775380656,
-        "rbar_std": 0.01989528705068801,
-        "psi_mean_of_means": 2.97260251560699,
+        "rbar_mean": 0.06445809775957086,
+        "rbar_std": 0.019662693319591206,
+        "psi_mean_of_means": 2.956542942607932,
         "p_ge_real": 0.0024937655860349127
       },
       "marginal_preserving": {
-        "rbar_mean": 0.027176663427307988,
-        "rbar_std": 0.013754775652904935,
-        "psi_mean_of_means": 1.07039431357199,
+        "rbar_mean": 0.027288877951504274,
+        "rbar_std": 0.013606768645538322,
+        "psi_mean_of_means": -1.6710195328633477,
         "p_ge_real": 0.0024937655860349127
       }
     }
   },
   "control_B_nonfactorizable_screen": {
-    "description": "I(nu,t)=|E|^2 with E a complex Gaussian field whose conjugate spectrum concentrates on the measured J0437 arc curvatures (eta1=0.0076, eta2=0.0076 us/mHz^2, arclet |fD|max 6.95 mHz modelled as a Gaussian of sigma=3.48 mHz, arc thickness 0.0030 us) plus white noise matched to the observed flux statistics. Pushed through step_002/step_003 unchanged. Intensity cross-terms of a chi^2 field are non-factorizable by construction -- the standard-physics channel the factorizable step_008 suite cannot reach.",
+    "description": "I(nu,t)=|E|^2 with E a complex Gaussian field whose conjugate spectrum concentrates on the measured J0437 arc curvatures (eta1=0.0075, eta2=0.0080 us/mHz^2, arclet |fD|max 6.69 mHz modelled as a Gaussian of sigma=3.34 mHz, arc thickness 0.0030 us) plus white noise matched to the observed flux statistics. Pushed through step_002/step_003 unchanged. Intensity cross-terms of a chi^2 field are non-factorizable by construction -- the standard-physics channel the factorizable step_008 suite cannot reach.",
     "n_synth_tasks": 3000,
-    "n_viable": 66,
-    "psi_mean": 0.5117232519021044,
-    "rbar": 0.21831348839269107,
-    "epoch_psi_std": 1.6028343236674938,
-    "epoch_dir_rbar_unweighted": 0.21831348839269107,
+    "n_viable": 133,
+    "psi_mean": 0.4924713583235297,
+    "rbar": 0.1499915068980802,
+    "epoch_psi_std": 1.6647128547289098,
+    "epoch_dir_rbar_unweighted": 0.1499915068980802,
     "matched_n_comparison": {
-      "n_synth_viable": 66,
-      "rbar_real_subsample_mean": 0.33859095179084014,
-      "rbar_real_subsample_std": 0.0828963376972057,
-      "p_synth_ge_real": 0.08229426433915212,
-      "frac_synth_epoch_within_0p5rad_of_real": 0.12121212121212122,
-      "synth_epoch_mean_rayleigh_z": 3.1456114281362537,
-      "synth_epoch_mean_rayleigh_p": 0.04245308768857437
+      "n_synth_viable": 133,
+      "rbar_real_subsample_mean": 0.33256136382664314,
+      "rbar_real_subsample_std": 0.05653618802009174,
+      "p_synth_ge_real": 0.0024937655860349127,
+      "frac_synth_epoch_within_0p5rad_of_real": 0.09022556390977443,
+      "synth_epoch_mean_rayleigh_z": 2.9921611348270596,
+      "synth_epoch_mean_rayleigh_p": 0.049898864243452856
     },
     "variant_split": {
       "symmetric": {
-        "n_viable": 30,
-        "psi_mean": -0.0010452791469968536,
-        "rbar": 0.4346283262623164,
-        "epoch_dir_rbar_unweighted": 0.43462832626231634
+        "n_viable": 69,
+        "psi_mean": 0.6865856623052212,
+        "rbar": 0.2061408575389849,
+        "epoch_dir_rbar_unweighted": 0.20614085753898487
       },
       "asymmetric": {
-        "n_viable": 36,
-        "psi_mean": 1.638011136450123,
-        "rbar": 0.19681340591174487,
-        "epoch_dir_rbar_unweighted": 0.19681340591174487
+        "n_viable": 64,
+        "psi_mean": 0.06308769555776832,
+        "rbar": 0.10297754797006184,
+        "epoch_dir_rbar_unweighted": 0.10297754797006184
       }
     },
-    "permuted_rbar_mean": 0.12147431640008303,
-    "permuted_rbar_std": 0.05854707044208836
+    "permuted_rbar_mean": 0.09729107220070951,
+    "permuted_rbar_std": 0.05007582845561693
   },
   "interpretation": "If the permuted Rbar collapses well below the real value, the concentration is a loop-level association, not a leg-marginal artifact. If the realistic screen null's Rbar/mean is far below the observed psi=3.075 rad, Rbar=0.327 concentration, standard non-factorizable screen structure does not reproduce it."
 }

@@ -1,5 +1,5 @@
 {
-  "version": "0.7",
+  "version": "0.8",
   "codename": "Sintra",
   "paper": "16",
   "series": 16,
@@ -35,23 +35,23 @@
     "complementary_geometry_pulsars": [
       "J1603-7202"
     ],
-    "interpretation": "Locally repaired, artifact-separated single-sightline phase-closure detection in PSR J0437-4715. Under canonical Step 003 phase weighting, shared-pixel-excluded loop association has psi = -2.7568 rad, Rbar = 0.1915, permutation p < 5e-4 and z = 10.41; both chronological halves pass strict permutation validation (z = 9.89 calibration, z = 5.18 holdout). Support-constrained high-SNR post-flattening injections are accepted in 69/69 trials after excluding out-of-support randomized geometries. Raw continuous delay remains artifact/transfer limited, exact-pi quantization is not independently proven, the internal holdout is retrospective, and prospective blinded plus independent-sightline replication remain necessary.",
+    "interpretation": "Locally repaired, artifact-separated single-sightline phase-closure detection in PSR J0437-4715. Under canonical Step 003 phase weighting, shared-pixel-excluded loop association has psi = -2.7568 rad, Rbar = 0.1915, permutation p < 5e-4 and z = 10.40; both chronological halves pass strict permutation validation (z = 9.77 calibration, z = 5.49 holdout). Support-constrained high-SNR post-flattening injections are accepted in 69/69 trials after excluding out-of-support randomized geometries. Raw continuous delay remains artifact/transfer limited, exact-pi quantization is not independently proven, the internal holdout is retrospective, and prospective blinded plus independent-sightline replication remain necessary.",
     "estimator": "peak-masked 2D separable radial/Doppler and local-median background-flattened secondary spectrum with dual specular-ridge masking and strict non-duplicate leg enforcement",
     "artifact_excluded_canonical_phase_rad": -2.7568,
     "artifact_excluded_canonical_rbar": 0.1915,
-    "artifact_excluded_canonical_permutation_z": 10.41,
-    "artifact_excluded_calibration_z": 9.89,
-    "artifact_excluded_holdout_z": 5.18,
+    "artifact_excluded_canonical_permutation_z": 10.40,
+    "artifact_excluded_calibration_z": 9.77,
+    "artifact_excluded_holdout_z": 5.49,
     "artifact_excluded_highsnr_phase_rad": -2.535,
     "artifact_excluded_highsnr_rbar": 0.2467,
-    "artifact_excluded_highsnr_permutation_z": 6.12,
+    "artifact_excluded_highsnr_permutation_z": 6.14,
     "support_constrained_high_snr_injection_accepted": "69/69",
     "support_constrained_distributed_minus5ns_median_error_ns": 0.07,
     "support_constrained_distributed_minus5ns_within1ns_frac": 0.841
   },
-  "date": "2026-12-15",
-  "updated": "2026-12-15",
-  "previous_version": "0.6",
+  "date": "2026-12-27",
+  "updated": "2026-12-27",
+  "previous_version": "0.7",
   "changelog": [
     {
       "date": "2026-12-03",

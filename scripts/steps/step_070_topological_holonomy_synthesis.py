@@ -43,11 +43,41 @@ sys.path.insert(0, str(PROJECT_ROOT / "scripts" / "steps"))
 
 from scripts.utils.json_numpy import NpEncoder
 from scripts.utils.logger import print_status
-from step_055_leg_permutation_null import _aggregate, _permute_legs
+from step_055_leg_permutation_null import MIN_TRIPLETS_EPOCH, _circ_mean, _permute_legs
 
 RESULTS_DIR = PROJECT_ROOT / "results"
 OUT = RESULTS_DIR / "step_070_topological_holonomy_synthesis.json"
 RNG_SEED = 20261212
+
+
+def _aggregate_delay_dispersion(epoch_list):
+    """Legacy delay-dispersion inverse-variance epoch aggregation (secondary conservative diagnostic).
+
+    Within an epoch, closure phases are SNR^2-weighted. Across epochs with at least
+    MIN_TRIPLETS_EPOCH triplets, each epoch is weighted by 1 / (sem_gd^2 + 0.001^2).
+    """
+    psi_epoch, w_epoch = [], []
+    for e in epoch_list:
+        legs, snr, gd = e["legs"], e["snr"], e["geo_delta"]
+        if len(legs) < MIN_TRIPLETS_EPOCH:
+            continue
+        psi = (legs[:, 0] + legs[:, 1] - legs[:, 2] + np.pi) % (2.0 * np.pi) - np.pi
+        m, _ = _circ_mean(psi, np.square(np.maximum(snr, 1e-6)))
+        sem = np.std(gd, ddof=1) / np.sqrt(len(gd)) if len(gd) > 1 else 1e-3
+        psi_epoch.append(m)
+        w_epoch.append(1.0 / (sem ** 2 + 0.001 ** 2))
+    if not psi_epoch:
+        return None
+    psi_epoch = np.asarray(psi_epoch, dtype=float)
+    w_epoch = np.asarray(w_epoch, dtype=float)
+    mean, rbar = _circ_mean(psi_epoch, w_epoch)
+    return {
+        "psi_mean": float(mean),
+        "rbar": float(rbar),
+        "n_epochs": int(len(psi_epoch)),
+        "epoch_psi": psi_epoch,
+        "epoch_w": w_epoch,
+    }
 
 
 def load_json(name: str, *, required: bool = True) -> Dict[str, Any]:
@@ -120,7 +150,7 @@ def permutation_audit(mask_epochs, real_agg, n_perm: int, seed: int) -> Dict[str
     vals = np.empty(n_perm)
     t0 = time.perf_counter()
     for rep in range(n_perm):
-        agg = _aggregate(_permute_legs(mask_epochs, rng, "xepoch"))
+        agg = _aggregate_delay_dispersion(_permute_legs(mask_epochs, rng, "xepoch"))
         vals[rep] = agg["rbar"] if agg else np.nan
     vals = vals[np.isfinite(vals)]
     n_ge = int(np.sum(vals >= real_agg["rbar"]))
@@ -152,7 +182,9 @@ def run_subset_permutations() -> Dict[str, Any]:
     data = build_epoch_subsets()
     specs = SUBSET_PERM_SPECS
     out: Dict[str, Any] = {
-        "method": "strict xepoch leg-01 permutation preserving leg marginals and epoch weighting while destroying loop-level association",
+        "method": "strict xepoch leg-01 permutation (originating epoch excluded) preserving leg marginals and delay-dispersion epoch weighting while destroying loop-level association",
+        "xepoch_origin_excluded": True,
+        "weighting": "delay_dispersion_inverse_variance",
         "rng_seed": RNG_SEED,
         "mask_accounting": {
             "n_triplets_total": data["n_triplets_total"],
@@ -165,7 +197,7 @@ def run_subset_permutations() -> Dict[str, Any]:
     seed = RNG_SEED
     for name, n_perm in specs.items():
         epochs = data["build"](data["masks"][name])
-        real = _aggregate(epochs)
+        real = _aggregate_delay_dispersion(epochs)
         if real is None:
             out["subsets"][name] = {"status": "insufficient_epochs"}
             continue
@@ -217,7 +249,11 @@ def main():
             existing_subsets.get("subsets", {}).get(name, {}).get("permutation", {}).get("n_perm") == n_perm
             for name, n_perm in SUBSET_PERM_SPECS.items()
         )
-        if same_accounting and same_specs:
+        same_method = (
+            existing_subsets.get("xepoch_origin_excluded") is True
+            and existing_subsets.get("weighting") == "delay_dispersion_inverse_variance"
+        )
+        if same_accounting and same_specs and same_method:
             subset_nulls = dict(existing_subsets)
             subset_nulls["reused_deterministic_subset_permutations"] = True
             subset_nulls["reuse_note"] = (

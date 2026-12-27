@@ -1,8 +1,8 @@
 {
   "name": "tep-j0437-site",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Temporal Equivalence Principle: Synchronization Holonomy in Pulsar Scintillation",
-  "comment": "Package version matches manuscript version v0.6 (Sintra)",
+  "comment": "Package version matches manuscript version v0.8 (Sintra)",
   "main": "index.html",
   "scripts": {
     "dev": "node dev-server.js",

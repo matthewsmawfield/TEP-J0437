@@ -41,13 +41,13 @@
       },
       "permutation": {
         "n_perm": 2000,
-        "null_rbar_mean": 0.030237125530165623,
-        "null_rbar_std": 0.015497966015117146,
-        "null_rbar_max": 0.1046088471374618,
+        "null_rbar_mean": 0.03084469416106692,
+        "null_rbar_std": 0.015444820882269122,
+        "null_rbar_max": 0.0833461059476542,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.0004997501249375312,
-        "z_parametric": 10.405667270890525,
-        "runtime_seconds": 3.5122476250398904
+        "z_parametric": 10.402134820638537,
+        "runtime_seconds": 4.8564309580251575
       }
     },
     "temporal_calibration_first_half": {
@@ -60,13 +60,13 @@
       },
       "permutation": {
         "n_perm": 1000,
-        "null_rbar_mean": 0.04214437583452899,
-        "null_rbar_std": 0.021436179288058896,
-        "null_rbar_max": 0.13667448160623297,
+        "null_rbar_mean": 0.04104979147042077,
+        "null_rbar_std": 0.021793644605148016,
+        "null_rbar_max": 0.11793906686579227,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.000999000999000999,
-        "z_parametric": 9.885624732601405,
-        "runtime_seconds": 1.8780347499996424
+        "z_parametric": 9.773702947156716,
+        "runtime_seconds": 2.0911740000592545
       }
     },
     "temporal_holdout_second_half": {
@@ -79,13 +79,13 @@
       },
       "permutation": {
         "n_perm": 1000,
-        "null_rbar_mean": 0.04025708052248304,
-        "null_rbar_std": 0.021381110087101484,
-        "null_rbar_max": 0.12955933228088118,
+        "null_rbar_mean": 0.03983775658223508,
+        "null_rbar_std": 0.020262834029943885,
+        "null_rbar_max": 0.11196134033624293,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.000999000999000999,
-        "z_parametric": 5.181010408574654,
-        "runtime_seconds": 1.6519344169646502
+        "z_parametric": 5.487637004975715,
+        "runtime_seconds": 2.089173915912397
       }
     },
     "high_snr_frozen_threshold_sensitivity": {
@@ -98,13 +98,171 @@
       },
       "permutation": {
         "n_perm": 500,
-        "null_rbar_mean": 0.06029232845513367,
-        "null_rbar_std": 0.030442764259720513,
-        "null_rbar_max": 0.15974094691607701,
+        "null_rbar_mean": 0.06119383089353441,
+        "null_rbar_std": 0.030219917597977937,
+        "null_rbar_max": 0.15259635549326733,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.001996007984031936,
-        "z_parametric": 6.1242757692240115,
-        "runtime_seconds": 1.524293583119288
+        "z_parametric": 6.139605790255994,
+        "runtime_seconds": 1.973337083007209
+      }
+    }
+  },
+  "alternative_epoch_weighting": {
+    "n_epochs": 1077,
+    "schemes": {
+      "uniform_canonical": {
+        "psi_mean_rad": -2.756849346381416,
+        "rbar": 0.19150380325904376
+      },
+      "within_epoch_rbar": {
+        "psi_mean_rad": -2.7320682456009004,
+        "rbar": 0.22226682918274965
+      },
+      "n_triplet": {
+        "psi_mean_rad": -2.7631032976434153,
+        "rbar": 0.2039500618539413
+      },
+      "sqrt_n_triplet": {
+        "psi_mean_rad": -2.7588575593512794,
+        "rbar": 0.19895497249879243
+      }
+    }
+  },
+  "strict_null_stress_tests": {
+    "multi_leg_xepoch_exclusion": {
+      "z_min": 9.824471615430838,
+      "z_max": 12.260465356062506,
+      "total_n_ge_real": 0,
+      "by_leg": {
+        "01": {
+          "n_perm": 500,
+          "null_rbar_mean": 0.031173900481675,
+          "null_rbar_std": 0.015615416665722998,
+          "null_rbar_max": 0.09534464543352808,
+          "n_ge_real": 0,
+          "p_ge_real_empirical": 0.001996007984031936,
+          "z_parametric": 10.267411123861,
+          "runtime_seconds": 2.48767537495587
+        },
+        "12": {
+          "n_perm": 500,
+          "null_rbar_mean": 0.03224610405610799,
+          "null_rbar_std": 0.016210306817192807,
+          "null_rbar_max": 0.10354008429601426,
+          "n_ge_real": 0,
+          "p_ge_real_empirical": 0.001996007984031936,
+          "z_parametric": 9.824471615430838,
+          "runtime_seconds": 2.435414499952458
+        },
+        "02": {
+          "n_perm": 500,
+          "null_rbar_mean": 0.02759579079262374,
+          "null_rbar_std": 0.013368824731058958,
+          "null_rbar_max": 0.0755627052255779,
+          "n_ge_real": 0,
+          "p_ge_real_empirical": 0.001996007984031936,
+          "z_parametric": 12.260465356062506,
+          "runtime_seconds": 3.3626436250051484
+        }
+      }
+    },
+    "global_without_replacement_derangements": {
+      "z_min": 10.021929070195629,
+      "z_max": 10.855610425233879,
+      "total_n_ge_real": 0,
+      "by_leg": {
+        "01": {
+          "n_perm": 500,
+          "null_rbar_mean": 0.02969304148310888,
+          "null_rbar_std": 0.015892823912649966,
+          "null_rbar_max": 0.08922852678617926,
+          "n_ge_real": 0,
+          "p_ge_real_empirical": 0.001996007984031936,
+          "z_parametric": 10.18137259087989,
+          "runtime_seconds": 2.094873583992012
+        },
+        "12": {
+          "n_perm": 500,
+          "null_rbar_mean": 0.03148996344317014,
+          "null_rbar_std": 0.01596637121407507,
+          "null_rbar_max": 0.0781772696389395,
+          "n_ge_real": 0,
+          "p_ge_real_empirical": 0.001996007984031936,
+          "z_parametric": 10.021929070195629,
+          "runtime_seconds": 2.6906693750061095
+        },
+        "02": {
+          "n_perm": 500,
+          "null_rbar_mean": 0.0275389594532843,
+          "null_rbar_std": 0.015104156964275632,
+          "null_rbar_max": 0.08558643958450039,
+          "n_ge_real": 0,
+          "p_ge_real_empirical": 0.001996007984031936,
+          "z_parametric": 10.855610425233879,
+          "runtime_seconds": 2.062893082969822
+        }
+      }
+    },
+    "uniform_donor_epoch_sampling": {
+      "n_perm": 500,
+      "null_rbar_mean": 0.03164246974277575,
+      "null_rbar_std": 0.01573610111791242,
+      "null_rbar_max": 0.07955715566644853,
+      "n_ge_real": 0,
+      "p_ge_real_empirical": 0.001996007984031936,
+      "z_parametric": 10.158890840774893,
+      "runtime_seconds": 3.342504334053956
+    },
+    "jointly_stratified_xepoch_permutations": {
+      "z_min": 9.148007348176828,
+      "z_max": 11.415597619358973,
+      "total_n_ge_real": 0,
+      "by_leg": {
+        "01": {
+          "n_perm": 300,
+          "null_rbar_mean": 0.030295024816465017,
+          "null_rbar_std": 0.015331978802202332,
+          "null_rbar_max": 0.07407494037113571,
+          "n_ge_real": 0,
+          "p_ge_real_empirical": 0.0033222591362126247,
+          "z_parametric": 10.51454482962253,
+          "runtime_seconds": 2.023787416983396
+        },
+        "12": {
+          "n_perm": 300,
+          "null_rbar_mean": 0.03520038764302151,
+          "null_rbar_std": 0.017086061441257266,
+          "null_rbar_max": 0.09950375591840499,
+          "n_ge_real": 0,
+          "p_ge_real_empirical": 0.0033222591362126247,
+          "z_parametric": 9.148007348176828,
+          "runtime_seconds": 1.8867342920275405
+        },
+        "02": {
+          "n_perm": 300,
+          "null_rbar_mean": 0.02782634501614234,
+          "null_rbar_std": 0.01433805427455952,
+          "null_rbar_max": 0.07570415402711515,
+          "n_ge_real": 0,
+          "p_ge_real_empirical": 0.0033222591362126247,
+          "z_parametric": 11.415597619358973,
+          "runtime_seconds": 1.8590052920626476
+        }
+      },
+      "stratification": {
+        "n_strata_populated": 32,
+        "n_single_epoch_strata": 0,
+        "geo_delta_quartiles": [
+          0.0064643342515803325,
+          0.014582273836313428,
+          0.03437969201347349
+        ],
+        "snr_quartiles": [
+          1515.024427731832,
+          13328.029418945312,
+          72344.87312825522
+        ]
       }
     }
   },
@@ -118,6 +276,6 @@
   "n_validation_gates_passed": 5,
   "n_validation_gates_total": 5,
   "temporal_holdout_supported": true,
-  "runtime_seconds": 8.598244207911193,
+  "runtime_seconds": 35.3053397500189,
   "interpretation": "A mechanically frozen internal temporal holdout using the canonical phase statistic. It strengthens validation against weighting artifacts and outcome-specific subset selection, but it is retrospective and single-sightline; it is not literal preregistration or independent-archive replication."
 }

@@ -43,13 +43,13 @@
       },
       "permutation": {
         "n_perm": 500,
-        "null_rbar_mean": 0.029885454234173395,
-        "null_rbar_std": 0.014710178070014509,
-        "null_rbar_max": 0.09023491575334809,
+        "null_rbar_mean": 0.029518429130723143,
+        "null_rbar_std": 0.014244804053518592,
+        "null_rbar_max": 0.07176940091069628,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.001996007984031936,
-        "z_parametric": 10.986838381944276,
-        "runtime_seconds": 6.948010207852349
+        "z_parametric": 11.371541055933921,
+        "runtime_seconds": 3.3798385839909315
       },
       "strict_pass": true,
       "strong_pass": true,
@@ -71,13 +71,13 @@
       },
       "permutation": {
         "n_perm": 500,
-        "null_rbar_mean": 0.03990017549204787,
-        "null_rbar_std": 0.021868381303458886,
-        "null_rbar_max": 0.1246370450571311,
+        "null_rbar_mean": 0.04148509662694928,
+        "null_rbar_std": 0.020415632532897666,
+        "null_rbar_max": 0.102485105643197,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.001996007984031936,
-        "z_parametric": 8.197415835549592,
-        "runtime_seconds": 5.5734129580669105
+        "z_parametric": 8.703100125533577,
+        "runtime_seconds": 1.6946938330074772
       },
       "strict_pass": true,
       "strong_pass": true,
@@ -99,13 +99,13 @@
       },
       "permutation": {
         "n_perm": 500,
-        "null_rbar_mean": 0.06061602343743662,
-        "null_rbar_std": 0.03068355208094638,
-        "null_rbar_max": 0.15063513971739037,
+        "null_rbar_mean": 0.05790184057745846,
+        "null_rbar_std": 0.02848445866517119,
+        "null_rbar_max": 0.15271779829102544,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.001996007984031936,
-        "z_parametric": 6.065666322813878,
-        "runtime_seconds": 5.388118542032316
+        "z_parametric": 6.629242057970683,
+        "runtime_seconds": 1.6009450419805944
       },
       "strict_pass": true,
       "strong_pass": true,
@@ -127,13 +127,13 @@
       },
       "permutation": {
         "n_perm": 500,
-        "null_rbar_mean": 0.08913322402313208,
-        "null_rbar_std": 0.04547502043503306,
-        "null_rbar_max": 0.23108343515643143,
+        "null_rbar_mean": 0.0880027334222934,
+        "null_rbar_std": 0.043317119849015935,
+        "null_rbar_max": 0.21637277734614294,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.001996007984031936,
-        "z_parametric": 3.362853908076089,
-        "runtime_seconds": 5.25302412500605
+        "z_parametric": 3.5564770078805092,
+        "runtime_seconds": 1.4402029169723392
       },
       "strict_pass": true,
       "strong_pass": false,
@@ -155,13 +155,13 @@
       },
       "permutation": {
         "n_perm": 500,
-        "null_rbar_mean": 0.029172762509962213,
-        "null_rbar_std": 0.013479878570441969,
-        "null_rbar_max": 0.07883843391917379,
+        "null_rbar_mean": 0.02879732532003674,
+        "null_rbar_std": 0.014538283885817915,
+        "null_rbar_max": 0.08066402981750218,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.001996007984031936,
-        "z_parametric": 11.208569724440013,
-        "runtime_seconds": 7.301894958829507
+        "z_parametric": 10.418395817092527,
+        "runtime_seconds": 2.7096758750267327
       },
       "strict_pass": true,
       "strong_pass": true,
@@ -183,13 +183,13 @@
       },
       "permutation": {
         "n_perm": 500,
-        "null_rbar_mean": 0.03258853964978603,
-        "null_rbar_std": 0.016428313469919336,
-        "null_rbar_max": 0.08132247653710854,
+        "null_rbar_mean": 0.030878919575977704,
+        "null_rbar_std": 0.01668208121176277,
+        "null_rbar_max": 0.07754513205831813,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.001996007984031936,
-        "z_parametric": 10.836816060049827,
-        "runtime_seconds": 7.789713999954984
+        "z_parametric": 10.774448885755678,
+        "runtime_seconds": 2.4320083749480546
       },
       "strict_pass": true,
       "strong_pass": true,
@@ -211,13 +211,13 @@
       },
       "permutation": {
         "n_perm": 500,
-        "null_rbar_mean": 0.0322962770763135,
-        "null_rbar_std": 0.016550616627515096,
-        "null_rbar_max": 0.08432600048295723,
+        "null_rbar_mean": 0.03271436393356686,
+        "null_rbar_std": 0.016656261256137273,
+        "null_rbar_max": 0.10931560024832546,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.001996007984031936,
-        "z_parametric": 10.829053760507609,
-        "runtime_seconds": 6.620287457946688
+        "z_parametric": 10.735268114612063,
+        "runtime_seconds": 2.760874458006583
       },
       "strict_pass": true,
       "strong_pass": true,
@@ -239,13 +239,13 @@
       },
       "permutation": {
         "n_perm": 500,
-        "null_rbar_mean": 0.03754846868772139,
-        "null_rbar_std": 0.017922716745643903,
-        "null_rbar_max": 0.10273282818715691,
+        "null_rbar_mean": 0.03695338620490564,
+        "null_rbar_std": 0.01861029473107574,
+        "null_rbar_max": 0.09899977947985115,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.001996007984031936,
-        "z_parametric": 10.195247329708282,
-        "runtime_seconds": 7.019820624962449
+        "z_parametric": 9.850548590122356,
+        "runtime_seconds": 2.112205332960002
       },
       "strict_pass": true,
       "strong_pass": true,
@@ -267,13 +267,13 @@
       },
       "permutation": {
         "n_perm": 500,
-        "null_rbar_mean": 0.043825087081022646,
-        "null_rbar_std": 0.023452140874354953,
-        "null_rbar_max": 0.1548787886993223,
-        "n_ge_real": 416,
-        "p_ge_real_empirical": 0.8323353293413174,
-        "z_parametric": -0.9750703613091571,
-        "runtime_seconds": 5.245987375034019
+        "null_rbar_mean": 0.043984919918300336,
+        "null_rbar_std": 0.023107713904865244,
+        "null_rbar_max": 0.121816780817959,
+        "n_ge_real": 414,
+        "p_ge_real_empirical": 0.8283433133732535,
+        "z_parametric": -0.9965209197202286,
+        "runtime_seconds": 1.8692605829564855
       },
       "strict_pass": false,
       "strong_pass": false,
@@ -317,10 +317,10 @@
   "fwer_correction": {
     "n_perm": 500,
     "real_max_rbar": 0.24673221195913878,
-    "null_max_rbar_mean": 0.10269420896769867,
-    "null_max_rbar_std": 0.0360820060620462,
-    "null_max_rbar_95": 0.17128905032259284,
-    "p_fwer": 0.003992015968063872,
+    "null_max_rbar_mean": 0.10289166847273662,
+    "null_max_rbar_std": 0.03593881238002138,
+    "null_max_rbar_95": 0.17026502240889002,
+    "p_fwer": 0.001996007984031936,
     "fwer_pass": true,
     "n_configs_tested": 9
   },
@@ -336,6 +336,6 @@
   "n_validation_gates_passed": 7,
   "n_validation_gates_total": 7,
   "estimator_selection_stability_supported": true,
-  "runtime_seconds": 122.98096629185602,
+  "runtime_seconds": 67.67842641705647,
   "interpretation": "A frozen sensitivity atlas over estimator multiplicity, SNR threshold, and loop geometry. Passing configurations reduce the concern that the detection depends on one outcome-aware subset choice; they do not constitute independent replication or literal preregistration."
 }

@@ -3,18 +3,18 @@
   "mode": "xepoch (strictest null of step_055)",
   "n_perm_replicates": 5000,
   "real": {
-    "psi_mean": -3.1074041125266496,
-    "rbar": 0.2891113081412745,
+    "psi_mean": 3.0745127928045273,
+    "rbar": 0.32672910261905447,
     "n_epochs": 1094
   },
   "permuted_xepoch": {
-    "rbar_mean": 0.08104083649630828,
-    "rbar_std": 0.03493901773115532,
-    "rbar_max": 0.21739564080491558,
+    "rbar_mean": 0.0643406496222265,
+    "rbar_std": 0.020097258041159048,
+    "rbar_max": 0.13391525657606926,
     "n_ge_real": 0,
     "p_ge_real_empirical": 0.0001999600079984003,
-    "z_parametric": 5.955246745801574,
-    "p_gaussian_tail": 1.298398721871763e-09
+    "z_parametric": 13.055932926743449,
+    "p_gaussian_tail": 0.0
   },
   "loop_amplification_and_subsamples": {
     "all_triplets": {
@@ -77,7 +77,7 @@
   },
   "psi_mjd_block_bootstrap": {
     "n_epochs": 1094,
-    "n_eff_weighted": 306.49636092892547,
+    "n_eff_weighted": 1094.0,
     "n_bootstrap": 10000,
     "unweighted": {
       "iid": {
@@ -115,44 +115,44 @@
     },
     "weighted": {
       "iid": {
-        "mean_rad": -3.10740411252665,
-        "se_rad": 0.13952016410761547,
-        "z_sigma": 22.272078967236805
+        "mean_rad": 3.0745127928045273,
+        "se_rad": 0.061769230352004996,
+        "z_sigma": 49.77418004536834
       },
       "blocks": {
         "15": {
-          "mean_rad": -3.10740411252665,
-          "se_rad": 0.17183563318724096,
-          "z_sigma": 18.08358403254267
+          "mean_rad": 3.0745127928045273,
+          "se_rad": 0.07601902639121684,
+          "z_sigma": 40.443990652842054
         },
         "30": {
-          "mean_rad": -3.10740411252665,
-          "se_rad": 0.1742228566760107,
-          "z_sigma": 17.83580049031832
+          "mean_rad": 3.0745127928045273,
+          "se_rad": 0.07805332941686127,
+          "z_sigma": 39.389899390254115
         },
         "60": {
-          "mean_rad": -3.10740411252665,
-          "se_rad": 0.15915280662798628,
-          "z_sigma": 19.524657958373872
+          "mean_rad": 3.0745127928045273,
+          "se_rad": 0.07353794818603834,
+          "z_sigma": 41.80852020818611
         },
         "120": {
-          "mean_rad": -3.10740411252665,
-          "se_rad": 0.14561417627427367,
-          "z_sigma": 21.339983455138697
+          "mean_rad": 3.0745127928045273,
+          "se_rad": 0.08424453351540488,
+          "z_sigma": 36.495101397200145
         },
         "240": {
-          "mean_rad": -3.10740411252665,
-          "se_rad": 0.1271919278841053,
-          "z_sigma": 24.430827995295846
+          "mean_rad": 3.0745127928045273,
+          "se_rad": 0.09260566799361512,
+          "z_sigma": 33.20004983946021
         }
       }
     }
   },
   "step_055_prior": {
-    "rbar_mean": 0.08534435429471189,
-    "rbar_std": 0.03676351014234261,
-    "psi_mean_of_means": 2.88054677923047,
+    "rbar_mean": 0.06445809775957086,
+    "rbar_std": 0.019662693319591206,
+    "psi_mean_of_means": 2.956542942607932,
     "p_ge_real": 0.0024937655860349127
   },
-  "note": "step_055 reported p=0.0025, the resolution floor of 400 reps. With 5000 replicates the empirical bound is p < 2.0e-04; the observed Rbar sits 6.0 null-std above the xepoch null mean (Gaussian-tail p ~ 1.3e-09). Also records 3-leg loop-closure amplification (109.8x over the independent product R(phi01+phi12)*R(phi02), 70.3x on-axis, 253.5x off-axis), distinct-pixel and off-axis subsample Rayleigh tests, and MJD block-bootstrap SEs for psi."
+  "note": "step_055 reported p=0.0025, the resolution floor of 400 reps. With 5000 replicates the empirical bound is p < 2.0e-04; the observed Rbar sits 13.1 null-std above the xepoch null mean (Gaussian-tail p ~ 0.0e+00). Also records 3-leg loop-closure amplification (109.8x over the independent product R(phi01+phi12)*R(phi02), 70.3x on-axis, 253.5x off-axis), distinct-pixel and off-axis subsample Rayleigh tests, and MJD block-bootstrap SEs for psi."
 }

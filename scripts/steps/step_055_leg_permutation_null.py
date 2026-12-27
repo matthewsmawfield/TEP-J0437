@@ -189,18 +189,30 @@ def _permute_legs(epoch_list, rng, leg_mode="01"):
     """One permutation replicate: permute one leg's phases across triplets.
 
     leg_mode '01', '12', '02' permutes that leg within each epoch;
-    'any' picks a random leg per epoch; 'xepoch' draws the leg-01 phase
-    from a random triplet of a different epoch.
+    'any' picks a random leg per epoch; 'xepoch' (or 'xepoch_01', 'xepoch_12',
+    'xepoch_02') draws the specified leg phase strictly from a different epoch
+    (originating epoch explicitly excluded by rejection sampling).
     """
     legs_by_epoch = [e["legs"] for e in epoch_list]
-    pooled01 = np.concatenate([L[:, 0] for L in legs_by_epoch])
+    ep_ids = np.concatenate(
+        [np.full(len(L), k, dtype=np.int32) for k, L in enumerate(legs_by_epoch)]
+    )
+    all_legs = np.concatenate(legs_by_epoch, axis=0)
+    n_tot = len(all_legs)
     out = []
-    for e in epoch_list:
+    for k, e in enumerate(epoch_list):
         legs = e["legs"].copy()
         n = len(legs)
-        if leg_mode == "xepoch":
-            idx = rng.integers(0, len(pooled01), size=n)
-            legs[:, 0] = pooled01[idx]
+        if leg_mode in ("xepoch", "xepoch_01", "xepoch_12", "xepoch_02"):
+            if len(epoch_list) < 2:
+                raise ValueError("xepoch permutation requires >= 2 epochs")
+            col = {"xepoch": 0, "xepoch_01": 0, "xepoch_12": 1, "xepoch_02": 2}[leg_mode]
+            cand = rng.integers(0, n_tot, size=n)
+            bad = ep_ids[cand] == k
+            while np.any(bad):
+                cand[bad] = rng.integers(0, n_tot, size=int(bad.sum()))
+                bad = ep_ids[cand] == k
+            legs[:, col] = all_legs[cand, col]
         else:
             col = {"01": 0, "12": 1, "02": 2}.get(leg_mode)
             if col is None:
@@ -225,7 +237,7 @@ def _permute_legs_marginal_preserving(epoch_list, rng, coords_all=None, idx_all=
     """
     if coords_all is None or idx_all is None:
         # Fallback: behave like xepoch permutation
-        return _permute_legs(epoch_list, rng, mode="xepoch")
+        return _permute_legs(epoch_list, rng, leg_mode="xepoch")
 
     fD_legs = coords_all[:, [1, 3, 5]].astype(float)
 

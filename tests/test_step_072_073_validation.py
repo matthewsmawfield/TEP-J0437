@@ -44,6 +44,17 @@ def test_step073_canonical_temporal_holdout_gates_pass():
     assert hold["permutation"]["z_parametric"] > 5.0
     high = d["results"]["high_snr_frozen_threshold_sensitivity"]
     assert high["permutation"]["z_parametric"] > 6.0
+    alt = d["alternative_epoch_weighting"]["schemes"]
+    assert abs(alt["within_epoch_rbar"]["psi_mean_rad"] - (-2.7321)) < 1e-4
+    assert abs(alt["within_epoch_rbar"]["rbar"] - 0.2223) < 1e-4
+    assert abs(alt["n_triplet"]["rbar"] - 0.2040) < 1e-4
+    assert abs(alt["sqrt_n_triplet"]["rbar"] - 0.1990) < 1e-4
+    stress = d["strict_null_stress_tests"]
+    assert stress["multi_leg_xepoch_exclusion"]["total_n_ge_real"] == 0
+    assert stress["global_without_replacement_derangements"]["total_n_ge_real"] == 0
+    assert stress["uniform_donor_epoch_sampling"]["n_ge_real"] == 0
+    assert stress["jointly_stratified_xepoch_permutations"]["total_n_ge_real"] == 0
+    assert stress["jointly_stratified_xepoch_permutations"]["stratification"]["n_single_epoch_strata"] == 0
 
 
 def test_step070_synthesis_consumes_corrected_validation():

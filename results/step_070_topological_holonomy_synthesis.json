@@ -1,8 +1,8 @@
 {
   "step": "070",
   "title": "Topological holonomy synthesis and artifact-excluded permutation validation",
-  "generated_at_utc": "2026-12-13T09:47:12.908489+00:00",
-  "runtime_seconds": 0.019869458999999923,
+  "generated_at_utc": "2026-12-27T10:02:13.078658+00:00",
+  "runtime_seconds": 0.009585958905518055,
   "observed_phase_closure": {
     "psi_mean_rad": 3.075240158318211,
     "rbar": 0.33147332086802916,
@@ -25,7 +25,9 @@
     "block_bootstrap_phase_robust": true
   },
   "artifact_excluded_subset_permutations": {
-    "method": "strict xepoch leg-01 permutation preserving leg marginals and epoch weighting while destroying loop-level association",
+    "method": "strict xepoch leg-01 permutation (originating epoch excluded) preserving leg marginals and delay-dispersion epoch weighting while destroying loop-level association",
+    "xepoch_origin_excluded": true,
+    "weighting": "delay_dispersion_inverse_variance",
     "rng_seed": 20261212,
     "mask_accounting": {
       "n_triplets_total": 19143,
@@ -44,13 +46,13 @@
         },
         "permutation": {
           "n_perm": 2000,
-          "null_rbar_mean": 0.05430008189511038,
-          "null_rbar_std": 0.027945754656146012,
-          "null_rbar_max": 0.15433117056196305,
-          "n_ge_real": 6,
-          "p_ge_real_empirical": 0.0034982508745627187,
-          "z_parametric": 3.2117089975481212,
-          "runtime_seconds": 38.191222541965544
+          "null_rbar_mean": 0.054537258892784934,
+          "null_rbar_std": 0.02740585096676487,
+          "null_rbar_max": 0.16722828472468088,
+          "n_ge_real": 4,
+          "p_ge_real_empirical": 0.0024987506246876563,
+          "z_parametric": 3.2663264053832406,
+          "runtime_seconds": 130.37944866600446
         }
       },
       "no_shared_pixel_with_fD0_leg": {
@@ -63,13 +65,13 @@
         },
         "permutation": {
           "n_perm": 2000,
-          "null_rbar_mean": 0.06314623190993598,
-          "null_rbar_std": 0.03213983864300711,
-          "null_rbar_max": 0.18942806540071333,
-          "n_ge_real": 0,
-          "p_ge_real_empirical": 0.0004997501249375312,
-          "z_parametric": 3.9497283750967425,
-          "runtime_seconds": 29.97253870917484
+          "null_rbar_mean": 0.0618897450666747,
+          "null_rbar_std": 0.03235508734625007,
+          "null_rbar_max": 0.19837937252959564,
+          "n_ge_real": 1,
+          "p_ge_real_empirical": 0.0009995002498750624,
+          "z_parametric": 3.962286305415756,
+          "runtime_seconds": 96.5182715000119
         }
       },
       "no_shared_pixel_off_axis": {
@@ -82,13 +84,13 @@
         },
         "permutation": {
           "n_perm": 1000,
-          "null_rbar_mean": 0.09728466970801553,
-          "null_rbar_std": 0.0495373314219356,
-          "null_rbar_max": 0.31052105795895585,
-          "n_ge_real": 725,
-          "p_ge_real_empirical": 0.7252747252747253,
-          "z_parametric": -0.710992448218853,
-          "runtime_seconds": 8.119952583918348
+          "null_rbar_mean": 0.09911266072979885,
+          "null_rbar_std": 0.04982496366306991,
+          "null_rbar_max": 0.27953015443561585,
+          "n_ge_real": 741,
+          "p_ge_real_empirical": 0.7412587412587412,
+          "z_parametric": -0.7435762486095775,
+          "runtime_seconds": 33.31895787501708
         }
       },
       "no_shared_pixel_high_snr_q4": {
@@ -101,13 +103,13 @@
         },
         "permutation": {
           "n_perm": 1000,
-          "null_rbar_mean": 0.09586321185344072,
-          "null_rbar_std": 0.049714941523949265,
-          "null_rbar_max": 0.26923676266105817,
+          "null_rbar_mean": 0.09632203803606984,
+          "null_rbar_std": 0.048544623149307756,
+          "null_rbar_max": 0.2667951941583978,
           "n_ge_real": 0,
           "p_ge_real_empirical": 0.000999000999000999,
-          "z_parametric": 4.277367240987099,
-          "runtime_seconds": 5.282769333105534
+          "z_parametric": 4.371034778184832,
+          "runtime_seconds": 14.278356082970276
         }
       }
     },
@@ -116,18 +118,18 @@
   },
   "existing_controls": {
     "step_059_full_xepoch_permutation": {
-      "rbar_mean": 0.08104083649630828,
-      "rbar_std": 0.03493901773115532,
-      "rbar_max": 0.21739564080491558,
+      "rbar_mean": 0.0643406496222265,
+      "rbar_std": 0.020097258041159048,
+      "rbar_max": 0.13391525657606926,
       "n_ge_real": 0,
       "p_ge_real_empirical": 0.0001999600079984003,
-      "z_parametric": 5.955246745801574,
-      "p_gaussian_tail": 1.298398721871763e-09
+      "z_parametric": 13.055932926743449,
+      "p_gaussian_tail": 0.0
     },
     "step_059_block_bootstrap_weighted_240d": {
-      "mean_rad": -3.10740411252665,
-      "se_rad": 0.1271919278841053,
-      "z_sigma": 24.430827995295846
+      "mean_rad": 3.0745127928045273,
+      "se_rad": 0.09260566799361512,
+      "z_sigma": 33.20004983946021
     },
     "step_059_no_shared_pixel_loop": {
       "n_triplets": 16576,
@@ -330,19 +332,19 @@
       "status": "completed",
       "real": {
         "psi_mean_rad": -2.756849346381416,
-        "rbar": 0.19150380325904373,
+        "rbar": 0.19150380325904376,
         "n_epochs": 1077,
         "n_triplets": 16576
       },
       "permutation": {
         "n_perm": 2000,
-        "null_rbar_mean": 0.030237125530165623,
-        "null_rbar_std": 0.015497966015117146,
-        "null_rbar_max": 0.1046088471374618,
+        "null_rbar_mean": 0.03084469416106692,
+        "null_rbar_std": 0.015444820882269122,
+        "null_rbar_max": 0.0833461059476542,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.0004997501249375312,
-        "z_parametric": 10.405667270890522,
-        "runtime_seconds": 34.410696083999994
+        "z_parametric": 10.402134820638537,
+        "runtime_seconds": 12.761202250025235
       }
     },
     "step_073_temporal_calibration_first_half": {
@@ -355,13 +357,13 @@
       },
       "permutation": {
         "n_perm": 1000,
-        "null_rbar_mean": 0.04214437583452899,
-        "null_rbar_std": 0.021436179288058896,
-        "null_rbar_max": 0.13667448160623297,
+        "null_rbar_mean": 0.04104979147042077,
+        "null_rbar_std": 0.021793644605148016,
+        "null_rbar_max": 0.11793906686579227,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.000999000999000999,
-        "z_parametric": 9.885624732601405,
-        "runtime_seconds": 20.951138167000003
+        "z_parametric": 9.773702947156716,
+        "runtime_seconds": 6.410059583024122
       }
     },
     "step_073_temporal_holdout_second_half": {
@@ -374,13 +376,13 @@
       },
       "permutation": {
         "n_perm": 1000,
-        "null_rbar_mean": 0.04025708052248304,
-        "null_rbar_std": 0.021381110087101484,
-        "null_rbar_max": 0.12955933228088118,
+        "null_rbar_mean": 0.03983775658223508,
+        "null_rbar_std": 0.020262834029943885,
+        "null_rbar_max": 0.11196134033624293,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.000999000999000999,
-        "z_parametric": 5.181010408574654,
-        "runtime_seconds": 15.825347333000003
+        "z_parametric": 5.487637004975715,
+        "runtime_seconds": 7.290403540944681
       }
     },
     "step_073_high_snr_frozen_threshold_sensitivity": {
@@ -393,13 +395,13 @@
       },
       "permutation": {
         "n_perm": 500,
-        "null_rbar_mean": 0.06029232845513367,
-        "null_rbar_std": 0.030442764259720513,
-        "null_rbar_max": 0.15974094691607701,
+        "null_rbar_mean": 0.06119383089353441,
+        "null_rbar_std": 0.030219917597977937,
+        "null_rbar_max": 0.15259635549326733,
         "n_ge_real": 0,
         "p_ge_real_empirical": 0.001996007984031936,
-        "z_parametric": 6.1242757692240115,
-        "runtime_seconds": 15.156244999999998
+        "z_parametric": 6.139605790255994,
+        "runtime_seconds": 5.798965375055559
       }
     },
     "step_073_validation_gates": {

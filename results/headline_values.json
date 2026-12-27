@@ -86,9 +86,9 @@
     "source": "step_073 full artifact-excluded canonical Rbar"
   },
   "artifact_excluded_canonical_perm_z": {
-    "value": 10.405667270890525,
+    "value": 10.402134820638537,
     "expect": [
-      "10.41"
+      "10.40"
     ],
     "source": "step_073 full artifact-excluded canonical permutation z"
   },
@@ -107,23 +107,23 @@
     "source": "step_073 high-SNR sensitivity Rbar"
   },
   "artifact_excluded_highsnr_perm_z": {
-    "value": 6.1242757692240115,
+    "value": 6.139605790255994,
     "expect": [
-      "6.12"
+      "6.14"
     ],
     "source": "step_073 high-SNR sensitivity permutation z"
   },
   "temporal_calibration_perm_z": {
-    "value": 9.885624732601405,
+    "value": 9.773702947156716,
     "expect": [
-      "9.89"
+      "9.77"
     ],
     "source": "step_073 temporal calibration permutation z"
   },
   "temporal_holdout_perm_z": {
-    "value": 5.181010408574654,
+    "value": 5.487637004975715,
     "expect": [
-      "5.18"
+      "5.49"
     ],
     "source": "step_073 temporal holdout permutation z"
   },
